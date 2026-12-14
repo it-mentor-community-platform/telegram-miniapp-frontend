@@ -78,6 +78,13 @@ export const router = createRouter({
         },
       ],
     },
+    // Profiles are shared by all roles, so they sit outside the role prefixes.
+    { path: '/profile', name: 'profile', component: () => import('./views/ProfileView.vue') },
+    {
+      path: '/profiles/:profileId',
+      name: 'public-profile',
+      component: () => import('./views/PublicProfileView.vue'),
+    },
     { path: '/:pathMatch(.*)*', redirect: { name: 'home' } },
   ],
 })

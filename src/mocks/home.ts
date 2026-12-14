@@ -11,7 +11,6 @@ export type StatItem = {
 
 export type HomeData = {
   repetitionStats: StatItem[]
-  achievementCount: number
 }
 
 export function getHomeData(): HomeData {
@@ -21,6 +20,5 @@ export function getHomeData(): HomeData {
       { value: 5, label: 'тем', tone: 'neutral' },
       { value: 108, label: 'выучено', tone: 'neutral' },
     ],
-    achievementCount: 4,
   }
 }

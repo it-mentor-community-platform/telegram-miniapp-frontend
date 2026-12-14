@@ -6,8 +6,11 @@ export {
   getMyProject,
   getMyProjectImplementations,
   getMyProjectsSummary,
+  getUserProjectsSummary,
   updateMyProject,
 } from './projects'
+export { getMyProfile, getProfile, updateMyProfile } from './profile'
+export type { ProfileDetailsDto, ProfileResponseDto, UpdateProfileRequestDto } from './dto/profile'
 export {
   getSpecializations,
   getSelectedCategories,

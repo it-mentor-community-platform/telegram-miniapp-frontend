@@ -13,6 +13,12 @@ export async function getMyProjectsSummary(): Promise<ProjectsSummaryDto> {
   return response.data
 }
 
+// Same shape as getMyProjectsSummary, for any user (public profile progress).
+export async function getUserProjectsSummary(telegramUserId: number): Promise<ProjectsSummaryDto> {
+  const response = await client.get<ProjectsSummaryDto>(`/api/project/projects/by-user/${telegramUserId}/summary`)
+  return response.data
+}
+
 // The current student's implementations of one roadmap project, newest first.
 // Rejects with ForbiddenError when the user has no STUDENT role.
 export async function getMyProjectImplementations(roadmapProject: RoadmapProjectDto): Promise<ProjectResponseDto[]> {
