@@ -1,3 +1,4 @@
+import { profileInitials, profileTitle, type Profile } from './profile'
 import type { CurrentUser, Role } from './session'
 
 // Role tags next to the user's name (home header, app shell).
@@ -13,4 +14,14 @@ export function initials(user: CurrentUser) {
 
 export function fullName(user: CurrentUser) {
   return [user.firstName, user.lastName].filter(Boolean).join(' ')
+}
+
+// The current user's name for the home header and the app shell: from the profile once it's loaded
+// (it can be edited there), from Telegram init data until then.
+export function userNames(user: CurrentUser, profile: Profile | undefined) {
+  if (profile) {
+    const title = profileTitle(profile)
+    return { firstName: profile.firstName || title, fullName: title, initials: profileInitials(profile) }
+  }
+  return { firstName: user.firstName, fullName: fullName(user), initials: initials(user) }
 }

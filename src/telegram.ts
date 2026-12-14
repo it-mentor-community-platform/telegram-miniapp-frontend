@@ -12,6 +12,9 @@ export const initData = telegram?.initData ?? ''
 
 export const telegramUser = telegram?.initDataUnsafe.user
 
+// The `startapp` code of the deep link that opened the Mini App, if any.
+export const startParam = telegram?.initDataUnsafe.start_param ?? ''
+
 // The bot's main Mini App, for "Открыть в Telegram" links outside Telegram.
 export const telegramAppUrl = `https://t.me/${import.meta.env.VITE_TELEGRAM_BOT_USERNAME}?startapp`
 
@@ -27,6 +30,11 @@ export function initTelegram() {
   const media = window.matchMedia('(prefers-color-scheme: dark)')
   applyColorScheme(media.matches)
   media.addEventListener('change', (event) => applyColorScheme(event.matches))
+}
+
+// Opens Telegram's "share to chat" picker with the given link (in Telegram only).
+export function shareToTelegram(url: string) {
+  telegram?.openTelegramLink?.(`https://t.me/share/url?url=${encodeURIComponent(url)}`)
 }
 
 export function closeApp() {

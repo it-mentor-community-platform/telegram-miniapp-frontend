@@ -13,6 +13,7 @@ import Tag from 'primevue/tag'
 import { ApiError, BadRequestError, HttpError, NotFoundError, type DummyAuthUserLookupDto } from '../api'
 import { authenticateDummy, knownRoles, type Role } from '../session'
 import { telegramAppUrl } from '../telegram'
+import { isValidUsername, toUsername, USERNAME_FORMAT_ERRORS } from '../usernames'
 
 // Dummy login, shown by the app shell instead of any route in a regular browser in test
 // environments; see design/DevLogin.dc.html.
@@ -45,25 +46,6 @@ const hints: Record<Method, string> = {
   id: 'Числовой ID аккаунта Telegram (telegram_user_id), не ID из базы',
   telegram: 'Username из профиля участника. Можно вставить ссылку или @username',
   github: 'Username из профиля участника. Можно вставить ссылку целиком',
-}
-const formatErrors: Record<LinkMethod, string> = {
-  telegram: 'Только username — латинские буквы, цифры и _',
-  github: 'Только username — латинские буквы, цифры и дефис',
-}
-
-// A pasted link or @username is cut down to the username as it's entered.
-const LINK_PREFIXES: Record<LinkMethod, RegExp> = {
-  telegram: /^\s*(?:@|(?:https?:\/\/)?t\.me\/)/,
-  github: /^\s*(?:https?:\/\/)?(?:www\.)?github\.com\//,
-}
-// profile-service has the final say on the format; this only catches obvious typos before sending.
-const USERNAMES: Record<LinkMethod, RegExp> = {
-  telegram: /^[A-Za-z0-9_]{4,32}$/,
-  github: /^[A-Za-z0-9-]+$/,
-}
-
-function toUsername(method: LinkMethod, value: string): string {
-  return value.replace(LINK_PREFIXES[method], '').trim()
 }
 
 // The last successful values prefill the form, so signing in again after expiry is one click.
@@ -117,7 +99,7 @@ function userLookup(): { lookup: DummyAuthUserLookupDto; value: string; shown: s
     return { lookup: { telegram_user_id: id }, value: String(id), shown: `Telegram ID ${id}` }
   }
   const username = usernames.value[method.value].replace(/\/$/, '')
-  if (!USERNAMES[method.value].test(username)) {
+  if (!isValidUsername(method.value, username)) {
     return undefined
   }
   const shown = linkPrefixes[method.value] + username
@@ -132,7 +114,7 @@ async function submit() {
   }
   const user = userLookup()
   if (!user) {
-    fieldError.value = formatErrors[method.value as LinkMethod]
+    fieldError.value = USERNAME_FORMAT_ERRORS[method.value as LinkMethod]
     return
   }
   const login: LastLogin = { method: method.value, value: user.value, roles: roles.value }
@@ -147,7 +129,7 @@ async function submit() {
     } else if (e instanceof BadRequestError && method.value !== 'id') {
       // profile-service rejected the link format (its message is technical, so ours is shown);
       // roles come from a fixed list and are always known.
-      fieldError.value = formatErrors[method.value]
+      fieldError.value = USERNAME_FORMAT_ERRORS[method.value]
     } else {
       if (!(e instanceof ApiError)) {
         console.error('Unexpected dummy authentication error', e)
