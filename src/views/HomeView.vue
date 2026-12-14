@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
-import Avatar from 'primevue/avatar'
 import Button from 'primevue/button'
 import Skeleton from 'primevue/skeleton'
 import Tag from 'primevue/tag'
@@ -9,6 +8,7 @@ import ListSection from '../components/ListSection.vue'
 import NavListRow from '../components/NavListRow.vue'
 import RoadmapProgress from '../components/RoadmapProgress.vue'
 import StatTiles from '../components/StatTiles.vue'
+import UserAvatar from '../components/UserAvatar.vue'
 import { useMyProfile } from '../composables/useMyProfile'
 import { useMyProjects } from '../composables/useMyProjects'
 import { getHomeData } from '../mocks/home'
@@ -51,7 +51,7 @@ const isAdmin = user.roles.includes('ADMIN')
     <header class="flex items-center gap-3 lg:col-span-full">
       <!-- The name below is the same link for keyboard and screen readers. -->
       <RouterLink :to="{ name: 'profile' }" class="shrink-0 rounded-full" tabindex="-1" aria-hidden="true">
-        <Avatar :label="names.initials" shape="circle" size="large" class="tint-success text-[1.0625rem] font-semibold" />
+        <UserAvatar :initials="names.initials" :photo-url="names.photoUrl" size="large" class="text-[1.0625rem] font-semibold" />
       </RouterLink>
       <div class="flex min-w-0 flex-1 flex-col gap-1.5">
         <h1 class="text-lg/[1.375rem] font-semibold">
