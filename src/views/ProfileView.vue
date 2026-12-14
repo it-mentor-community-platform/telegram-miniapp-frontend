@@ -4,7 +4,7 @@ import Breadcrumbs from '../components/Breadcrumbs.vue'
 import { useBreadcrumbs } from '../composables/useBreadcrumbs'
 import { useMyProfile } from '../composables/useMyProfile'
 import { session } from '../session'
-import { telegramUser } from '../telegram'
+import { ownPhotoUrl } from '../user'
 import ContactsCard from './profile/ContactsCard.vue'
 import ProfileHeader from './profile/ProfileHeader.vue'
 import ProfileLoadError from './profile/ProfileLoadError.vue'
@@ -19,7 +19,7 @@ load()
 
 // App.vue renders routes only for an authenticated session, so the user is always set here.
 const roles = session.user!.roles
-const photoUrl = telegramUser?.photo_url
+const photoUrl = ownPhotoUrl
 
 // Only one field is edited at a time; opening one closes the other.
 const editing = ref<'name' | 'github'>()

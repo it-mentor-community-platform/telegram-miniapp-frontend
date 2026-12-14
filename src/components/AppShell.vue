@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import Avatar from 'primevue/avatar'
 import Tag from 'primevue/tag'
 import { RouterLink, type RouteLocationRaw } from 'vue-router'
 // TODO: replace with a higher-resolution original; the design only embeds a 96×96 JPEG.
 import logoUrl from '../assets/logo.jpg'
+import UserAvatar from './UserAvatar.vue'
 import { session } from '../session'
 import { useMyProfile } from '../composables/useMyProfile'
 import { roleTags, userNames } from '../user'
@@ -90,11 +90,10 @@ const itemClass =
         class="focus-ring flex items-center justify-center gap-2.5 rounded-lg lg:justify-start"
         title="Мой профиль"
       >
-        <Avatar
-          :label="names.initials"
-          shape="circle"
-          class="tint-success size-9 shrink-0 text-meta font-semibold"
-          aria-hidden="true"
+        <UserAvatar
+          :initials="names.initials"
+          :photo-url="names.photoUrl"
+          class="size-9 shrink-0 text-meta font-semibold"
         />
         <!-- Visible on desktop; on the tablet rail only the avatar shows, so screen readers get the text. -->
         <div class="sr-only lg:not-sr-only lg:flex lg:min-w-0 lg:flex-1 lg:flex-col lg:gap-1">
