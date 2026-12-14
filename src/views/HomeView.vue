@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { RouterLink } from 'vue-router'
 import Avatar from 'primevue/avatar'
 import Button from 'primevue/button'
 import Skeleton from 'primevue/skeleton'
@@ -8,11 +9,12 @@ import ListSection from '../components/ListSection.vue'
 import NavListRow from '../components/NavListRow.vue'
 import RoadmapProgress from '../components/RoadmapProgress.vue'
 import StatTiles from '../components/StatTiles.vue'
+import { useMyProfile } from '../composables/useMyProfile'
 import { useMyProjects } from '../composables/useMyProjects'
 import { getHomeData } from '../mocks/home'
 import { buildRoadmapTracks } from '../roadmap'
 import { session } from '../session'
-import { initials as userInitials, roleTags } from '../user'
+import { roleTags, userNames } from '../user'
 import DevPanel from './home/DevPanel.vue'
 import SectionCard from './home/SectionCard.vue'
 
@@ -34,7 +36,10 @@ if (isStudent) {
 const tracks = computed(() => (projectLanguages.value ? buildRoadmapTracks(projectLanguages.value) : []))
 const projectsPending = computed(() => isStudent && !projectLanguages.value)
 
-const initials = userInitials(user)
+// The name comes from the profile once loaded: it can be edited there.
+const { profile, load: loadProfile } = useMyProfile()
+loadProfile()
+const names = computed(() => userNames(user, profile.value))
 const showDevTools = import.meta.env.VITE_SHOW_DEV_TOOLS === 'true'
 const isMentor = user.roles.includes('MENTOR')
 const isAdmin = user.roles.includes('ADMIN')
@@ -44,9 +49,14 @@ const isAdmin = user.roles.includes('ADMIN')
   <!-- Desktop: the two section cards side by side; header and «Разделы» span both columns. -->
   <div class="flex flex-col gap-5 lg:grid lg:grid-cols-2 lg:gap-x-6">
     <header class="flex items-center gap-3 lg:col-span-full">
-      <Avatar :label="initials" shape="circle" size="large" class="tint-success shrink-0 text-[1.0625rem] font-semibold" />
+      <!-- The name below is the same link for keyboard and screen readers. -->
+      <RouterLink :to="{ name: 'profile' }" class="shrink-0 rounded-full" tabindex="-1" aria-hidden="true">
+        <Avatar :label="names.initials" shape="circle" size="large" class="tint-success text-[1.0625rem] font-semibold" />
+      </RouterLink>
       <div class="flex min-w-0 flex-1 flex-col gap-1.5">
-        <h1 class="text-lg/[1.375rem] font-semibold">Привет, {{ user.firstName }}</h1>
+        <h1 class="text-lg/[1.375rem] font-semibold">
+          <RouterLink :to="{ name: 'profile' }" class="focus-ring rounded-border">Привет, {{ names.firstName }}</RouterLink>
+        </h1>
         <div class="flex flex-wrap gap-1.5">
           <Tag
             v-for="role in user.roles"
@@ -113,8 +123,8 @@ const isAdmin = user.roles.includes('ADMIN')
       <NavListRow
         icon="pi-user"
         title="Профиль"
-        subtitle="Достижения, проекты и ревью"
-        :badge="`${home.achievementCount} ачивки`"
+        subtitle="Имя и контакты"
+        :to="{ name: 'profile' }"
       />
       <NavListRow icon="pi-comments" title="Ревью" subtitle="Ревью на ваши проекты" divider />
       <NavListRow

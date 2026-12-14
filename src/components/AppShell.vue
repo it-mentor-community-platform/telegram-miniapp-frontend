@@ -1,14 +1,21 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import Avatar from 'primevue/avatar'
 import Tag from 'primevue/tag'
 import { RouterLink, type RouteLocationRaw } from 'vue-router'
 // TODO: replace with a higher-resolution original; the design only embeds a 96×96 JPEG.
 import logoUrl from '../assets/logo.jpg'
 import { session } from '../session'
-import { fullName, initials, roleTags } from '../user'
+import { useMyProfile } from '../composables/useMyProfile'
+import { roleTags, userNames } from '../user'
 
 // App.vue renders the shell only for an authenticated session, so the user is always set here.
 const user = session.user!
+
+// The name comes from the profile once loaded: it can be edited there.
+const { profile, load: loadProfile } = useMyProfile()
+loadProfile()
+const names = computed(() => userNames(user, profile.value))
 
 // `short` is the rail label (tablet). An item without `to` is a section that isn't built yet: shown
 // but disabled, like its card on the home page.
@@ -76,27 +83,34 @@ const itemClass =
       </template>
     </nav>
 
-    <div class="mt-auto flex items-center justify-center gap-2.5 border-t border-surface pt-4 lg:justify-start">
-      <Avatar
-        :label="initials(user)"
-        shape="circle"
-        class="tint-success size-9 shrink-0 text-meta font-semibold"
-        aria-hidden="true"
-      />
-      <!-- Visible on desktop; on the tablet rail only the avatar shows, so screen readers get the text. -->
-      <div class="sr-only lg:not-sr-only lg:flex lg:min-w-0 lg:flex-1 lg:flex-col lg:gap-1">
-        <span class="truncate text-sm/[1.125rem] font-semibold">{{ fullName(user) }}</span>
-        <span class="flex flex-wrap gap-1">
-          <Tag
-            v-for="role in user.roles"
-            :key="role"
-            :value="roleTags[role].label"
-            :severity="roleTags[role].severity"
-            class="px-1.5 py-px text-[0.6875rem]/3.5"
-            :class="roleTags[role].class"
-          />
-        </span>
-      </div>
+    <!-- The user block opens your profile. -->
+    <div class="mt-auto border-t border-surface pt-4">
+      <RouterLink
+        :to="{ name: 'profile' }"
+        class="focus-ring flex items-center justify-center gap-2.5 rounded-lg lg:justify-start"
+        title="Мой профиль"
+      >
+        <Avatar
+          :label="names.initials"
+          shape="circle"
+          class="tint-success size-9 shrink-0 text-meta font-semibold"
+          aria-hidden="true"
+        />
+        <!-- Visible on desktop; on the tablet rail only the avatar shows, so screen readers get the text. -->
+        <div class="sr-only lg:not-sr-only lg:flex lg:min-w-0 lg:flex-1 lg:flex-col lg:gap-1">
+          <span class="truncate text-sm/[1.125rem] font-semibold">{{ names.fullName }}</span>
+          <span class="flex flex-wrap gap-1">
+            <Tag
+              v-for="role in user.roles"
+              :key="role"
+              :value="roleTags[role].label"
+              :severity="roleTags[role].severity"
+              class="px-1.5 py-px text-[0.6875rem]/3.5"
+              :class="roleTags[role].class"
+            />
+          </span>
+        </div>
+      </RouterLink>
     </div>
   </aside>
 </template>

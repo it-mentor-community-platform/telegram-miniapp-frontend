@@ -18,12 +18,15 @@ interface TelegramWebApp {
   initData: string
   initDataUnsafe: {
     user?: TelegramWebAppUser
+    // The `startapp` parameter of the link that opened the Mini App.
+    start_param?: string
   }
   platform: string
   colorScheme?: 'light' | 'dark'
   BackButton?: TelegramBackButton
   ready: () => void
   close: () => void
+  openTelegramLink?: (url: string) => void
   expand?: () => void
   onEvent?: (eventType: 'themeChanged', callback: () => void) => void
   offEvent?: (eventType: 'themeChanged', callback: () => void) => void

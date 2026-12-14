@@ -5,7 +5,8 @@ import 'primeicons/primeicons.css'
 import App from './App.vue'
 import { router } from './router'
 import { authenticate } from './session'
-import { bindBackButton, initTelegram } from './telegram'
+import { deepLinkLocation } from './deepLinks'
+import { bindBackButton, initTelegram, startParam } from './telegram'
 import { AppPreset } from './theme'
 import './styles.css'
 
@@ -27,5 +28,12 @@ app.use(PrimeVue, {
 })
 app.use(router)
 bindBackButton(router)
+
+// A deep link opens its screen in place of home. Only when the app starts at home: reloading the Mini
+// App on another screen keeps the same launch parameters and must stay where it is.
+const deepLink = deepLinkLocation(startParam)
+if (deepLink && window.location.pathname === '/') {
+  router.replace(deepLink)
+}
 
 app.mount('#app')
