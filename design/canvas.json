@@ -883,14 +883,6 @@
       "w": 390,
       "x": 6580,
       "y": 9200
-    },
-    "PublicProfile-Guest.dc.html": {
-      "h": 1040,
-      "is_interactive": true,
-      "title": "Профиль участника · гость на сайте",
-      "w": 390,
-      "x": 2820,
-      "y": 10980
     }
   },
   "createdOnFiles": {
@@ -1008,7 +1000,7 @@
     },
     "prPubTitle": {
       "kind": "title1",
-      "maxW": 3210,
+      "maxW": 2740,
       "text": "Профиль · Профиль участника",
       "w": 240,
       "x": 0,
@@ -1127,7 +1119,6 @@
     "PublicProfile-Error.dc.html",
     "PublicProfile-NotFound.dc.html",
     "PublicProfile-NoName.dc.html",
-    "PublicProfile-Guest.dc.html",
     "ProfileProjectRow.dc.html"
   ],
   "pages": [],

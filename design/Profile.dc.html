@@ -26,22 +26,9 @@ input::placeholder{color:#94a3b8}
 <div style="flex: 1; min-width: 0; box-sizing: border-box; padding: {{L.areaPad}}; display: flex; justify-content: center; align-items: {{L.areaAlign}}">
 <div style="width: {{L.colW}}; max-width: {{L.maxW}}; height: {{L.rootH}}; box-sizing: border-box; padding: {{L.rootPad}}; display: {{L.display}}; flex-direction: column; grid-template-columns: {{L.cols}}; align-content: start; align-items: {{L.items}}; column-gap: {{L.colGap}}; gap: 16px; background: {{L.rootBg}}; border: {{L.rootBorder}}; border-radius: {{L.rootRadius}}; box-shadow: {{L.rootShadow}}; color: {{t.text}}; font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased">
 
-<sc-if value="{{showCrumbs}}" hint-placeholder-val="{{ true }}">
 <div style="margin: -12px 0 -8px 0">
 <dc-import name="Breadcrumbs" items="{{crumbs}}" home-href="{{L.home}}" dark="{{dark}}" hint-size="100%,44px"></dc-import>
 </div>
-</sc-if>
-
-<!-- Website visitor who is not signed in: no shell or breadcrumbs, only ways into the app. -->
-<sc-if value="{{guest}}" hint-placeholder-val="{{ false }}">
-<nav aria-label="Вход" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
-<a href="{{deepLink}}" class="hv-btn hv-{{tk}}" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 44px; border-radius: 8px; background: {{t.btnBg}}; color: {{t.btnText}}; font-size: 14px; font-weight: 600; text-decoration: none">
-<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"></path><path d="M20 4 10 14"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg>
-Открыть в Telegram
-</a>
-<a href="#" class="hv-card hv-{{tk}}" style="display: flex; align-items: center; justify-content: center; height: 44px; box-sizing: border-box; border-radius: 8px; border: 1px solid {{t.inputBorder}}; background: {{t.card}}; color: {{t.primaryText}}; font-size: 14px; font-weight: 600; text-decoration: none">Войти</a>
-</nav>
-</sc-if>
 
 <sc-if value="{{loaded}}" hint-placeholder-val="{{ true }}">
 
@@ -316,7 +303,7 @@ input::placeholder{color:#94a3b8}
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["own","public"],"default":"own"},"scenario":{"editor":"enum","options":["Студент","Пустой профиль","Редактирование имени","Имя не указано","Редактирование GitHub","GitHub — неверный формат","GitHub — занят","Сохранение","Ошибка сохранения","Ментор","Без username в Telegram","Загрузка","Ошибка загрузки","Профиль не найден","Сегодняшний API","Без имени","Сайт","Гость на сайте"],"default":"Студент"},"dark":{"editor":"boolean","default":false},"layout":{"editor":"enum","options":["mobile","tablet","desktop"],"default":"mobile"},"$preview":{"width":390,"height":1040}}'>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["own","public"],"default":"own"},"scenario":{"editor":"enum","options":["Студент","Пустой профиль","Редактирование имени","Имя не указано","Редактирование GitHub","GitHub — неверный формат","GitHub — занят","Сохранение","Ошибка сохранения","Ментор","Без username в Telegram","Загрузка","Ошибка загрузки","Профиль не найден","Сегодняшний API","Без имени","Сайт"],"default":"Студент"},"dark":{"editor":"boolean","default":false},"layout":{"editor":"enum","options":["mobile","tablet","desktop"],"default":"mobile"},"$preview":{"width":390,"height":1040}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -393,8 +380,6 @@ class Component extends DCLogic {
       'Ошибка загрузки': { mode: 'error', h: 1040 },
       'Профиль не найден': { mode: 'notFound', h: 1040 },
       'Сегодняшний API': { today: true, p: { roles: [] }, h: 1040 },
-      // Website visitor who is not signed in.
-      'Гость на сайте': { guest: true, h: 1040 },
       // Imported from the spreadsheet, never opened the app: no name yet.
       'Без имени': { p: {
         first: '', last: '', tg: 't.me/dkozlov_dev', gh: 'dkozlov',
@@ -439,7 +424,7 @@ class Component extends DCLogic {
     const DESK = ['Main', 'Repetition', 'Categories', 'Topic', 'Stats', 'Review', 'Review-Done', 'Projects', 'Projects-Multi', 'Projects-Loading', 'ProjectType', 'ProjectType-List', 'ProjectType-Submitted', 'ProjectType-Loading', 'ProjectType-NotFound', 'Implementation', 'Impl-Hangman', 'AuthError', 'DevLogin'];
     const dk = (h) => (wide && typeof h === 'string' && DESK.includes(h.replace('.dc.html', ''))) ? h.replace('.dc.html', '-Desktop.dc.html') : h;
     const L = {
-      wide, desk, mobileOnly: !wide, shell: wide && !c.guest, role: 'Студент',
+      wide, desk, mobileOnly: !wide, shell: wide, role: 'Студент',
       frameW: desk ? 1280 : wide ? 834 : 390,
       frameH: wide ? (desk ? 1000 : 1240) : c.h,
       areaPad: !wide ? '0' : desk ? '32px 40px 48px' : '24px 24px 40px', areaAlign: 'flex-start',
@@ -459,8 +444,7 @@ class Component extends DCLogic {
     const copied = web && (this.state.copied !== undefined ? this.state.copied : !!c.copied);
     return {
       layout, L, dk, tk: dark ? 'd' : 'l', t, dark, own, p, roles, tracks, projects,
-      crumbs: [], showCrumbs: !c.guest, guest: !!c.guest,
-      deepLink: 'https://t.me/it_mentor_community_bot?startapp=profile_' + profileId,
+      crumbs: [],
       web, shareTg: !web, copied, webPath: '/profiles/' + profileId,
       shareLabel: web ? 'Скопировать ссылку на профиль' : 'Поделиться профилем',
       share: () => (web ? this.setState({ copied: true }) : null),

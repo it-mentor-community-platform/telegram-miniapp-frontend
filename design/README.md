@@ -33,7 +33,7 @@ state via `<dc-import>`. Change a base screen and every state of it changes too.
 | `Projects.dc.html` (nothing submitted) | `Projects-Java3` (Java 3/6), scenario «Java и Python» (two tracks; desktop board `Projects-TwoTracks-Desktop` only), `Projects-Multi` (Java/Python/Go + C#), `Projects-Java6` (roadmap complete), `Projects-Other` (only C# and Rust), `Projects-Loading` (first load, skeletons), `Projects-Error` (load failed, retry) |
 | `ProjectType.dc.html` (Hangman, first submission, nothing filled in → «Сдать проект» disabled) | `ProjectType-Empty` (Currency Exchange, first submission), `ProjectType-List` (3 implementations), `ProjectType-AddOther` (new implementation, other language "Rust"), `ProjectType-Duplicate` (repository already registered), `ProjectType-Loading` (first load: form shown, status and list are skeletons), `ProjectType-LoadError` (implementations failed to load: form stays, retry in place of the list), `ProjectType-Submitting` (request in flight), `ProjectType-SubmitError` (server / network error on submit), `ProjectType-InvalidUrl` (GitHub and deploy URLs fail validation), `ProjectType-Submitted` (first implementation just submitted), `ProjectType-SubmittedMore` (another implementation added to a list of 3), `ProjectType-NotFound` (unknown slug) |
 | `Implementation.dc.html` (Currency Exchange, deploy + 2 reviews) | `Impl-Hangman` (no reviews, no deploy section), `Impl-NoDeploy`, `Impl-EditGithub`, `Impl-GithubTaken` (new URL already in use), `Impl-EditDeploy` |
-| `Profile.dc.html` (`mode="own"`, student Сергей Иванов: header, contacts, «Поделиться профилем») | `Profile-Empty` (no GitHub), `Profile-EditName`, `Profile-NameInvalid` («Укажите имя»), `Profile-EditGithub`, `Profile-GithubInvalid`, `Profile-GithubTaken`, `Profile-Saving`, `Profile-SaveError`, `Profile-Mentor` («Ментор» tag), `Profile-NoTelegram` (no Telegram username), `Profile-Loading`, `Profile-Error`, `Profile-Today` (what ships with today's API: no «Поделиться профилем»), `Profile-Web` (website: «Скопировать ссылку на профиль» → «Ссылка скопирована»); public mode (`mode="public"`): `PublicProfile` (Анна Смирнова, Python 2/6), `PublicProfile-Today` (name + contacts only), `PublicProfile-Loading`, `PublicProfile-Error`, `PublicProfile-NotFound`, `PublicProfile-NoName` (imported profile without a name), `PublicProfile-Guest` (website, not signed in) |
+| `Profile.dc.html` (`mode="own"`, student Сергей Иванов: header, contacts, «Поделиться профилем») | `Profile-Empty` (no GitHub), `Profile-EditName`, `Profile-NameInvalid` («Укажите имя»), `Profile-EditGithub`, `Profile-GithubInvalid`, `Profile-GithubTaken`, `Profile-Saving`, `Profile-SaveError`, `Profile-Mentor` («Ментор» tag), `Profile-NoTelegram` (no Telegram username), `Profile-Loading`, `Profile-Error`, `Profile-Today` (what ships with today's API: no «Поделиться профилем»), `Profile-Web` (website: «Скопировать ссылку на профиль» → «Ссылка скопирована»); public mode (`mode="public"`): `PublicProfile` (Анна Смирнова, Python 2/6), `PublicProfile-Today` (name + contacts only), `PublicProfile-Loading`, `PublicProfile-Error`, `PublicProfile-NotFound`, `PublicProfile-NoName` (imported profile without a name) |
 | `Review.dc.html` (question) | `Review-Answer` (answer revealed), `Review-Done` (session summary) |
 | `AuthError.dc.html` (opened outside Telegram) | `AuthError-Failed` (Telegram login rejected or backend unavailable), `AuthError-Expired` (session expired) |
 | `DevLogin.dc.html` (dummy login, empty form) | `DevLogin-Filled` (valid values, «Войти» enabled), `DevLogin-Loading` (request in flight), `DevLogin-NotFound` (404 under the user field), `DevLogin-InvalidUrl` (username in the wrong format), `DevLogin-Error` (500 / network), `DevLogin-Expired` (dummy session ran out) |
@@ -307,15 +307,13 @@ for now, although `user-profiles.md` lists them as part of a profile (see Open q
 - **Non-students** (mentor / admin without projects) — progress and projects sections are hidden.
 - **Links to a profile** — keyed by the profile id (`Profiles.id`), in two formats: website
   `/profiles/<profileId>` and Mini App `startapp=profile_<profileId>` (see [Routes](#routes)). Your
-  own id comes from `GET /api/profile/profile` (not returned yet — see Open questions).
+  own id is `profile_id` from `GET /api/profile/profile`.
 - **Поделиться профилем** — depends on the UI. Mini App: opens Telegram's share sheet with the
   `profile_<profileId>` deep link; no extra state. Website (`Profile-Web`): «Скопировать ссылку на
   профиль» copies the website link and shows «Ссылка скопирована · /profiles/<profileId>» under the
   button for a few seconds.
-- **Guest on the website** (`PublicProfile-Guest`) — anyone with the website link sees a public
-  profile without logging in. No app shell and no breadcrumbs; at the top two buttons:
-  «Открыть в Telegram» (the deep link to the same profile) and «Войти» (website login — not designed
-  yet). Content is the same as `PublicProfile`.
+- **Access** — profiles are only for signed-in users, in the Mini App and on the website alike;
+  there is no guest view.
 - **Loading** — skeletons for the avatar, name and tags and both contact rows; the public profile
   adds a two-track progress card; breadcrumbs render. **Load failed** — error `Message` «Не удалось загрузить
   профиль. Проверьте соединение и попробуйте ещё раз.» + «Попробовать снова» in place of the content.
@@ -324,9 +322,13 @@ for now, although `user-profiles.md` lists them as part of a profile (see Open q
   any request) — the `ProjectType-NotFound` layout: «Профиль не найден», «Проверьте ссылку —
   возможно, в ней ошибка.», «На главную» (profiles are never deleted, so the copy doesn't suggest
   that).
-- **Today's API** — `Profile-Today` (own) is everything except «Поделиться профилем»;
-  `PublicProfile-Today` has only the name and contacts (no roles, progress or projects in the public
-  endpoint yet).
+- **Data sources** — own: `GET /api/profile/profile` (name, links, `profile_id`), roles from the
+  session, Telegram photo from init data. Public: `GET /api/profile/profile/{id}`, then roadmap
+  progress from `GET /api/project/projects/by-user/{telegram_user_id}/summary`. The API has no roles
+  for other members, so the public profile shows no role tags (as `PublicProfile-Today`) and the
+  progress card stands in for "is a student": it shows when there is ≥ 1 tracked track. Your own
+  `telegram_user_id` on `/profiles/:profileId` redirects to `/profile`. `Profile-Today` and
+  `PublicProfile-Today` are the earlier, smaller API and are no longer needed.
 - Entry points: the «Профиль» row on `Main` («Имя и контакты», no badge) and the
   avatar + name block in the home header.
 
@@ -354,7 +356,7 @@ for now, although `user-profiles.md` lists them as part of a profile (see Open q
 | `/student/projects/:projectType` | `student-project` | Project page | 🏠 › Мои проекты |
 | `/student/projects/:projectType/implementations/:implementationId` | `student-implementation` | Implementation page | 🏠 › Мои проекты › {project name} |
 | `/profile` | `profile` | My profile (`Profile`, own) | 🏠 |
-| `/profiles/:profileId` | `public-profile` | Another member's profile (`Profile`, public); open without login on the website; your own id redirects to `/profile` | 🏠 (none for a guest) |
+| `/profiles/:profileId` | `public-profile` | Another member's profile (`Profile`, public); your own id redirects to `/profile` | 🏠 |
 
 Use route **names** in code (`{ name: 'student-project', params: { projectType } }`), not
 hard-coded paths, so prefixes can change without touching screens. A `/student` route record
@@ -399,8 +401,7 @@ in `startapp`, so it is a short code mapped to a route on startup (read from the
 
 The same app also runs as a regular website with its own login. Every route above is also its website
 URL, relative to the app's origin (e.g. `/profiles/42`) — no domain in code. Deep links
-are only for opening the Mini App from Telegram. A public profile is the one route a website visitor
-can open without logging in.
+are only for opening the Mini App from Telegram. Every route needs a signed-in user.
 
 ### Router mode
 
@@ -547,12 +548,11 @@ recovered from there.
 
 - **Profile** (see `meta/business-analytics/functionality/user-profiles.md` → Открытые вопросы and
   `meta/system-analytics/services/profile-service/index.md` → Доработки для Mini App): reviews on the
-  profile; profile `id` in responses (needed for «Поделиться профилем», both profile links and the
-  own-id redirect); `GET /api/profile/profile/{id}` readable without login (gateway exception) for
-  website guests; roles, progress and projects in the public profile, also readable without login;
-  409 for a GitHub link taken
-  by another profile (today the value is silently dropped with 200); names edited in the app are
-  overwritten from Telegram on every login; removing the GitHub link.
+  profile; roles of other members (no endpoint); projects in the public profile (hidden for now);
+  409 for a GitHub link taken by another profile — only on the unmerged profile-service branch
+  `feature-update-patch-profile-endpoint-118`; until then the value is silently dropped with 200, and
+  the app treats a 200 that comes back without the sent link as taken; names edited in the app are
+  overwritten from Telegram on every login (`ProfileService.upsertProfile`); removing the GitHub link.
 
 - Mapping is settled: «Не помню» = 0, «Отрывочно» = 2, «С пробелами» = 3, «Отлично» = 5.
   The API still does not provide intervals for the rating buttons.
