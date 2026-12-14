@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useId, useTemplateRef, watch } from 'vue'
-import Avatar from 'primevue/avatar'
 import Button from 'primevue/button'
 import Card from 'primevue/card'
 import InputText from 'primevue/inputtext'
@@ -9,6 +8,7 @@ import Tag from 'primevue/tag'
 import { ApiError } from '../../api'
 import { NAME_MAX_LENGTH, profileInitials, profileTitle, type Profile } from '../../profile'
 import type { Role } from '../../session'
+import UserAvatar from '../../components/UserAvatar.vue'
 import { roleTags } from '../../user'
 
 // Avatar, name and role tags; on your own profile also the inline name editor
@@ -96,14 +96,7 @@ async function onSave() {
     <template #content>
       <section class="flex flex-col gap-4" aria-label="Профиль">
         <div class="flex items-center gap-3.5">
-          <Avatar
-            :image="photoUrl"
-            :label="photoUrl ? undefined : initials"
-            shape="circle"
-            class="tint-success size-16 shrink-0 text-[1.375rem] font-semibold"
-            :aria-label="photoUrl ? 'Фото профиля' : undefined"
-            :aria-hidden="photoUrl ? undefined : 'true'"
-          />
+          <UserAvatar :initials="initials" :photo-url="photoUrl" class="size-16 shrink-0 text-[1.375rem] font-semibold" />
           <div class="flex min-w-0 flex-1 flex-col gap-2">
             <h1 v-if="!editing" class="text-page font-bold wrap-anywhere">{{ title }}</h1>
             <h1 v-else class="sr-only">{{ title }}</h1>
