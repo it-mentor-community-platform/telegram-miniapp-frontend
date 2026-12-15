@@ -9,12 +9,72 @@
       "x": 2820,
       "y": 12640
     },
+    "AppShell.dc.html": {
+      "h": 800,
+      "title": "AppShell · десктоп",
+      "w": 248,
+      "x": 0,
+      "y": 23728
+    },
+    "AuthError-Desktop.dc.html": {
+      "h": 800,
+      "is_interactive": true,
+      "title": "Вход · вне Telegram · десктоп",
+      "w": 1280,
+      "x": 2274,
+      "y": 15680
+    },
+    "AuthError-Expired.dc.html": {
+      "h": 844,
+      "title": "Вход · сессия истекла",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "AuthError-Failed.dc.html": {
+      "h": 844,
+      "title": "Вход · ошибка",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "AuthError.dc.html": {
+      "h": 844,
+      "title": "Вход · вне Telegram",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
     "Breadcrumbs.dc.html": {
       "h": 44,
       "title": "Breadcrumbs",
       "w": 358,
       "x": 470,
       "y": 12640
+    },
+    "Categories-Desktop.dc.html": {
+      "h": 840,
+      "is_interactive": true,
+      "title": "Все темы · десктоп",
+      "w": 1280,
+      "x": 2274,
+      "y": 17352
+    },
+    "Categories-Error.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Все темы · Ошибка загрузки",
+      "w": 390,
+      "x": 4700,
+      "y": 2980
+    },
+    "Categories-Loading.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Все темы · Загрузка",
+      "w": 390,
+      "x": 4230,
+      "y": 2980
     },
     "Categories.dc.html": {
       "h": 1240,
@@ -24,6 +84,14 @@
       "x": 470,
       "y": 2980
     },
+    "Components-Desktop.dc.html": {
+      "h": 2640,
+      "is_interactive": true,
+      "title": "Каталог компонентов · десктоп",
+      "w": 1280,
+      "x": 328,
+      "y": 23728
+    },
     "Components.dc.html": {
       "h": 2480,
       "is_interactive": true,
@@ -31,6 +99,70 @@
       "w": 390,
       "x": 0,
       "y": 12640
+    },
+    "DevLogin-Desktop.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "Dev-вход · пустая форма · десктоп",
+      "w": 1280,
+      "x": 3634,
+      "y": 15680
+    },
+    "DevLogin-Error.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Dev-вход · ошибка",
+      "w": 390,
+      "x": 1880,
+      "y": 1740
+    },
+    "DevLogin-Expired.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Dev-вход · сессия истекла",
+      "w": 390,
+      "x": 2350,
+      "y": 1740
+    },
+    "DevLogin-Filled.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Dev-вход · заполнено",
+      "w": 390,
+      "x": 470,
+      "y": 1740
+    },
+    "DevLogin-InvalidUrl.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Dev-вход · неверный username",
+      "w": 390,
+      "x": 2820,
+      "y": 1740
+    },
+    "DevLogin-Loading.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Dev-вход · загрузка",
+      "w": 390,
+      "x": 940,
+      "y": 1740
+    },
+    "DevLogin-NotFound.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Dev-вход · 404",
+      "w": 390,
+      "x": 1410,
+      "y": 1740
+    },
+    "DevLogin.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Dev-вход · пустая форма",
+      "w": 390,
+      "x": 0,
+      "y": 1740
     },
     "EmptyState.dc.html": {
       "h": 120,
@@ -63,6 +195,14 @@
       "x": 1880,
       "y": 7540
     },
+    "Impl-Hangman-Desktop.dc.html": {
+      "h": 800,
+      "is_interactive": true,
+      "title": "2 · Виселица — без ревью · десктоп",
+      "w": 1280,
+      "x": 1360,
+      "y": 22368
+    },
     "Impl-Hangman.dc.html": {
       "h": 1040,
       "is_interactive": true,
@@ -79,6 +219,14 @@
       "x": 940,
       "y": 7540
     },
+    "Implementation-Desktop.dc.html": {
+      "h": 800,
+      "is_interactive": true,
+      "title": "1 · Обмен валют — деплой и 2 ревью · десктоп",
+      "w": 1280,
+      "x": 0,
+      "y": 22368
+    },
     "Implementation.dc.html": {
       "h": 1040,
       "is_interactive": true,
@@ -92,6 +240,22 @@
       "w": 80,
       "x": 2222,
       "y": 12640
+    },
+    "Main-Desktop.dc.html": {
+      "h": 800,
+      "is_interactive": true,
+      "title": "Главная · десктоп",
+      "w": 1280,
+      "x": 0,
+      "y": 15680
+    },
+    "Main-Tablet.dc.html": {
+      "h": 1112,
+      "is_interactive": true,
+      "title": "Главная · планшет",
+      "w": 834,
+      "x": 1360,
+      "y": 15680
     },
     "Main.dc.html": {
       "h": 1200,
@@ -108,6 +272,140 @@
       "x": 1784,
       "y": 12640
     },
+    "Profile-EditGithub.dc.html": {
+      "h": 1040,
+      "is_interactive": true,
+      "title": "Мой профиль · редактирование GitHub",
+      "w": 390,
+      "x": 1880,
+      "y": 9200
+    },
+    "Profile-EditName.dc.html": {
+      "h": 1040,
+      "is_interactive": true,
+      "title": "Мой профиль · редактирование имени",
+      "w": 390,
+      "x": 940,
+      "y": 9200
+    },
+    "Profile-Empty.dc.html": {
+      "h": 1040,
+      "is_interactive": true,
+      "title": "Мой профиль · пустой",
+      "w": 390,
+      "x": 470,
+      "y": 9200
+    },
+    "Profile-Error.dc.html": {
+      "h": 1040,
+      "is_interactive": true,
+      "title": "Мой профиль · ошибка загрузки",
+      "w": 390,
+      "x": 5170,
+      "y": 9200
+    },
+    "Profile-GithubInvalid.dc.html": {
+      "h": 1040,
+      "is_interactive": true,
+      "title": "Мой профиль · неверный GitHub",
+      "w": 390,
+      "x": 2350,
+      "y": 9200
+    },
+    "Profile-GithubTaken.dc.html": {
+      "h": 1040,
+      "is_interactive": true,
+      "title": "Мой профиль · GitHub занят",
+      "w": 390,
+      "x": 2820,
+      "y": 9200
+    },
+    "Profile-Loading.dc.html": {
+      "h": 1040,
+      "is_interactive": true,
+      "title": "Мой профиль · загрузка",
+      "w": 390,
+      "x": 4700,
+      "y": 9200
+    },
+    "Profile-Mentor.dc.html": {
+      "h": 1040,
+      "is_interactive": true,
+      "title": "Мой профиль · ментор",
+      "w": 390,
+      "x": 4230,
+      "y": 9200
+    },
+    "Profile-NameInvalid.dc.html": {
+      "h": 1040,
+      "is_interactive": true,
+      "title": "Мой профиль · имя не указано",
+      "w": 390,
+      "x": 1410,
+      "y": 9200
+    },
+    "Profile-NoTelegram.dc.html": {
+      "h": 1040,
+      "is_interactive": true,
+      "title": "Мой профиль · без username в Telegram",
+      "w": 390,
+      "x": 6110,
+      "y": 9200
+    },
+    "Profile-SaveError.dc.html": {
+      "h": 1040,
+      "is_interactive": true,
+      "title": "Мой профиль · ошибка сохранения",
+      "w": 390,
+      "x": 3760,
+      "y": 9200
+    },
+    "Profile-Saving.dc.html": {
+      "h": 1040,
+      "is_interactive": true,
+      "title": "Мой профиль · сохранение",
+      "w": 390,
+      "x": 3290,
+      "y": 9200
+    },
+    "Profile-Today.dc.html": {
+      "h": 1040,
+      "is_interactive": true,
+      "title": "Мой профиль · текущий API",
+      "w": 390,
+      "x": 5640,
+      "y": 9200
+    },
+    "Profile-Web.dc.html": {
+      "h": 1040,
+      "is_interactive": true,
+      "title": "Мой профиль · сайт",
+      "w": 390,
+      "x": 6580,
+      "y": 9200
+    },
+    "Profile.dc.html": {
+      "h": 1040,
+      "is_interactive": true,
+      "title": "Мой профиль · студент",
+      "w": 390,
+      "x": 0,
+      "y": 9200
+    },
+    "ProfileProjectRow.dc.html": {
+      "h": 88,
+      "title": "ProfileProjectRow",
+      "w": 358,
+      "x": 3696,
+      "y": 12640
+    },
+    "ProjectRow.dc.html": {
+      "h": 72,
+      "title": "ProjectRow",
+      "w": 358,
+      "x": 3258,
+      "y": 12640
+    },
     "ProjectType-AddOther.dc.html": {
       "h": 1240,
       "is_interactive": true,
@@ -115,6 +413,14 @@
       "w": 390,
       "x": 1410,
       "y": 5980
+    },
+    "ProjectType-Desktop.dc.html": {
+      "h": 840,
+      "is_interactive": true,
+      "title": "1 · Виселица — первая сдача · десктоп",
+      "w": 1280,
+      "x": 0,
+      "y": 20696
     },
     "ProjectType-Duplicate.dc.html": {
       "h": 1240,
@@ -132,6 +438,22 @@
       "x": 470,
       "y": 5980
     },
+    "ProjectType-InvalidUrl.dc.html": {
+      "h": 1240,
+      "is_interactive": true,
+      "title": "10 · Неверные ссылки",
+      "w": 390,
+      "x": 4230,
+      "y": 5980
+    },
+    "ProjectType-List-Desktop.dc.html": {
+      "h": 840,
+      "is_interactive": true,
+      "title": "3 · Обмен валют — 3 реализации · десктоп",
+      "w": 1280,
+      "x": 1360,
+      "y": 20696
+    },
     "ProjectType-List.dc.html": {
       "h": 1240,
       "is_interactive": true,
@@ -140,6 +462,94 @@
       "x": 940,
       "y": 5980
     },
+    "ProjectType-LoadError.dc.html": {
+      "h": 1240,
+      "is_interactive": true,
+      "title": "7 · Ошибка загрузки",
+      "w": 390,
+      "x": 2820,
+      "y": 5980
+    },
+    "ProjectType-Loading-Desktop.dc.html": {
+      "h": 840,
+      "is_interactive": true,
+      "title": "6 · Загрузка · десктоп",
+      "w": 1280,
+      "x": 2720,
+      "y": 20696
+    },
+    "ProjectType-Loading.dc.html": {
+      "h": 1240,
+      "is_interactive": true,
+      "title": "6 · Загрузка",
+      "w": 390,
+      "x": 2350,
+      "y": 5980
+    },
+    "ProjectType-NotFound-Desktop.dc.html": {
+      "h": 800,
+      "is_interactive": true,
+      "title": "13 · Проект не найден · десктоп",
+      "w": 1280,
+      "x": 5440,
+      "y": 20696
+    },
+    "ProjectType-NotFound.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "13 · Проект не найден",
+      "w": 390,
+      "x": 5640,
+      "y": 5980
+    },
+    "ProjectType-SubmitError.dc.html": {
+      "h": 1240,
+      "is_interactive": true,
+      "title": "9 · Ошибка отправки",
+      "w": 390,
+      "x": 3760,
+      "y": 5980
+    },
+    "ProjectType-Submitted-Desktop.dc.html": {
+      "h": 840,
+      "is_interactive": true,
+      "title": "11 · Сдан впервые · десктоп",
+      "w": 1280,
+      "x": 4080,
+      "y": 20696
+    },
+    "ProjectType-Submitted.dc.html": {
+      "h": 1240,
+      "is_interactive": true,
+      "title": "11 · Сдан впервые",
+      "w": 390,
+      "x": 4700,
+      "y": 5980
+    },
+    "ProjectType-SubmittedMore.dc.html": {
+      "h": 1240,
+      "is_interactive": true,
+      "title": "12 · Новая реализация сдана",
+      "w": 390,
+      "x": 5170,
+      "y": 5980
+    },
+    "ProjectType-Submitting.dc.html": {
+      "h": 1240,
+      "is_interactive": true,
+      "title": "8 · Отправка",
+      "w": 390,
+      "x": 3290,
+      "y": 5980
+    },
+    "ProjectType-Tablet.dc.html": {
+      "h": 1112,
+      "is_interactive": true,
+      "title": "Страница проекта · 3 реализации · планшет",
+      "w": 834,
+      "x": 6800,
+      "y": 20696
+    },
     "ProjectType.dc.html": {
       "h": 1240,
       "is_interactive": true,
@@ -147,6 +557,30 @@
       "w": 390,
       "x": 0,
       "y": 5980
+    },
+    "Projects-Desktop.dc.html": {
+      "h": 800,
+      "is_interactive": true,
+      "title": "1 · Ничего не сдано · десктоп",
+      "w": 1280,
+      "x": 0,
+      "y": 19024
+    },
+    "Projects-Error.dc.html": {
+      "h": 960,
+      "is_interactive": true,
+      "title": "7 · Ошибка загрузки",
+      "w": 390,
+      "x": 2820,
+      "y": 4600
+    },
+    "Projects-Java3-Desktop.dc.html": {
+      "h": 800,
+      "is_interactive": true,
+      "title": "2 · Java 3/6 (один трек) · десктоп",
+      "w": 1280,
+      "x": 4994,
+      "y": 19024
     },
     "Projects-Java3.dc.html": {
       "h": 960,
@@ -164,6 +598,30 @@
       "x": 1410,
       "y": 4600
     },
+    "Projects-Loading-Desktop.dc.html": {
+      "h": 800,
+      "is_interactive": true,
+      "title": "6 · Загрузка · десктоп",
+      "w": 1280,
+      "x": 2720,
+      "y": 19024
+    },
+    "Projects-Loading.dc.html": {
+      "h": 960,
+      "is_interactive": true,
+      "title": "6 · Загрузка",
+      "w": 390,
+      "x": 2350,
+      "y": 4600
+    },
+    "Projects-Multi-Desktop.dc.html": {
+      "h": 800,
+      "is_interactive": true,
+      "title": "3 · Несколько языков + C# · десктоп",
+      "w": 1280,
+      "x": 1360,
+      "y": 19024
+    },
     "Projects-Multi.dc.html": {
       "h": 960,
       "is_interactive": true,
@@ -180,6 +638,22 @@
       "x": 1880,
       "y": 4600
     },
+    "Projects-Tablet.dc.html": {
+      "h": 1112,
+      "is_interactive": true,
+      "title": "Мои проекты · несколько языков · планшет",
+      "w": 834,
+      "x": 4080,
+      "y": 19024
+    },
+    "Projects-TwoTracks-Desktop.dc.html": {
+      "h": 800,
+      "is_interactive": true,
+      "title": "2b · Java и Python (два трека) · десктоп",
+      "w": 1280,
+      "x": 6354,
+      "y": 19024
+    },
     "Projects.dc.html": {
       "h": 960,
       "is_interactive": true,
@@ -187,6 +661,86 @@
       "w": 390,
       "x": 0,
       "y": 4600
+    },
+    "PublicProfile-Error.dc.html": {
+      "h": 1040,
+      "is_interactive": true,
+      "title": "Профиль участника · ошибка загрузки",
+      "w": 390,
+      "x": 1410,
+      "y": 10980
+    },
+    "PublicProfile-Loading.dc.html": {
+      "h": 1040,
+      "is_interactive": true,
+      "title": "Профиль участника · загрузка",
+      "w": 390,
+      "x": 940,
+      "y": 10980
+    },
+    "PublicProfile-NoName.dc.html": {
+      "h": 1040,
+      "is_interactive": true,
+      "title": "Профиль участника · без имени",
+      "w": 390,
+      "x": 2350,
+      "y": 10980
+    },
+    "PublicProfile-NotFound.dc.html": {
+      "h": 1040,
+      "is_interactive": true,
+      "title": "Профиль участника · не найден",
+      "w": 390,
+      "x": 1880,
+      "y": 10980
+    },
+    "PublicProfile-Today.dc.html": {
+      "h": 1040,
+      "is_interactive": true,
+      "title": "Профиль участника · текущий API",
+      "w": 390,
+      "x": 470,
+      "y": 10980
+    },
+    "PublicProfile.dc.html": {
+      "h": 1040,
+      "is_interactive": true,
+      "title": "Профиль участника · студент",
+      "w": 390,
+      "x": 0,
+      "y": 10980
+    },
+    "Repetition-Desktop.dc.html": {
+      "h": 800,
+      "is_interactive": true,
+      "title": "Повторение — мои темы · десктоп",
+      "w": 1280,
+      "x": 0,
+      "y": 17352
+    },
+    "Repetition-Error.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Повторение · Ошибка загрузки",
+      "w": 390,
+      "x": 3760,
+      "y": 2980
+    },
+    "Repetition-Loading.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Повторение · Загрузка",
+      "w": 390,
+      "x": 3290,
+      "y": 2980
+    },
+    "Repetition-Tablet.dc.html": {
+      "h": 1112,
+      "is_interactive": true,
+      "title": "Повторение — мои темы · планшет",
+      "w": 834,
+      "x": 1360,
+      "y": 17352
     },
     "Repetition.dc.html": {
       "h": 1040,
@@ -204,12 +758,44 @@
       "x": 1880,
       "y": 2980
     },
+    "Review-Desktop.dc.html": {
+      "h": 800,
+      "is_interactive": true,
+      "title": "Повторение — вопрос · десктоп",
+      "w": 1280,
+      "x": 6354,
+      "y": 17352
+    },
+    "Review-Done-Desktop.dc.html": {
+      "h": 800,
+      "is_interactive": true,
+      "title": "Повторение — итог · десктоп",
+      "w": 1280,
+      "x": 7714,
+      "y": 17352
+    },
     "Review-Done.dc.html": {
       "h": 844,
       "is_interactive": true,
       "title": "Повторение — итог",
       "w": 390,
       "x": 2350,
+      "y": 2980
+    },
+    "Review-Error.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Повторение — вопрос · Ошибка загрузки",
+      "w": 390,
+      "x": 6580,
+      "y": 2980
+    },
+    "Review-Loading.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "Повторение — вопрос · Загрузка",
+      "w": 390,
+      "x": 6110,
       "y": 2980
     },
     "Review.dc.html": {
@@ -234,440 +820,13 @@
       "x": 1346,
       "y": 12640
     },
-    "Stats.dc.html": {
-      "h": 1120,
-      "is_interactive": true,
-      "title": "Статистика",
-      "w": 390,
-      "x": 2820,
-      "y": 2980
-    },
-    "Topic.dc.html": {
-      "h": 1100,
-      "is_interactive": true,
-      "title": "Тема",
-      "w": 390,
-      "x": 940,
-      "y": 2980
-    },
-    "ProjectRow.dc.html": {
-      "x": 3258,
-      "y": 12640,
-      "w": 358,
-      "h": 72,
-      "title": "ProjectRow"
-    },
-    "AuthError.dc.html": {
-      "x": 470,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "Вход · вне Telegram"
-    },
-    "AuthError-Failed.dc.html": {
-      "x": 940,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "Вход · ошибка"
-    },
-    "AuthError-Expired.dc.html": {
-      "x": 1410,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "Вход · сессия истекла"
-    },
-    "DevLogin.dc.html": {
-      "x": 0,
-      "y": 1740,
-      "w": 390,
-      "h": 844,
-      "title": "Dev-вход · пустая форма",
-      "is_interactive": true
-    },
-    "DevLogin-Filled.dc.html": {
-      "x": 470,
-      "y": 1740,
-      "w": 390,
-      "h": 844,
-      "title": "Dev-вход · заполнено",
-      "is_interactive": true
-    },
-    "DevLogin-Loading.dc.html": {
-      "x": 940,
-      "y": 1740,
-      "w": 390,
-      "h": 844,
-      "title": "Dev-вход · загрузка",
-      "is_interactive": true
-    },
-    "DevLogin-NotFound.dc.html": {
-      "x": 1410,
-      "y": 1740,
-      "w": 390,
-      "h": 844,
-      "title": "Dev-вход · 404",
-      "is_interactive": true
-    },
-    "DevLogin-Error.dc.html": {
-      "x": 1880,
-      "y": 1740,
-      "w": 390,
-      "h": 844,
-      "title": "Dev-вход · ошибка",
-      "is_interactive": true
-    },
-    "DevLogin-Expired.dc.html": {
-      "x": 2350,
-      "y": 1740,
-      "w": 390,
-      "h": 844,
-      "title": "Dev-вход · сессия истекла",
-      "is_interactive": true
-    },
-    "Projects-Loading.dc.html": {
-      "x": 2350,
-      "y": 4600,
-      "w": 390,
-      "h": 960,
-      "title": "6 · Загрузка",
-      "is_interactive": true
-    },
-    "Projects-Error.dc.html": {
-      "x": 2820,
-      "y": 4600,
-      "w": 390,
-      "h": 960,
-      "title": "7 · Ошибка загрузки",
-      "is_interactive": true
-    },
-    "ProjectType-Loading.dc.html": {
-      "x": 2350,
-      "y": 5980,
-      "w": 390,
-      "h": 1240,
-      "title": "6 · Загрузка",
-      "is_interactive": true
-    },
-    "ProjectType-LoadError.dc.html": {
-      "x": 2820,
-      "y": 5980,
-      "w": 390,
-      "h": 1240,
-      "title": "7 · Ошибка загрузки",
-      "is_interactive": true
-    },
-    "ProjectType-Submitting.dc.html": {
-      "x": 3290,
-      "y": 5980,
-      "w": 390,
-      "h": 1240,
-      "title": "8 · Отправка",
-      "is_interactive": true
-    },
-    "ProjectType-SubmitError.dc.html": {
-      "x": 3760,
-      "y": 5980,
-      "w": 390,
-      "h": 1240,
-      "title": "9 · Ошибка отправки",
-      "is_interactive": true
-    },
-    "ProjectType-InvalidUrl.dc.html": {
-      "x": 4230,
-      "y": 5980,
-      "w": 390,
-      "h": 1240,
-      "title": "10 · Неверные ссылки",
-      "is_interactive": true
-    },
-    "ProjectType-Submitted.dc.html": {
-      "x": 4700,
-      "y": 5980,
-      "w": 390,
-      "h": 1240,
-      "title": "11 · Сдан впервые",
-      "is_interactive": true
-    },
-    "ProjectType-SubmittedMore.dc.html": {
-      "x": 5170,
-      "y": 5980,
-      "w": 390,
-      "h": 1240,
-      "title": "12 · Новая реализация сдана",
-      "is_interactive": true
-    },
-    "ProjectType-NotFound.dc.html": {
-      "x": 5640,
-      "y": 5980,
-      "w": 390,
-      "h": 844,
-      "title": "13 · Проект не найден",
-      "is_interactive": true
-    },
-    "Main-Desktop.dc.html": {
-      "x": 0,
-      "y": 15680,
-      "w": 1280,
-      "h": 800,
-      "title": "Главная · десктоп",
-      "is_interactive": true
-    },
-    "Main-Tablet.dc.html": {
-      "x": 1360,
-      "y": 15680,
-      "w": 834,
-      "h": 1112,
-      "title": "Главная · планшет",
-      "is_interactive": true
-    },
-    "AuthError-Desktop.dc.html": {
-      "x": 2274,
-      "y": 15680,
-      "w": 1280,
-      "h": 800,
-      "title": "Вход · вне Telegram · десктоп",
-      "is_interactive": true
-    },
-    "DevLogin-Desktop.dc.html": {
-      "x": 3634,
-      "y": 15680,
-      "w": 1280,
-      "h": 900,
-      "title": "Dev-вход · пустая форма · десктоп",
-      "is_interactive": true
-    },
-    "Repetition-Desktop.dc.html": {
-      "x": 0,
-      "y": 17352,
-      "w": 1280,
-      "h": 800,
-      "title": "Повторение — мои темы · десктоп",
-      "is_interactive": true
-    },
-    "Repetition-Tablet.dc.html": {
-      "x": 1360,
-      "y": 17352,
-      "w": 834,
-      "h": 1112,
-      "title": "Повторение — мои темы · планшет",
-      "is_interactive": true
-    },
-    "Categories-Desktop.dc.html": {
-      "x": 2274,
-      "y": 17352,
-      "w": 1280,
-      "h": 840,
-      "title": "Все темы · десктоп",
-      "is_interactive": true
-    },
-    "Topic-Desktop.dc.html": {
-      "x": 3634,
-      "y": 17352,
-      "w": 1280,
-      "h": 1000,
-      "title": "Тема · десктоп",
-      "is_interactive": true
-    },
     "Stats-Desktop.dc.html": {
-      "x": 4994,
-      "y": 17352,
-      "w": 1280,
       "h": 940,
+      "is_interactive": true,
       "title": "Статистика · десктоп",
-      "is_interactive": true
-    },
-    "Review-Desktop.dc.html": {
-      "x": 6354,
-      "y": 17352,
       "w": 1280,
-      "h": 800,
-      "title": "Повторение — вопрос · десктоп",
-      "is_interactive": true
-    },
-    "Review-Done-Desktop.dc.html": {
-      "x": 7714,
-      "y": 17352,
-      "w": 1280,
-      "h": 800,
-      "title": "Повторение — итог · десктоп",
-      "is_interactive": true
-    },
-    "Projects-Desktop.dc.html": {
-      "x": 0,
-      "y": 19024,
-      "w": 1280,
-      "h": 800,
-      "title": "1 · Ничего не сдано · десктоп",
-      "is_interactive": true
-    },
-    "Projects-Multi-Desktop.dc.html": {
-      "x": 1360,
-      "y": 19024,
-      "w": 1280,
-      "h": 800,
-      "title": "3 · Несколько языков + C# · десктоп",
-      "is_interactive": true
-    },
-    "Projects-Loading-Desktop.dc.html": {
-      "x": 2720,
-      "y": 19024,
-      "w": 1280,
-      "h": 800,
-      "title": "6 · Загрузка · десктоп",
-      "is_interactive": true
-    },
-    "Projects-Tablet.dc.html": {
-      "x": 4080,
-      "y": 19024,
-      "w": 834,
-      "h": 1112,
-      "title": "Мои проекты · несколько языков · планшет",
-      "is_interactive": true
-    },
-    "ProjectType-Desktop.dc.html": {
-      "x": 0,
-      "y": 20696,
-      "w": 1280,
-      "h": 840,
-      "title": "1 · Виселица — первая сдача · десктоп",
-      "is_interactive": true
-    },
-    "ProjectType-List-Desktop.dc.html": {
-      "x": 1360,
-      "y": 20696,
-      "w": 1280,
-      "h": 840,
-      "title": "3 · Обмен валют — 3 реализации · десктоп",
-      "is_interactive": true
-    },
-    "ProjectType-Loading-Desktop.dc.html": {
-      "x": 2720,
-      "y": 20696,
-      "w": 1280,
-      "h": 840,
-      "title": "6 · Загрузка · десктоп",
-      "is_interactive": true
-    },
-    "ProjectType-Submitted-Desktop.dc.html": {
-      "x": 4080,
-      "y": 20696,
-      "w": 1280,
-      "h": 840,
-      "title": "11 · Сдан впервые · десктоп",
-      "is_interactive": true
-    },
-    "ProjectType-NotFound-Desktop.dc.html": {
-      "x": 5440,
-      "y": 20696,
-      "w": 1280,
-      "h": 800,
-      "title": "13 · Проект не найден · десктоп",
-      "is_interactive": true
-    },
-    "ProjectType-Tablet.dc.html": {
-      "x": 6800,
-      "y": 20696,
-      "w": 834,
-      "h": 1112,
-      "title": "Страница проекта · 3 реализации · планшет",
-      "is_interactive": true
-    },
-    "Implementation-Desktop.dc.html": {
-      "x": 0,
-      "y": 22368,
-      "w": 1280,
-      "h": 800,
-      "title": "1 · Обмен валют — деплой и 2 ревью · десктоп",
-      "is_interactive": true
-    },
-    "Impl-Hangman-Desktop.dc.html": {
-      "x": 1360,
-      "y": 22368,
-      "w": 1280,
-      "h": 800,
-      "title": "2 · Виселица — без ревью · десктоп",
-      "is_interactive": true
-    },
-    "AppShell.dc.html": {
-      "x": 0,
-      "y": 23728,
-      "w": 248,
-      "h": 800,
-      "title": "AppShell · десктоп"
-    },
-    "Components-Desktop.dc.html": {
-      "x": 328,
-      "y": 23728,
-      "w": 1280,
-      "h": 2640,
-      "title": "Каталог компонентов · десктоп",
-      "is_interactive": true
-    },
-    "Projects-Java3-Desktop.dc.html": {
       "x": 4994,
-      "y": 19024,
-      "w": 1280,
-      "h": 800,
-      "title": "2 · Java 3/6 (один трек) · десктоп",
-      "is_interactive": true
-    },
-    "Projects-TwoTracks-Desktop.dc.html": {
-      "x": 6354,
-      "y": 19024,
-      "w": 1280,
-      "h": 800,
-      "title": "2b · Java и Python (два трека) · десктоп",
-      "is_interactive": true
-    },
-    "Categories-Error.dc.html": {
-      "h": 844,
-      "is_interactive": true,
-      "title": "Все темы · Ошибка загрузки",
-      "w": 390,
-      "x": 4700,
-      "y": 2980
-    },
-    "Categories-Loading.dc.html": {
-      "h": 844,
-      "is_interactive": true,
-      "title": "Все темы · Загрузка",
-      "w": 390,
-      "x": 4230,
-      "y": 2980
-    },
-    "Repetition-Error.dc.html": {
-      "h": 844,
-      "is_interactive": true,
-      "title": "Повторение · Ошибка загрузки",
-      "w": 390,
-      "x": 3760,
-      "y": 2980
-    },
-    "Repetition-Loading.dc.html": {
-      "h": 844,
-      "is_interactive": true,
-      "title": "Повторение · Загрузка",
-      "w": 390,
-      "x": 3290,
-      "y": 2980
-    },
-    "Review-Error.dc.html": {
-      "h": 844,
-      "is_interactive": true,
-      "title": "Повторение — вопрос · Ошибка загрузки",
-      "w": 390,
-      "x": 6580,
-      "y": 2980
-    },
-    "Review-Loading.dc.html": {
-      "h": 844,
-      "is_interactive": true,
-      "title": "Повторение — вопрос · Загрузка",
-      "w": 390,
-      "x": 6110,
-      "y": 2980
+      "y": 17352
     },
     "Stats-Error.dc.html": {
       "h": 844,
@@ -685,6 +844,22 @@
       "x": 7050,
       "y": 2980
     },
+    "Stats.dc.html": {
+      "h": 1120,
+      "is_interactive": true,
+      "title": "Статистика",
+      "w": 390,
+      "x": 2820,
+      "y": 2980
+    },
+    "Topic-Desktop.dc.html": {
+      "h": 1000,
+      "is_interactive": true,
+      "title": "Тема · десктоп",
+      "w": 1280,
+      "x": 3634,
+      "y": 17352
+    },
     "Topic-Error.dc.html": {
       "h": 844,
       "is_interactive": true,
@@ -701,188 +876,21 @@
       "x": 5170,
       "y": 2980
     },
-    "DevLogin-InvalidUrl.dc.html": {
-      "x": 2820,
-      "y": 1740,
-      "w": 390,
-      "h": 844,
-      "title": "Dev-вход · неверный username",
-      "is_interactive": true
-    },
-    "Profile.dc.html": {
-      "h": 1040,
+    "Topic.dc.html": {
+      "h": 1100,
       "is_interactive": true,
-      "title": "Мой профиль · студент",
-      "w": 390,
-      "x": 0,
-      "y": 9200
-    },
-    "Profile-Empty.dc.html": {
-      "h": 1040,
-      "is_interactive": true,
-      "title": "Мой профиль · пустой",
-      "w": 390,
-      "x": 470,
-      "y": 9200
-    },
-    "Profile-EditName.dc.html": {
-      "h": 1040,
-      "is_interactive": true,
-      "title": "Мой профиль · редактирование имени",
+      "title": "Тема",
       "w": 390,
       "x": 940,
-      "y": 9200
+      "y": 2980
     },
-    "Profile-NameInvalid.dc.html": {
-      "h": 1040,
+    "Topic-ResetConfirm.dc.html": {
+      "h": 1100,
       "is_interactive": true,
-      "title": "Мой профиль · имя не указано",
+      "title": "Тема · Подтверждение сброса",
       "w": 390,
-      "x": 1410,
-      "y": 9200
-    },
-    "Profile-EditGithub.dc.html": {
-      "h": 1040,
-      "is_interactive": true,
-      "title": "Мой профиль · редактирование GitHub",
-      "w": 390,
-      "x": 1880,
-      "y": 9200
-    },
-    "Profile-GithubInvalid.dc.html": {
-      "h": 1040,
-      "is_interactive": true,
-      "title": "Мой профиль · неверный GitHub",
-      "w": 390,
-      "x": 2350,
-      "y": 9200
-    },
-    "Profile-GithubTaken.dc.html": {
-      "h": 1040,
-      "is_interactive": true,
-      "title": "Мой профиль · GitHub занят",
-      "w": 390,
-      "x": 2820,
-      "y": 9200
-    },
-    "Profile-Saving.dc.html": {
-      "h": 1040,
-      "is_interactive": true,
-      "title": "Мой профиль · сохранение",
-      "w": 390,
-      "x": 3290,
-      "y": 9200
-    },
-    "Profile-SaveError.dc.html": {
-      "h": 1040,
-      "is_interactive": true,
-      "title": "Мой профиль · ошибка сохранения",
-      "w": 390,
-      "x": 3760,
-      "y": 9200
-    },
-    "Profile-Mentor.dc.html": {
-      "h": 1040,
-      "is_interactive": true,
-      "title": "Мой профиль · ментор",
-      "w": 390,
-      "x": 4230,
-      "y": 9200
-    },
-    "Profile-Loading.dc.html": {
-      "h": 1040,
-      "is_interactive": true,
-      "title": "Мой профиль · загрузка",
-      "w": 390,
-      "x": 4700,
-      "y": 9200
-    },
-    "Profile-Error.dc.html": {
-      "h": 1040,
-      "is_interactive": true,
-      "title": "Мой профиль · ошибка загрузки",
-      "w": 390,
-      "x": 5170,
-      "y": 9200
-    },
-    "Profile-Today.dc.html": {
-      "h": 1040,
-      "is_interactive": true,
-      "title": "Мой профиль · текущий API",
-      "w": 390,
-      "x": 5640,
-      "y": 9200
-    },
-    "PublicProfile.dc.html": {
-      "h": 1040,
-      "is_interactive": true,
-      "title": "Профиль участника · студент",
-      "w": 390,
-      "x": 0,
-      "y": 10980
-    },
-    "PublicProfile-Today.dc.html": {
-      "h": 1040,
-      "is_interactive": true,
-      "title": "Профиль участника · текущий API",
-      "w": 390,
-      "x": 470,
-      "y": 10980
-    },
-    "PublicProfile-Loading.dc.html": {
-      "h": 1040,
-      "is_interactive": true,
-      "title": "Профиль участника · загрузка",
-      "w": 390,
-      "x": 940,
-      "y": 10980
-    },
-    "PublicProfile-Error.dc.html": {
-      "h": 1040,
-      "is_interactive": true,
-      "title": "Профиль участника · ошибка загрузки",
-      "w": 390,
-      "x": 1410,
-      "y": 10980
-    },
-    "PublicProfile-NotFound.dc.html": {
-      "h": 1040,
-      "is_interactive": true,
-      "title": "Профиль участника · не найден",
-      "w": 390,
-      "x": 1880,
-      "y": 10980
-    },
-    "ProfileProjectRow.dc.html": {
-      "h": 88,
-      "title": "ProfileProjectRow",
-      "w": 358,
-      "x": 3696,
-      "y": 12640
-    },
-    "Profile-NoTelegram.dc.html": {
-      "h": 1040,
-      "is_interactive": true,
-      "title": "Мой профиль · без username в Telegram",
-      "w": 390,
-      "x": 6110,
-      "y": 9200
-    },
-    "PublicProfile-NoName.dc.html": {
-      "h": 1040,
-      "is_interactive": true,
-      "title": "Профиль участника · без имени",
-      "w": 390,
-      "x": 2350,
-      "y": 10980
-    },
-    "Profile-Web.dc.html": {
-      "h": 1040,
-      "is_interactive": true,
-      "title": "Мой профиль · сайт",
-      "w": 390,
-      "x": 6580,
-      "y": 9200
+      "x": 7990,
+      "y": 2980
     }
   },
   "createdOnFiles": {
@@ -893,6 +901,22 @@
   "launch": {
     "view": "canvas"
   },
+  "noteOrder": [
+    "cmpTitle",
+    "irTitle",
+    "rmImplTitle",
+    "rmTitle",
+    "rmTypeTitle",
+    "devTitle",
+    "dtHome",
+    "dtRep",
+    "dtProj",
+    "dtType",
+    "dtImpl",
+    "dtCmp",
+    "prTitle",
+    "prPubTitle"
+  ],
   "notes": {
     "cmpTitle": {
       "kind": "title1",
@@ -902,6 +926,62 @@
       "x": 0,
       "y": 12380
     },
+    "devTitle": {
+      "kind": "title1",
+      "maxW": 2740,
+      "text": "Dev-вход",
+      "w": 240,
+      "x": 0,
+      "y": 1480
+    },
+    "dtCmp": {
+      "kind": "title1",
+      "maxW": 1608,
+      "text": "Desktop · Компоненты",
+      "w": 240,
+      "x": 0,
+      "y": 23468
+    },
+    "dtHome": {
+      "kind": "title1",
+      "maxW": 4914,
+      "text": "Desktop · Главная и вход",
+      "w": 240,
+      "x": 0,
+      "y": 15420
+    },
+    "dtImpl": {
+      "kind": "title1",
+      "maxW": 2640,
+      "text": "Desktop · Страница реализации",
+      "w": 240,
+      "x": 0,
+      "y": 22108
+    },
+    "dtProj": {
+      "kind": "title1",
+      "maxW": 7634,
+      "text": "Desktop · Мои проекты",
+      "w": 240,
+      "x": 0,
+      "y": 18764
+    },
+    "dtRep": {
+      "kind": "title1",
+      "maxW": 8000,
+      "text": "Desktop · Интервальное повторение",
+      "w": 240,
+      "x": 0,
+      "y": 17092
+    },
+    "dtType": {
+      "kind": "title1",
+      "maxW": 7634,
+      "text": "Desktop · Страница проекта",
+      "w": 240,
+      "x": 0,
+      "y": 20436
+    },
     "irTitle": {
       "kind": "title1",
       "maxW": 3210,
@@ -909,6 +989,22 @@
       "w": 240,
       "x": 0,
       "y": 2720
+    },
+    "prPubTitle": {
+      "kind": "title1",
+      "maxW": 2740,
+      "text": "Профиль · Профиль участника",
+      "w": 240,
+      "x": 0,
+      "y": 10720
+    },
+    "prTitle": {
+      "kind": "title1",
+      "maxW": 6970,
+      "text": "Профиль · Мой профиль",
+      "w": 240,
+      "x": 0,
+      "y": 8940
     },
     "rmImplTitle": {
       "kind": "title1",
@@ -933,78 +1029,6 @@
       "w": 240,
       "x": 0,
       "y": 5720
-    },
-    "devTitle": {
-      "kind": "title1",
-      "maxW": 2740,
-      "text": "Dev-вход",
-      "w": 240,
-      "x": 0,
-      "y": 1480
-    },
-    "dtHome": {
-      "kind": "title1",
-      "maxW": 4914,
-      "text": "Desktop · Главная и вход",
-      "w": 240,
-      "x": 0,
-      "y": 15420
-    },
-    "dtRep": {
-      "kind": "title1",
-      "maxW": 8994,
-      "text": "Desktop · Интервальное повторение",
-      "w": 240,
-      "x": 0,
-      "y": 17092
-    },
-    "dtProj": {
-      "kind": "title1",
-      "maxW": 7634,
-      "text": "Desktop · Мои проекты",
-      "w": 240,
-      "x": 0,
-      "y": 18764
-    },
-    "dtType": {
-      "kind": "title1",
-      "maxW": 7634,
-      "text": "Desktop · Страница проекта",
-      "w": 240,
-      "x": 0,
-      "y": 20436
-    },
-    "dtImpl": {
-      "kind": "title1",
-      "maxW": 2640,
-      "text": "Desktop · Страница реализации",
-      "w": 240,
-      "x": 0,
-      "y": 22108
-    },
-    "dtCmp": {
-      "kind": "title1",
-      "maxW": 1608,
-      "text": "Desktop · Компоненты",
-      "w": 240,
-      "x": 0,
-      "y": 23468
-    },
-    "prTitle": {
-      "kind": "title1",
-      "maxW": 6970,
-      "text": "Профиль · Мой профиль",
-      "w": 240,
-      "x": 0,
-      "y": 8940
-    },
-    "prPubTitle": {
-      "kind": "title1",
-      "maxW": 2740,
-      "text": "Профиль · Профиль участника",
-      "w": 240,
-      "x": 0,
-      "y": 10720
     }
   },
   "order": [
@@ -1032,6 +1056,7 @@
     "Categories-Error.dc.html",
     "Topic-Loading.dc.html",
     "Topic-Error.dc.html",
+    "Topic-ResetConfirm.dc.html",
     "Review-Loading.dc.html",
     "Review-Error.dc.html",
     "Stats-Loading.dc.html",
