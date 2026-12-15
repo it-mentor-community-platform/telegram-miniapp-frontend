@@ -34,6 +34,7 @@ state via `<dc-import>`. Change a base screen and every state of it changes too.
 | `ProjectType.dc.html` (Hangman, first submission, nothing filled in → «Сдать проект» disabled) | `ProjectType-Empty` (Currency Exchange, first submission), `ProjectType-List` (3 implementations), `ProjectType-AddOther` (new implementation, other language "Rust"), `ProjectType-Duplicate` (repository already registered), `ProjectType-Loading` (first load: form shown, status and list are skeletons), `ProjectType-LoadError` (implementations failed to load: form stays, retry in place of the list), `ProjectType-Submitting` (request in flight), `ProjectType-SubmitError` (server / network error on submit), `ProjectType-InvalidUrl` (GitHub and deploy URLs fail validation), `ProjectType-Submitted` (first implementation just submitted), `ProjectType-SubmittedMore` (another implementation added to a list of 3), `ProjectType-NotFound` (unknown slug) |
 | `Implementation.dc.html` (Currency Exchange, deploy + 2 reviews) | `Impl-Hangman` (no reviews, no deploy section), `Impl-NoDeploy`, `Impl-EditGithub`, `Impl-GithubTaken` (new URL already in use), `Impl-EditDeploy` |
 | `Profile.dc.html` (`mode="own"`, student Сергей Иванов: header, contacts, «Поделиться профилем») | `Profile-Empty` (no GitHub), `Profile-EditName`, `Profile-NameInvalid` («Укажите имя»), `Profile-EditGithub`, `Profile-GithubInvalid`, `Profile-GithubTaken`, `Profile-Saving`, `Profile-SaveError`, `Profile-Mentor` («Ментор» tag), `Profile-NoTelegram` (no Telegram username), `Profile-Loading`, `Profile-Error`, `Profile-Today` (what ships with today's API: no «Поделиться профилем»), `Profile-Web` (website: «Скопировать ссылку на профиль» → «Ссылка скопирована»); public mode (`mode="public"`): `PublicProfile` (Анна Смирнова, Python 2/6), `PublicProfile-Today` (name + contacts only), `PublicProfile-Loading`, `PublicProfile-Error`, `PublicProfile-NotFound`, `PublicProfile-NoName` (imported profile without a name) |
+| `Topic.dc.html` (Коллекции, topic selected) | `Topic-ResetConfirm` (confirmation for «Сбросить прогресс»), `Topic-Loading`, `Topic-Error` |
 | `Review.dc.html` (question) | `Review-Answer` (answer revealed), `Review-Done` (session summary) |
 | `AuthError.dc.html` (opened outside Telegram) | `AuthError-Failed` (Telegram login rejected or backend unavailable), `AuthError-Expired` (session expired) |
 | `DevLogin.dc.html` (dummy login, empty form) | `DevLogin-Filled` (valid values, «Войти» enabled), `DevLogin-Loading` (request in flight), `DevLogin-NotFound` (404 under the user field), `DevLogin-InvalidUrl` (username in the wrong format), `DevLogin-Error` (500 / network), `DevLogin-Expired` (dummy session ran out) |
@@ -133,6 +134,37 @@ for deployable project types only, and is sent only when filled in.
   updates (`ProjectType-Submitted`: «Ещё не сдан» → «Сдан на Java»; `ProjectType-SubmittedMore`:
   → «Сдан на Java, Python и Go»). Use the response body, no refetch. Invalidate the cached
   `my/summary` so `Projects` / `Main` show the new progress.
+
+### Repetition progress
+
+Every question in a selected topic is in exactly one state (`meta/business-analytics/functionality/interview-questions-interval-repetition.md` → Аналитика):
+**выучено** — the computed interval is at least 21 days (`learned_questions`); **изучаю** — reviewed
+at least once, interval shorter (`all_questions − new_questions − learned_questions`, no own field);
+**новых** — never reviewed (`new_questions`). «К повторению» (`questions_ready_to_repeat`) is not a
+state but today's queue, so it is shown as an action count, never as a part of the breakdown.
+
+- `Repetition` tiles: «к повторению» (`warn`) · «новых» (`info`) · «всего» (`plain`, outlined).
+- `Repetition` topic cards: the title line holds the name, the specialization chip («Java Backend»)
+  and, when the topic has questions due, an orange badge «6 к повторению». The line never wraps:
+  chip and badge keep their size and a long topic name is truncated with an ellipsis. Then a
+  three-segment bar (выучено / в процессе / новых; zero segments are dropped); under the bar, a legend
+  with colour swatches «22 выучено · 16 в процессе · 4 новых» (zeros are shown). «Новых» is blue,
+  matching the `info` tile and the new-question dots on `Topic`.
+- `Topic` tiles: «к повторению» (`warn`) · «новых» (`info`) · «всего» (`plain`), like `Repetition`.
+  The heading row is the topic name plus a «Java» chip; the separate «42 вопроса» count is gone.
+- `Stats`: the same three states («Изучаю» instead of «В процессе») and the note «Выучен — следующее
+  повторение не раньше чем через 21 день. Изучаю — уже повторялся, но интервал пока короче.»
+
+### Topic progress reset
+
+On `Topic`, when the topic is selected, the secondary action under «Повторить тему» is
+«Сбросить прогресс» (it replaces «Убрать с повторения»; removing a topic stays on «Все темы»).
+It opens a confirmation (`Topic-ResetConfirm`): a bottom sheet on mobile, a centered dialog on
+tablet/desktop, `role="dialog"` with `aria-modal`. Title «Сбросить прогресс по теме?», text: all
+42 questions become new, «Выучен»/«К повторению» statuses and the repeat schedule are deleted; the
+topic stays selected; the reset cannot be undone. Actions: «Сбросить прогресс» (danger, filled)
+and «Отмена» (outlined). After the reset every question shows «Новый» and the tiles read
+0 к повторению · 42 новых · 42 всего. The reset endpoint is not in the API yet.
 
 ### Repetition loading and errors
 
@@ -420,7 +452,7 @@ follows Aura and dark mode. Props below are the design's props — keep the same
 | Component | Props | Behaviour / notes | Used on |
 |---|---|---|---|
 | `RoadmapProgress` | `label: string`, `steps: boolean[6]`, `compact?: boolean` | One segment per project type, filled when that type has ≥1 implementation in the track's language. Shows "N из 6 проектов" (`compact`: "N из 6"). Parent hides tracks with 0/6. Screen readers: "Java Backend: сдано 3 из 6 проектов". | Main, Projects |
-| `StatTiles` | `items: { value, label, tone: 'warn' \| 'info' \| 'success' \| 'neutral' }[]` (3 items) | Three equal tiles. `warn` = due for review, `info` = new, `success` = learned, `neutral` = plain count. | Main, Repetition, Topic |
+| `StatTiles` | `items: { value, label, tone: 'warn' \| 'info' \| 'success' \| 'neutral' \| 'plain' }[]` (3 items) | Three equal tiles. `warn` = due for review, `info` = new, `success` = learned, `neutral` = plain count (currently unused by the repetition screens), `plain` = outlined total. | Main, Repetition, Topic |
 | `NavListRow` | `icon`, `title`, `subtitle`, `badge?`, `badgeTone?: 'success' \| 'neutral'`, `href`, `divider?`, `hover?` (design-only preview) | Whole row is a link (router-link), ≥64 px tall. `divider` draws the top border between rows. Badge renders a PrimeVue `Tag`. | Main |
 | `ProjectRow` | `icon: 'hangman' \| 'simulation' \| 'exchange' \| 'tennis' \| 'cloud' \| 'planner'`, `title: string`, `langs: { name, counted }[]`, `href`, `divider?`, `status?: 'loaded' \| 'loading' \| 'unknown'`, `variant?: 'row' \| 'card'`, `hover?` (design-only preview) | One roadmap project in the "Мои проекты" list. Whole row is a link to the project page. Each project type has its own icon (gallows, sprout, swap arrows, tennis ball, cloud, calendar-check); the icon tile is filled when the project has ≥1 implementation in any language. Shows "Сдан" + a `LanguageTag` per language, or "Не сдан". In the app: `ProjectIcon`, the mockup SVGs (PrimeIcons has no equivalents). `status="loading"`: status line is a `Skeleton`; `"unknown"` (load failed): no status line, grey icon. `variant="card"` (tablet/desktop): vertical card for the projects grid — icon, title, status; chevron top-right; the whole card is the link. | Projects |
 | `ProfileProjectRow` | `icon` (as `ProjectRow`), `title: string`, `impls: { lang: string, counted: boolean, repo: string }[]`, `href?`, `divider?` | A submitted roadmap project on a profile: filled 40 px icon tile (as a submitted `ProjectRow`), title, then a wrapping row of chips — each chip is a `LanguageTag` + external-link icon and links to that implementation's GitHub repo (`aria-label` «Репозиторий на Java»). With `href` the title area links to the project page and shows a chevron (not used on a screen yet); without it only the chips are links. | — (the profile «Проекты» list is hidden for now) |
@@ -450,8 +482,8 @@ Choices made up front so every screen (and every contributor) builds them the sa
 | Inline edit of GitHub / deploy links | Custom view ⇄ edit toggle with `InputText` + `Button`s — **not** `Inplace` (it can't show "current link + draft + error" together) |
 | Inline field errors | Field invalid state + small error text under the field (PrimeVue `Message` with `variant="simple"`, `severity="error"`) |
 | Notices inside forms (e.g. "won't count toward progress") | Muted helper text with an info icon, not a `Message` box |
-| Stacked learned / in progress / new bar | PrimeVue `MeterGroup` |
-| Single progress bars (topic learned %, review session) | PrimeVue `ProgressBar` (`:showValue="false"`, thin) |
+| Stacked learned / in progress / new bar (`Stats`, `Repetition` topic cards) | PrimeVue `MeterGroup` |
+| Single progress bars (review session) | PrimeVue `ProgressBar` (`:showValue="false"`, thin) |
 | Primary actions "Повторить всё", "Сдать проект" | **Open — recommended:** in-page PrimeVue `Button` for now; revisit Telegram `MainButton` once the app shell exists |
 | Back navigation | Telegram `BackButton` + `Breadcrumbs` |
 | Multi-choice from a short fixed list (dummy-login roles) | PrimeVue `SelectButton` with `multiple` — same look as single-choice `SelectButton`, checkmark on selected items |
@@ -503,7 +535,7 @@ it from `md` up, and grid classes on the view's sections. Desktop boards on the 
 | `Main` | Desktop: the two section cards side by side; «Разделы» as a 2-column grid of tiles (each `NavListRow` in its own card). Tablet: section cards stacked, tiles in 2 columns. No developer panel on wide layouts. |
 | `Repetition` | «Повторить всё» moves from the sticky bottom bar into the header next to «Все темы»; topic cards in 2 columns. |
 | `Categories` | Search and the language filter on one row; each group's topics in 2 columns inside the card. |
-| `Topic` | Desktop: questions in the main column (≈540 px, readable line length) + a 392 px aside with StatTiles and the repeat/remove actions. Tablet: single column. |
+| `Topic` | Desktop: questions in the main column (≈540 px, readable line length) + a 392 px aside with StatTiles and the repeat/reset actions. Tablet: single column. |
 | `Stats` | Progress card beside the 2×2 streak tiles; the full-year heatmap fits without scrolling; «По темам» full width. |
 | `Review` | No shell; a centred 640 px column; the rating block becomes a card. |
 | `Projects` | Roadmap tracks side by side (`repeat(auto-fit, minmax(220px, 1fr))`). With one or two tracks (most students) desktop shows a single compact row — the track(s) at a fixed width (380 px for one, 580 px for two) and the note beside them after a vertical divider — instead of stretching bars across the card; three tracks keep the row with the note below; tablet keeps the stacked phone arrangement; projects as a grid of `ProjectRow variant="card"` — 3 columns desktop, 2 tablet. |
@@ -556,7 +588,6 @@ recovered from there.
 
 - Mapping is settled: «Не помню» = 0, «Отрывочно» = 2, «С пробелами» = 3, «Отлично» = 5.
   The API still does not provide intervals for the rating buttons.
-- How many successful repetitions make a question "learned" (`[N]` placeholder on `Stats`).
 - Whether "Повторить всё" / "Сдать проект" become Telegram's MainButton instead of in-page buttons
   (see Component decisions).
 - Spec links on the project page currently point to each roadmap's root, not the project's page.
