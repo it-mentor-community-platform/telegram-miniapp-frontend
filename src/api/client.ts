@@ -52,7 +52,8 @@ client.interceptors.response.use(undefined, (error: unknown) => {
   return Promise.reject(toApiError(error))
 })
 
-function toApiError(error: unknown) {
+// Axios errors become ApiError subclasses; anything else is returned as is.
+export function toApiError(error: unknown) {
   if (!isAxiosError(error)) {
     return error
   }

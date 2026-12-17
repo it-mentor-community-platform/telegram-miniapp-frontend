@@ -67,6 +67,10 @@ Fetch with `curl -sf --netrc-file .openapi.netrc.local <url>`. The credentials f
 (see `README.md` → Backend API specs); if it is missing, ask the developer for it. Never commit or
 echo the credentials.
 
+api-tests-runner (autotests, `src/api/autotests.ts`) has no spec on the gateway: read
+`docs/swagger.json` in its repository. It takes `Authorization: Bearer VITE_API_TESTS_RUNNER_KEY`,
+not the user's token (see `README.md` → Backend API specs).
+
 ## Team conventions
 
 Product and system analytics, code style and git flow live in the `meta` repository:

@@ -9,6 +9,16 @@ export {
   getUserProjectsSummary,
   updateMyProject,
 } from './projects'
+export { autotestsAvailable, getTestRun, listTestRuns, startTestRun } from './autotests'
+export type {
+  CreateTestRunRequestDto,
+  TestResultDto,
+  TestResultStatusDto,
+  TestRunDto,
+  TestRunFiltersDto,
+  TestRunProjectNameDto,
+  TestRunStatusDto,
+} from './dto/autotests'
 export { getMyProfile, getProfile, updateMyProfile } from './profile'
 export type { ProfileDetailsDto, ProfileResponseDto, UpdateProfileRequestDto } from './dto/profile'
 export {

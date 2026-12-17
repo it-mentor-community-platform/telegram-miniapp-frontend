@@ -283,7 +283,11 @@ does not change when suites are added). It sits after «Деплой», before �
     addresses do not work (`Impl-AT-Unreachable`).
   - Queued: striped bar, «Ждёт запуска» (`Impl-AT-Queued`). Running: «212 из 496 проверок»,
     live bar and counters, link «Смотреть ход прогона» (`Impl-AT-Running`). Both say the run takes
-    seconds and the page can be left. Progress updates without a reload (polling).
+    seconds and the page can be left. Progress updates without a reload (polling, every second).
+    In the app both are animated (the mockups are static): the part of the bar still to go has
+    sliding stripes, filled segments grow smoothly, the status tag's dot pulses, the meta line
+    counts «идёт N с», and the disabled button shows a spinner; reduced motion turns the
+    animation off.
   - Run error (platform failure): «Прогон не выполнен», no report link, suggests running again
     (`Impl-AT-RunError`).
 - **History «Ранее · N»** — earlier runs, newest first: date/time, deploy URL, a result tag
