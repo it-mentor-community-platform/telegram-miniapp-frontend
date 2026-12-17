@@ -7,14 +7,14 @@
       "title": "ActivityHeatmap",
       "w": 358,
       "x": 2820,
-      "y": 12640
+      "y": 19330
     },
     "AppShell.dc.html": {
       "h": 800,
       "title": "AppShell · десктоп",
       "w": 248,
       "x": 0,
-      "y": 23728
+      "y": 33618
     },
     "AuthError-Desktop.dc.html": {
       "h": 800,
@@ -22,7 +22,7 @@
       "title": "Вход · вне Telegram · десктоп",
       "w": 1280,
       "x": 2274,
-      "y": 15680
+      "y": 22370
     },
     "AuthError-Expired.dc.html": {
       "h": 844,
@@ -50,7 +50,7 @@
       "title": "Breadcrumbs",
       "w": 358,
       "x": 470,
-      "y": 12640
+      "y": 19330
     },
     "Categories-Desktop.dc.html": {
       "h": 840,
@@ -58,7 +58,7 @@
       "title": "Все темы · десктоп",
       "w": 1280,
       "x": 2274,
-      "y": 17352
+      "y": 24042
     },
     "Categories-Error.dc.html": {
       "h": 844,
@@ -90,7 +90,7 @@
       "title": "Каталог компонентов · десктоп",
       "w": 1280,
       "x": 328,
-      "y": 23728
+      "y": 33618
     },
     "Components.dc.html": {
       "h": 2480,
@@ -98,7 +98,7 @@
       "title": "Каталог компонентов",
       "w": 390,
       "x": 0,
-      "y": 12640
+      "y": 19330
     },
     "DevLogin-Desktop.dc.html": {
       "h": 900,
@@ -106,7 +106,7 @@
       "title": "Dev-вход · пустая форма · десктоп",
       "w": 1280,
       "x": 3634,
-      "y": 15680
+      "y": 22370
     },
     "DevLogin-Error.dc.html": {
       "h": 844,
@@ -169,10 +169,10 @@
       "title": "EmptyState",
       "w": 358,
       "x": 2382,
-      "y": 12640
+      "y": 19330
     },
     "Impl-EditDeploy.dc.html": {
-      "h": 1040,
+      "h": 1890,
       "is_interactive": true,
       "title": "6 · Редактирование деплоя",
       "w": 390,
@@ -180,7 +180,7 @@
       "y": 7540
     },
     "Impl-EditGithub.dc.html": {
-      "h": 1040,
+      "h": 1970,
       "is_interactive": true,
       "title": "4 · Редактирование GitHub",
       "w": 390,
@@ -188,7 +188,7 @@
       "y": 7540
     },
     "Impl-GithubTaken.dc.html": {
-      "h": 1040,
+      "h": 1970,
       "is_interactive": true,
       "title": "5 · Новая ссылка уже занята",
       "w": 390,
@@ -201,7 +201,7 @@
       "title": "2 · Виселица — без ревью · десктоп",
       "w": 1280,
       "x": 1360,
-      "y": 22368
+      "y": 29058
     },
     "Impl-Hangman.dc.html": {
       "h": 1040,
@@ -212,7 +212,7 @@
       "y": 7540
     },
     "Impl-NoDeploy.dc.html": {
-      "h": 1040,
+      "h": 1320,
       "is_interactive": true,
       "title": "3 · Обмен валют — без деплоя",
       "w": 390,
@@ -220,17 +220,17 @@
       "y": 7540
     },
     "Implementation-Desktop.dc.html": {
-      "h": 800,
+      "h": 1300,
       "is_interactive": true,
-      "title": "1 · Обмен валют — деплой и 2 ревью · десктоп",
+      "title": "1 · Обмен валют — деплой, 2 ревью, упавшие автотесты · десктоп",
       "w": 1280,
       "x": 0,
-      "y": 22368
+      "y": 29058
     },
     "Implementation.dc.html": {
-      "h": 1040,
+      "h": 1760,
       "is_interactive": true,
-      "title": "1 · Обмен валют — деплой и 2 ревью",
+      "title": "1 · Обмен валют — деплой, 2 ревью, упавшие автотесты",
       "w": 390,
       "x": 0,
       "y": 7540
@@ -239,7 +239,7 @@
       "h": 40,
       "w": 80,
       "x": 2222,
-      "y": 12640
+      "y": 19330
     },
     "Main-Desktop.dc.html": {
       "h": 800,
@@ -247,7 +247,7 @@
       "title": "Главная · десктоп",
       "w": 1280,
       "x": 0,
-      "y": 15680
+      "y": 22370
     },
     "Main-Tablet.dc.html": {
       "h": 1112,
@@ -255,7 +255,7 @@
       "title": "Главная · планшет",
       "w": 834,
       "x": 1360,
-      "y": 15680
+      "y": 22370
     },
     "Main.dc.html": {
       "h": 1200,
@@ -270,7 +270,7 @@
       "title": "NavListRow",
       "w": 358,
       "x": 1784,
-      "y": 12640
+      "y": 19330
     },
     "Profile-EditGithub.dc.html": {
       "h": 1040,
@@ -278,7 +278,7 @@
       "title": "Мой профиль · редактирование GitHub",
       "w": 390,
       "x": 1880,
-      "y": 9200
+      "y": 15890
     },
     "Profile-EditName.dc.html": {
       "h": 1040,
@@ -286,7 +286,7 @@
       "title": "Мой профиль · редактирование имени",
       "w": 390,
       "x": 940,
-      "y": 9200
+      "y": 15890
     },
     "Profile-Empty.dc.html": {
       "h": 1040,
@@ -294,7 +294,7 @@
       "title": "Мой профиль · пустой",
       "w": 390,
       "x": 470,
-      "y": 9200
+      "y": 15890
     },
     "Profile-Error.dc.html": {
       "h": 1040,
@@ -302,7 +302,7 @@
       "title": "Мой профиль · ошибка загрузки",
       "w": 390,
       "x": 5170,
-      "y": 9200
+      "y": 15890
     },
     "Profile-GithubInvalid.dc.html": {
       "h": 1040,
@@ -310,7 +310,7 @@
       "title": "Мой профиль · неверный GitHub",
       "w": 390,
       "x": 2350,
-      "y": 9200
+      "y": 15890
     },
     "Profile-GithubTaken.dc.html": {
       "h": 1040,
@@ -318,7 +318,7 @@
       "title": "Мой профиль · GitHub занят",
       "w": 390,
       "x": 2820,
-      "y": 9200
+      "y": 15890
     },
     "Profile-Loading.dc.html": {
       "h": 1040,
@@ -326,7 +326,7 @@
       "title": "Мой профиль · загрузка",
       "w": 390,
       "x": 4700,
-      "y": 9200
+      "y": 15890
     },
     "Profile-Mentor.dc.html": {
       "h": 1040,
@@ -334,7 +334,7 @@
       "title": "Мой профиль · ментор",
       "w": 390,
       "x": 4230,
-      "y": 9200
+      "y": 15890
     },
     "Profile-NameInvalid.dc.html": {
       "h": 1040,
@@ -342,7 +342,7 @@
       "title": "Мой профиль · имя не указано",
       "w": 390,
       "x": 1410,
-      "y": 9200
+      "y": 15890
     },
     "Profile-NoTelegram.dc.html": {
       "h": 1040,
@@ -350,7 +350,7 @@
       "title": "Мой профиль · без username в Telegram",
       "w": 390,
       "x": 6110,
-      "y": 9200
+      "y": 15890
     },
     "Profile-SaveError.dc.html": {
       "h": 1040,
@@ -358,7 +358,7 @@
       "title": "Мой профиль · ошибка сохранения",
       "w": 390,
       "x": 3760,
-      "y": 9200
+      "y": 15890
     },
     "Profile-Saving.dc.html": {
       "h": 1040,
@@ -366,7 +366,7 @@
       "title": "Мой профиль · сохранение",
       "w": 390,
       "x": 3290,
-      "y": 9200
+      "y": 15890
     },
     "Profile-Today.dc.html": {
       "h": 1040,
@@ -374,7 +374,7 @@
       "title": "Мой профиль · текущий API",
       "w": 390,
       "x": 5640,
-      "y": 9200
+      "y": 15890
     },
     "Profile-Web.dc.html": {
       "h": 1040,
@@ -382,7 +382,7 @@
       "title": "Мой профиль · сайт",
       "w": 390,
       "x": 6580,
-      "y": 9200
+      "y": 15890
     },
     "Profile.dc.html": {
       "h": 1040,
@@ -390,21 +390,21 @@
       "title": "Мой профиль · студент",
       "w": 390,
       "x": 0,
-      "y": 9200
+      "y": 15890
     },
     "ProfileProjectRow.dc.html": {
       "h": 88,
       "title": "ProfileProjectRow",
       "w": 358,
       "x": 3696,
-      "y": 12640
+      "y": 19330
     },
     "ProjectRow.dc.html": {
       "h": 72,
       "title": "ProjectRow",
       "w": 358,
       "x": 3258,
-      "y": 12640
+      "y": 19330
     },
     "ProjectType-AddOther.dc.html": {
       "h": 1240,
@@ -420,7 +420,7 @@
       "title": "1 · Виселица — первая сдача · десктоп",
       "w": 1280,
       "x": 0,
-      "y": 20696
+      "y": 27386
     },
     "ProjectType-Duplicate.dc.html": {
       "h": 1240,
@@ -452,7 +452,7 @@
       "title": "3 · Обмен валют — 3 реализации · десктоп",
       "w": 1280,
       "x": 1360,
-      "y": 20696
+      "y": 27386
     },
     "ProjectType-List.dc.html": {
       "h": 1240,
@@ -476,7 +476,7 @@
       "title": "6 · Загрузка · десктоп",
       "w": 1280,
       "x": 2720,
-      "y": 20696
+      "y": 27386
     },
     "ProjectType-Loading.dc.html": {
       "h": 1240,
@@ -492,7 +492,7 @@
       "title": "13 · Проект не найден · десктоп",
       "w": 1280,
       "x": 5440,
-      "y": 20696
+      "y": 27386
     },
     "ProjectType-NotFound.dc.html": {
       "h": 844,
@@ -516,7 +516,7 @@
       "title": "11 · Сдан впервые · десктоп",
       "w": 1280,
       "x": 4080,
-      "y": 20696
+      "y": 27386
     },
     "ProjectType-Submitted.dc.html": {
       "h": 1240,
@@ -548,7 +548,7 @@
       "title": "Страница проекта · 3 реализации · планшет",
       "w": 834,
       "x": 6800,
-      "y": 20696
+      "y": 27386
     },
     "ProjectType.dc.html": {
       "h": 1240,
@@ -564,7 +564,7 @@
       "title": "1 · Ничего не сдано · десктоп",
       "w": 1280,
       "x": 0,
-      "y": 19024
+      "y": 25714
     },
     "Projects-Error.dc.html": {
       "h": 960,
@@ -580,7 +580,7 @@
       "title": "2 · Java 3/6 (один трек) · десктоп",
       "w": 1280,
       "x": 4994,
-      "y": 19024
+      "y": 25714
     },
     "Projects-Java3.dc.html": {
       "h": 960,
@@ -604,7 +604,7 @@
       "title": "6 · Загрузка · десктоп",
       "w": 1280,
       "x": 2720,
-      "y": 19024
+      "y": 25714
     },
     "Projects-Loading.dc.html": {
       "h": 960,
@@ -620,7 +620,7 @@
       "title": "3 · Несколько языков + C# · десктоп",
       "w": 1280,
       "x": 1360,
-      "y": 19024
+      "y": 25714
     },
     "Projects-Multi.dc.html": {
       "h": 960,
@@ -644,7 +644,7 @@
       "title": "Мои проекты · несколько языков · планшет",
       "w": 834,
       "x": 4080,
-      "y": 19024
+      "y": 25714
     },
     "Projects-TwoTracks-Desktop.dc.html": {
       "h": 800,
@@ -652,7 +652,7 @@
       "title": "2b · Java и Python (два трека) · десктоп",
       "w": 1280,
       "x": 6354,
-      "y": 19024
+      "y": 25714
     },
     "Projects.dc.html": {
       "h": 960,
@@ -668,7 +668,7 @@
       "title": "Профиль участника · ошибка загрузки",
       "w": 390,
       "x": 1410,
-      "y": 10980
+      "y": 17670
     },
     "PublicProfile-Loading.dc.html": {
       "h": 1040,
@@ -676,7 +676,7 @@
       "title": "Профиль участника · загрузка",
       "w": 390,
       "x": 940,
-      "y": 10980
+      "y": 17670
     },
     "PublicProfile-NoName.dc.html": {
       "h": 1040,
@@ -684,7 +684,7 @@
       "title": "Профиль участника · без имени",
       "w": 390,
       "x": 2350,
-      "y": 10980
+      "y": 17670
     },
     "PublicProfile-NotFound.dc.html": {
       "h": 1040,
@@ -692,7 +692,7 @@
       "title": "Профиль участника · не найден",
       "w": 390,
       "x": 1880,
-      "y": 10980
+      "y": 17670
     },
     "PublicProfile-Today.dc.html": {
       "h": 1040,
@@ -700,7 +700,7 @@
       "title": "Профиль участника · текущий API",
       "w": 390,
       "x": 470,
-      "y": 10980
+      "y": 17670
     },
     "PublicProfile.dc.html": {
       "h": 1040,
@@ -708,7 +708,7 @@
       "title": "Профиль участника · студент",
       "w": 390,
       "x": 0,
-      "y": 10980
+      "y": 17670
     },
     "Repetition-Desktop.dc.html": {
       "h": 800,
@@ -716,7 +716,7 @@
       "title": "Повторение — мои темы · десктоп",
       "w": 1280,
       "x": 0,
-      "y": 17352
+      "y": 24042
     },
     "Repetition-Error.dc.html": {
       "h": 844,
@@ -740,7 +740,7 @@
       "title": "Повторение — мои темы · планшет",
       "w": 834,
       "x": 1360,
-      "y": 17352
+      "y": 24042
     },
     "Repetition.dc.html": {
       "h": 1040,
@@ -764,7 +764,7 @@
       "title": "Повторение — вопрос · десктоп",
       "w": 1280,
       "x": 6354,
-      "y": 17352
+      "y": 24042
     },
     "Review-Done-Desktop.dc.html": {
       "h": 800,
@@ -772,7 +772,7 @@
       "title": "Повторение — итог · десктоп",
       "w": 1280,
       "x": 7714,
-      "y": 17352
+      "y": 24042
     },
     "Review-Done.dc.html": {
       "h": 844,
@@ -811,14 +811,14 @@
       "title": "RoadmapProgress",
       "w": 358,
       "x": 908,
-      "y": 12640
+      "y": 19330
     },
     "StatTiles.dc.html": {
       "h": 64,
       "title": "StatTiles",
       "w": 358,
       "x": 1346,
-      "y": 12640
+      "y": 19330
     },
     "Stats-Desktop.dc.html": {
       "h": 940,
@@ -826,7 +826,7 @@
       "title": "Статистика · десктоп",
       "w": 1280,
       "x": 4994,
-      "y": 17352
+      "y": 24042
     },
     "Stats-Error.dc.html": {
       "h": 844,
@@ -858,7 +858,7 @@
       "title": "Тема · десктоп",
       "w": 1280,
       "x": 3634,
-      "y": 17352
+      "y": 24042
     },
     "Topic-Error.dc.html": {
       "h": 844,
@@ -891,6 +891,230 @@
       "w": 390,
       "x": 7990,
       "y": 2980
+    },
+    "AtReport-All.dc.html": {
+      "h": 3060,
+      "is_interactive": true,
+      "title": "3 · Фильтр «Все»",
+      "w": 390,
+      "x": 940,
+      "y": 12050
+    },
+    "AtReport-Http.dc.html": {
+      "h": 1840,
+      "is_interactive": true,
+      "title": "2 · Запрос и ответ раскрыты",
+      "w": 390,
+      "x": 470,
+      "y": 12050
+    },
+    "AtReport-LoadError.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "9 · Ошибка загрузки",
+      "w": 390,
+      "x": 3760,
+      "y": 12050
+    },
+    "AtReport-Loading.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "8 · Загрузка",
+      "w": 390,
+      "x": 3290,
+      "y": 12050
+    },
+    "AtReport-Passed.dc.html": {
+      "h": 1040,
+      "is_interactive": true,
+      "title": "4 · Все пройдены",
+      "w": 390,
+      "x": 1410,
+      "y": 12050
+    },
+    "AtReport-RunError.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "7 · Ошибка прогона",
+      "w": 390,
+      "x": 2820,
+      "y": 12050
+    },
+    "AtReport-Running.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "6 · Прогон выполняется",
+      "w": 390,
+      "x": 2350,
+      "y": 12050
+    },
+    "AtReport-Unreachable.dc.html": {
+      "h": 880,
+      "is_interactive": true,
+      "title": "5 · Деплой недоступен",
+      "w": 390,
+      "x": 1880,
+      "y": 12050
+    },
+    "AtReport.dc.html": {
+      "h": 1600,
+      "is_interactive": true,
+      "title": "1 · Упавшие (по умолчанию)",
+      "w": 390,
+      "x": 0,
+      "y": 12050
+    },
+    "Impl-AT-Empty.dc.html": {
+      "h": 1300,
+      "is_interactive": true,
+      "title": "1 · Прогонов ещё не было",
+      "w": 390,
+      "x": 0,
+      "y": 9850
+    },
+    "Impl-AT-InvalidUrl.dc.html": {
+      "h": 1760,
+      "is_interactive": true,
+      "title": "7 · Неверная ссылка",
+      "w": 390,
+      "x": 2820,
+      "y": 9850
+    },
+    "Impl-AT-LoadError.dc.html": {
+      "h": 1320,
+      "is_interactive": true,
+      "title": "10 · Прогоны не загрузились",
+      "w": 390,
+      "x": 4230,
+      "y": 9850
+    },
+    "Impl-AT-Loading.dc.html": {
+      "h": 1320,
+      "is_interactive": true,
+      "title": "9 · Загрузка прогонов",
+      "w": 390,
+      "x": 3760,
+      "y": 9850
+    },
+    "Impl-AT-Passed.dc.html": {
+      "h": 1760,
+      "is_interactive": true,
+      "title": "4 · Все проверки пройдены",
+      "w": 390,
+      "x": 1410,
+      "y": 9850
+    },
+    "Impl-AT-Queued.dc.html": {
+      "h": 1720,
+      "is_interactive": true,
+      "title": "2 · Прогон в очереди",
+      "w": 390,
+      "x": 470,
+      "y": 9850
+    },
+    "Impl-AT-RunError.dc.html": {
+      "h": 1700,
+      "is_interactive": true,
+      "title": "6 · Ошибка прогона",
+      "w": 390,
+      "x": 2350,
+      "y": 9850
+    },
+    "Impl-AT-Running.dc.html": {
+      "h": 1820,
+      "is_interactive": true,
+      "title": "3 · Прогон выполняется",
+      "w": 390,
+      "x": 940,
+      "y": 9850
+    },
+    "Impl-AT-StartError.dc.html": {
+      "h": 1820,
+      "is_interactive": true,
+      "title": "8 · Не удалось запустить",
+      "w": 390,
+      "x": 3290,
+      "y": 9850
+    },
+    "Impl-AT-Unreachable.dc.html": {
+      "h": 1860,
+      "is_interactive": true,
+      "title": "5 · Деплой недоступен",
+      "w": 390,
+      "x": 1880,
+      "y": 9850
+    },
+    "Impl-AT-Running-Desktop.dc.html": {
+      "h": 1300,
+      "is_interactive": true,
+      "title": "3 · Автотесты: прогон выполняется · десктоп",
+      "w": 1280,
+      "x": 2720,
+      "y": 29058
+    },
+    "Impl-AT-Empty-Desktop.dc.html": {
+      "h": 1300,
+      "is_interactive": true,
+      "title": "4 · Автотесты: прогонов ещё не было · десктоп",
+      "w": 1280,
+      "x": 4080,
+      "y": 29058
+    },
+    "Impl-AT-Unreachable-Desktop.dc.html": {
+      "h": 1300,
+      "is_interactive": true,
+      "title": "5 · Автотесты: деплой недоступен · десктоп",
+      "w": 1280,
+      "x": 5440,
+      "y": 29058
+    },
+    "AtReport-Desktop.dc.html": {
+      "h": 1180,
+      "is_interactive": true,
+      "title": "1 · Упавшие · десктоп",
+      "w": 1280,
+      "x": 0,
+      "y": 30698
+    },
+    "AtReport-Http-Desktop.dc.html": {
+      "h": 1480,
+      "is_interactive": true,
+      "title": "2 · Запрос и ответ · десктоп",
+      "w": 1280,
+      "x": 1360,
+      "y": 30698
+    },
+    "AtReport-All-Desktop.dc.html": {
+      "h": 2540,
+      "is_interactive": true,
+      "title": "3 · Все проверки · десктоп",
+      "w": 1280,
+      "x": 2720,
+      "y": 30698
+    },
+    "AtReport-Passed-Desktop.dc.html": {
+      "h": 800,
+      "is_interactive": true,
+      "title": "4 · Все пройдены · десктоп",
+      "w": 1280,
+      "x": 4080,
+      "y": 30698
+    },
+    "AtReport-Unreachable-Desktop.dc.html": {
+      "h": 840,
+      "is_interactive": true,
+      "title": "5 · Деплой недоступен · десктоп",
+      "w": 1280,
+      "x": 5440,
+      "y": 30698
+    },
+    "AtReport-Running-Desktop.dc.html": {
+      "h": 800,
+      "is_interactive": true,
+      "title": "6 · Выполняется · десктоп",
+      "w": 1280,
+      "x": 6800,
+      "y": 30698
     }
   },
   "createdOnFiles": {
@@ -905,6 +1129,8 @@
     "cmpTitle",
     "irTitle",
     "rmImplTitle",
+    "rmAtTitle",
+    "rmAtRepTitle",
     "rmTitle",
     "rmTypeTitle",
     "devTitle",
@@ -913,6 +1139,7 @@
     "dtProj",
     "dtType",
     "dtImpl",
+    "dtAtRep",
     "dtCmp",
     "prTitle",
     "prPubTitle"
@@ -924,7 +1151,7 @@
       "text": "Компоненты",
       "w": 240,
       "x": 0,
-      "y": 12380
+      "y": 19070
     },
     "devTitle": {
       "kind": "title1",
@@ -940,7 +1167,7 @@
       "text": "Desktop · Компоненты",
       "w": 240,
       "x": 0,
-      "y": 23468
+      "y": 33358
     },
     "dtHome": {
       "kind": "title1",
@@ -948,15 +1175,15 @@
       "text": "Desktop · Главная и вход",
       "w": 240,
       "x": 0,
-      "y": 15420
+      "y": 22110
     },
     "dtImpl": {
       "kind": "title1",
-      "maxW": 2640,
+      "maxW": 6720,
       "text": "Desktop · Страница реализации",
       "w": 240,
       "x": 0,
-      "y": 22108
+      "y": 28798
     },
     "dtProj": {
       "kind": "title1",
@@ -964,7 +1191,7 @@
       "text": "Desktop · Мои проекты",
       "w": 240,
       "x": 0,
-      "y": 18764
+      "y": 25454
     },
     "dtRep": {
       "kind": "title1",
@@ -972,7 +1199,7 @@
       "text": "Desktop · Интервальное повторение",
       "w": 240,
       "x": 0,
-      "y": 17092
+      "y": 23782
     },
     "dtType": {
       "kind": "title1",
@@ -980,7 +1207,7 @@
       "text": "Desktop · Страница проекта",
       "w": 240,
       "x": 0,
-      "y": 20436
+      "y": 27126
     },
     "irTitle": {
       "kind": "title1",
@@ -996,7 +1223,7 @@
       "text": "Профиль · Профиль участника",
       "w": 240,
       "x": 0,
-      "y": 10720
+      "y": 17410
     },
     "prTitle": {
       "kind": "title1",
@@ -1004,7 +1231,7 @@
       "text": "Профиль · Мой профиль",
       "w": 240,
       "x": 0,
-      "y": 8940
+      "y": 15630
     },
     "rmImplTitle": {
       "kind": "title1",
@@ -1029,6 +1256,30 @@
       "w": 240,
       "x": 0,
       "y": 5720
+    },
+    "rmAtTitle": {
+      "kind": "title1",
+      "maxW": 4620,
+      "text": "Роадмап · Автотесты на странице реализации",
+      "w": 240,
+      "x": 0,
+      "y": 9590
+    },
+    "rmAtRepTitle": {
+      "kind": "title1",
+      "maxW": 4150,
+      "text": "Роадмап · Отчёт автотестов",
+      "w": 240,
+      "x": 0,
+      "y": 11790
+    },
+    "dtAtRep": {
+      "kind": "title1",
+      "maxW": 8080,
+      "text": "Desktop · Отчёт автотестов",
+      "w": 240,
+      "x": 0,
+      "y": 30438
     }
   },
   "order": [
@@ -1087,6 +1338,25 @@
     "Impl-EditGithub.dc.html",
     "Impl-GithubTaken.dc.html",
     "Impl-EditDeploy.dc.html",
+    "Impl-AT-Empty.dc.html",
+    "Impl-AT-Queued.dc.html",
+    "Impl-AT-Running.dc.html",
+    "Impl-AT-Passed.dc.html",
+    "Impl-AT-Unreachable.dc.html",
+    "Impl-AT-RunError.dc.html",
+    "Impl-AT-InvalidUrl.dc.html",
+    "Impl-AT-StartError.dc.html",
+    "Impl-AT-Loading.dc.html",
+    "Impl-AT-LoadError.dc.html",
+    "AtReport.dc.html",
+    "AtReport-Http.dc.html",
+    "AtReport-All.dc.html",
+    "AtReport-Passed.dc.html",
+    "AtReport-Unreachable.dc.html",
+    "AtReport-Running.dc.html",
+    "AtReport-RunError.dc.html",
+    "AtReport-Loading.dc.html",
+    "AtReport-LoadError.dc.html",
     "Components.dc.html",
     "Breadcrumbs.dc.html",
     "RoadmapProgress.dc.html",
@@ -1121,6 +1391,15 @@
     "ProjectType-Tablet.dc.html",
     "Implementation-Desktop.dc.html",
     "Impl-Hangman-Desktop.dc.html",
+    "Impl-AT-Running-Desktop.dc.html",
+    "Impl-AT-Empty-Desktop.dc.html",
+    "Impl-AT-Unreachable-Desktop.dc.html",
+    "AtReport-Desktop.dc.html",
+    "AtReport-Http-Desktop.dc.html",
+    "AtReport-All-Desktop.dc.html",
+    "AtReport-Passed-Desktop.dc.html",
+    "AtReport-Unreachable-Desktop.dc.html",
+    "AtReport-Running-Desktop.dc.html",
     "AppShell.dc.html",
     "Components-Desktop.dc.html",
     "Profile.dc.html",

@@ -32,7 +32,8 @@ state via `<dc-import>`. Change a base screen and every state of it changes too.
 |---|---|
 | `Projects.dc.html` (nothing submitted) | `Projects-Java3` (Java 3/6), scenario «Java и Python» (two tracks; desktop board `Projects-TwoTracks-Desktop` only), `Projects-Multi` (Java/Python/Go + C#), `Projects-Java6` (roadmap complete), `Projects-Other` (only C# and Rust), `Projects-Loading` (first load, skeletons), `Projects-Error` (load failed, retry) |
 | `ProjectType.dc.html` (Hangman, first submission, nothing filled in → «Сдать проект» disabled) | `ProjectType-Empty` (Currency Exchange, first submission), `ProjectType-List` (3 implementations), `ProjectType-AddOther` (new implementation, other language "Rust"), `ProjectType-Duplicate` (repository already registered), `ProjectType-Loading` (first load: form shown, status and list are skeletons), `ProjectType-LoadError` (implementations failed to load: form stays, retry in place of the list), `ProjectType-Submitting` (request in flight), `ProjectType-SubmitError` (server / network error on submit), `ProjectType-InvalidUrl` (GitHub and deploy URLs fail validation), `ProjectType-Submitted` (first implementation just submitted), `ProjectType-SubmittedMore` (another implementation added to a list of 3), `ProjectType-NotFound` (unknown slug) |
-| `Implementation.dc.html` (Currency Exchange, deploy + 2 reviews) | `Impl-Hangman` (no reviews, no deploy section), `Impl-NoDeploy`, `Impl-EditGithub`, `Impl-GithubTaken` (new URL already in use), `Impl-EditDeploy` |
+| `Implementation.dc.html` (Currency Exchange, deploy + 2 reviews, autotests: last run with failures) | `Impl-Hangman` (no reviews, no deploy section, no autotests), `Impl-NoDeploy` (autotests: no runs, empty deploy field), `Impl-EditGithub`, `Impl-GithubTaken` (new URL already in use), `Impl-EditDeploy`; autotests prop `autotests`: `Impl-AT-Empty`, `Impl-AT-Queued`, `Impl-AT-Running`, `Impl-AT-Passed`, `Impl-AT-Unreachable`, `Impl-AT-RunError`, `Impl-AT-InvalidUrl`, `Impl-AT-StartError`, `Impl-AT-Loading`, `Impl-AT-LoadError` |
+| `AtReport.dc.html` (autotest report, filter «Упавшие»; `layout` prop for desktop) | `AtReport-Http` (request/response of a failed check open), `AtReport-All` (filter «Все»), `AtReport-Passed`, `AtReport-Unreachable`, `AtReport-Running`, `AtReport-RunError`, `AtReport-Loading`, `AtReport-LoadError` |
 | `Profile.dc.html` (`mode="own"`, student Сергей Иванов: header, contacts, «Поделиться профилем») | `Profile-Empty` (no GitHub), `Profile-EditName`, `Profile-NameInvalid` («Укажите имя»), `Profile-EditGithub`, `Profile-GithubInvalid`, `Profile-GithubTaken`, `Profile-Saving`, `Profile-SaveError`, `Profile-Mentor` («Ментор» tag), `Profile-NoTelegram` (no Telegram username), `Profile-Loading`, `Profile-Error`, `Profile-Today` (what ships with today's API: no «Поделиться профилем»), `Profile-Web` (website: «Скопировать ссылку на профиль» → «Ссылка скопирована»); public mode (`mode="public"`): `PublicProfile` (Анна Смирнова, Python 2/6), `PublicProfile-Today` (name + contacts only), `PublicProfile-Loading`, `PublicProfile-Error`, `PublicProfile-NotFound`, `PublicProfile-NoName` (imported profile without a name) |
 | `Topic.dc.html` (Коллекции, topic selected) | `Topic-ResetConfirm` (confirmation for «Сбросить прогресс»), `Topic-Loading`, `Topic-Error` |
 | `Review.dc.html` (question) | `Review-Answer` (answer revealed), `Review-Done` (session summary) |
@@ -61,7 +62,8 @@ Routes (see [Routes](#routes)) and the PrimeVue components each mockup maps to.
 | `Stats` — statistics | `/student/repetition/stats` | `Breadcrumb`, `MeterGroup`, `Card` |
 | `Projects` — my projects | `/student/projects` | `Breadcrumb`, `Card`, `Tag`; `Skeleton` (loading), `Message` `severity="error"` + `Button` «Попробовать снова» (load failed) |
 | `ProjectType` — project page | `/student/projects/:projectType` | `Breadcrumb`, `Button`, `SelectButton`, `InputText`, `Message`; `Skeleton` (loading); `Message` `severity="error"` + `Button` «Попробовать снова» (load failed); `Button` `:loading` + `:disabled` (submit); `Message` `severity="error"` above the button (submit failed); `Message` `severity="error"` `variant="simple"` `size="small"` under a field (validation, duplicate) + `invalid` on `InputText`; `Message` `severity="success"` `closable` (submitted) |
-| `Implementation` — implementation page | `/student/projects/:projectType/implementations/:implementationId` | `Breadcrumb`, `InputText`, `Button`, `Message`, `Avatar` |
+| `Implementation` — implementation page | `/student/projects/:projectType/implementations/:implementationId` | `Breadcrumb`, `InputText`, `Button`, `Message`, `Avatar`; autotests block: `InputText`, `Button` (`:disabled` while a run is active), `Tag` (run status), `MeterGroup` (pass / fail / skip), `Skeleton`, `Message` |
+| `AtReport` — autotest report | `/student/projects/:projectType/implementations/:implementationId/autotests/:runId` | `Breadcrumb`, `Tag`, `SelectButton` or toggle chips (result filter), `Panel`/custom collapsible groups, `Button` (copy), `MeterGroup` (running), `Skeleton`, `Message` |
 | `Profile` (own) — my profile | `/profile` | `Avatar` (`image` = Telegram photo, `label` = initials fallback), `Tag`, `Button` (icon, `aria-label`), `InputText`, `InputGroup` + `InputGroupAddon` («github.com/»), `Message`, `Skeleton`; `EmptyState`, `RoadmapProgress`, `ProfileProjectRow` |
 | `Profile` (public) — another member's profile | `/profiles/:profileId` | as above, without edit controls; `Avatar` with initials only |
 | `DevLogin` — dummy login (test env, browser) | — (auth screen, replaces any route) | `Card`, `Tag` (`severity="warn"`, «Тестовое окружение»), `SelectButton` (user lookup: Telegram ID / Telegram / GitHub), `InputNumber` (`:min="1"`, `:useGrouping="false"`) or `InputGroup` + `InputGroupAddon` («t.me/», «github.com/») + `InputText` (username), `SelectButton` (`multiple`) for roles, `Button` (`:loading`), `Message` |
@@ -254,6 +256,92 @@ there is none), otherwise the deploy link would be removed.
   `http://` or `https://` (same text as the submit form); saving an emptied field removes the link, as does «Удалить ссылку на деплой».
 - The `impl_<id>` deep link is not wired yet: the app has no `startapp` handling.
 
+### Project autotests
+
+Source: `meta/business-analytics/functionality/project-autotests.md` (runner:
+`api-tests-runner`). Mobile and desktop boards; desktop layouts are in «Adaptive layouts» below.
+
+**Block «Автотесты» on `Implementation`** — shown only to the implementation's author and only for
+project types that have a test suite (today: «Обмен валют»; the list comes from the backend, the UI
+does not change when suites are added). It sits after «Деплой», before «Ревью». Parts, top to bottom:
+
+- **Launch card** — one line on what is checked («Около 500 проверок REST API по ТЗ …», the count
+  comes from the suite) and that the deploy must be reachable from the internet; a warning notice
+  that the tests create and change data; field «Ссылка на деплой» prefilled from the implementation
+  (empty if none) with the hint that the link is used for this run only and is not saved; primary
+  button «Запустить автотесты». Format check on click (absolute `http://`/`https://`):
+  `Impl-AT-InvalidUrl`, no run is created. Empty field → button disabled. While a run is queued or
+  running the field and button are disabled and the button reads «Прогон уже идёт». Start request
+  failed → error notice under the button (`Impl-AT-StartError`), the field keeps its value.
+- **Last run card** — status tag (Завершён / В очереди / Выполняется / Ошибка прогона), a large
+  result title, a pass / fail / skip bar with counters, start time · duration, the deploy URL of
+  that run, and «Открыть отчёт».
+  - Failed checks: «Упало 4 проверки из 496» in error colour (default board).
+  - All passed: «Все 496 проверок пройдены» (`Impl-AT-Passed`).
+  - Deploy unreachable — the first check failed and the rest were skipped: title «Деплой недоступен»
+    and a hint to check that the app is running and reachable from the internet; localhost / LAN
+    addresses do not work (`Impl-AT-Unreachable`).
+  - Queued: striped bar, «Ждёт запуска» (`Impl-AT-Queued`). Running: «212 из 496 проверок»,
+    live bar and counters, link «Смотреть ход прогона» (`Impl-AT-Running`). Both say the run takes
+    seconds and the page can be left. Progress updates without a reload (polling, every second).
+    In the app both are animated (the mockups are static): the part of the bar still to go has
+    sliding stripes, filled segments grow smoothly, the status tag's dot pulses, the meta line
+    counts «идёт N с», and the disabled button shows a spinner; reduced motion turns the
+    animation off.
+  - Run error (platform failure): «Прогон не выполнен», no report link, suggests running again
+    (`Impl-AT-RunError`).
+- **History «Ранее · N»** — earlier runs, newest first: date/time, deploy URL, a result tag
+  («12 упало», «Деплой недоступен», «Ошибка прогона», «Пройдено»); a row opens that run's report.
+  Three rows + «Показать все · N». Runs with different deploy URLs share one history.
+- No runs yet: dashed empty card «Прогонов ещё не было» (`Impl-AT-Empty`). Loading: skeleton in
+  place of the last-run card (`Impl-AT-Loading`, button disabled). History failed to load:
+  «Не удалось загрузить прогоны» + «Повторить» (`Impl-AT-LoadError`).
+
+**Report `AtReport`** — its own route. Header card: project · language, status tag, deploy URL,
+start time, duration. Then a summary line «496 проверок · 98% успешно» with a pass / fail / skip
+bar, and a result filter (wrapping chips with a colour square matching the bar and a count:
+Упавшие · Пропущенные · Успешные · Все; selected chip — soft green fill, green border and text,
+bold count; chips with 0 are hidden; default «Упавшие» if any failed,
+otherwise «Все»).
+
+**Grouping is specified in `meta/system-analytics/functionality/project-autotests.md` →
+«Группировка проверок в отчёте»** — the source of truth for the frontend; the mockups follow it:
+
+- The report is a flat list; group / scenario / check are derived from `name` by segment position:
+  group = first segment, scenario = `name` without the last segment, check = full `name`.
+  One-segment names (`deploy_is_reachable`) form the root group «Деплой» with no scenario level —
+  the check is shown directly with its whole `description`.
+- Group titles come from a per-project-type dictionary on the frontend (`CURRENCY_EXCHANGE`:
+  `currencies` → `/currencies`, `currency` → `/currency/{code}`, `exchange_rates` →
+  `/exchangeRates`, `exchange_rate` → `/exchangeRate/{pair}`, `exchange` → `/exchange`); the
+  dictionary also gives the group order. Unknown segment → the segment itself as the title.
+- Scenario title = the most frequent `description` part before `=>` among its checks (tie → the
+  longest), split at the first ` : ` into request (monospace) and condition. Check text = the part
+  after `=>`.
+- Sorting (the report order is not usable): «Деплой» first, then dictionary order, then the rest
+  alphabetically. Scenarios: with failed → with skipped → others; then method (get, post, put,
+  patch, delete); then `success` outcome first; then key. Checks: failed, skipped, passed; within a
+  status — report order.
+- Group / scenario counters ignore the filter; group header shows «N проверок · M сценариев» and
+  fail / skip badges. A scenario is visible if a check survives the filter; «Скрыто фильтром: N
+  проверок» = scenario total − visible. Scenarios with failed checks are expanded by default.
+- «Деплой недоступен» = `deploy_is_reachable` is `FAILED` (all others `SKIPPED`): warning banner,
+  only «Деплой» under «Упавшие» (`AtReport-Unreachable`).
+
+A check row: result icon, check text, duration (`elapsed`, ms), reason (`output`) for failed and
+skipped ones. «Запрос и ответ» expands `request` / `response` in monospace blocks with copy buttons (lines wrap,
+no horizontal scroll; each block is capped at 216 px / 12 lines and scrolls vertically)
+(`AtReport-Http`); hidden when both are empty (skipped checks). In «Все» each group lists the
+scenarios it has in the mockup and «Ещё N сценариев» for the rest (`AtReport-All`). Running →
+progress instead of the report (`AtReport-Running`); run error → message and «Запустить новый
+прогон» with the same deploy URL (`AtReport-RunError`); all passed → success banner, groups
+collapsed (`AtReport-Passed`).
+
+Mockup data follows the example report's shape (496 checks: 488 / 4 / 4; per-group totals from the
+system-analytics table: failures in `/exchangeRate/{pair}` (2) and `/exchange` (2 + 4 skipped)).
+`AtReport` builds its groups from a flat `report` array with the same algorithm, so the board code
+doubles as a reference. Failed checks, reasons and descriptions are invented.
+
 ### Developer panel (home, test environments only)
 
 The bottom of `Main` has a collapsible **"Для разработчиков"** panel carried over from the starter
@@ -387,6 +475,7 @@ for now, although `user-profiles.md` lists them as part of a profile (see Open q
 | `/student/projects` | `student-projects` | Мои проекты | 🏠 |
 | `/student/projects/:projectType` | `student-project` | Project page | 🏠 › Мои проекты |
 | `/student/projects/:projectType/implementations/:implementationId` | `student-implementation` | Implementation page | 🏠 › Мои проекты › {project name} |
+| `/student/projects/:projectType/implementations/:implementationId/autotests/:runId` | `student-autotest-report` | Autotest report (`AtReport`) | 🏠 › Мои проекты › {project name} › {language} |
 | `/profile` | `profile` | My profile (`Profile`, own) | 🏠 |
 | `/profiles/:profileId` | `public-profile` | Another member's profile (`Profile`, public); your own id redirects to `/profile` | 🏠 |
 
@@ -404,7 +493,7 @@ guard.
   «Проект не найден» message and a «К моим проектам» button. The URL stays as typed (no redirect),
   so Telegram's back button still works. Reuse the same layout for an unknown `:implementationId`
   (backend 404).
-- `:topicId`, `:implementationId` — backend IDs.
+- `:topicId`, `:implementationId`, `:runId` — backend IDs.
 - `:profileId` — profile id (`Profiles.id`), not the Telegram user id. Non-numeric → not-found state
   without a request.
 - An implementation whose `:projectType` does not match its actual type → redirect to the canonical URL.
@@ -487,6 +576,8 @@ Choices made up front so every screen (and every contributor) builds them the sa
 | Primary actions "Повторить всё", "Сдать проект" | **Open — recommended:** in-page PrimeVue `Button` for now; revisit Telegram `MainButton` once the app shell exists |
 | Back navigation | Telegram `BackButton` + `Breadcrumbs` |
 | Multi-choice from a short fixed list (dummy-login roles) | PrimeVue `SelectButton` with `multiple` — same look as single-choice `SelectButton`, checkmark on selected items |
+| Autotest result filter | Toggle chips with counts (one selected); hide chips with 0 |
+| Autotest groups / scenarios | Custom collapsible rows (`button` + `aria-expanded`); PrimeVue `Accordion` does not fit nested, independently open groups |
 | Icons | PrimeIcons only, except project-type icons (`ProjectIcon`) |
 
 ## Design conventions
@@ -540,18 +631,22 @@ it from `md` up, and grid classes on the view's sections. Desktop boards on the 
 | `Review` | No shell; a centred 640 px column; the rating block becomes a card. |
 | `Projects` | Roadmap tracks side by side (`repeat(auto-fit, minmax(220px, 1fr))`). With one or two tracks (most students) desktop shows a single compact row — the track(s) at a fixed width (380 px for one, 580 px for two) and the note beside them after a vertical divider — instead of stretching bars across the card; three tracks keep the row with the note below; tablet keeps the stacked phone arrangement; projects as a grid of `ProjectRow variant="card"` — 3 columns desktop, 2 tablet. |
 | `ProjectType` | Header full width; left column: specs, success message, «Добавить реализацию» / form; right column: «Мои реализации» (or its skeleton / error / an empty placeholder «Здесь появятся ваши реализации» — wide layouts only). Not-found: centred, full width. |
-| `Implementation` | Left: details, GitHub, deploy; right: reviews. |
+| `Implementation` | Left: details, GitHub, deploy; right: reviews. «Автотесты» is a full-width row below: launch card and last run side by side (loading / error / empty take the last-run slot), history full width under them. Tablet: as mobile, single column inside the shell. |
+| `AtReport` | Desktop: header full width; a 320 px left column (run card, summary bar, banner, filter as a vertical list «Показать» with counts) and the groups on the right; «Запрос и ответ» blocks stacked, as on mobile. Loading: skeletons in both columns. Running / run error: the message takes the right column. |
 | `AuthError`, `DevLogin` | No shell; the phone content in a centred 440 px card on the app background. |
 | `Profile` | Not designed yet: shell + the phone column centred at up to 640 px (the `layout` prop already renders it this way); no tablet/desktop boards. |
 
 **Desktop state boards:** `Projects-Java3` (one track), `Projects-TwoTracks` (scenario «Java и Python», desktop board only), `Projects-Multi`, `Projects-Loading`, `ProjectType-List`,
-`ProjectType-Loading`, `ProjectType-Submitted`, `ProjectType-NotFound`, `Impl-Hangman`, `Review-Done`.
+`ProjectType-Loading`, `ProjectType-Submitted`, `ProjectType-NotFound`, `Impl-Hangman`, `Review-Done`,
+`Impl-AT-Running`, `Impl-AT-Empty`, `Impl-AT-Unreachable`, `AtReport` (failed), `AtReport-Http`, `AtReport-All`,
+`AtReport-Passed`, `AtReport-Unreachable`, `AtReport-Running`.
 **Skipped** (layout identical to a board that is drawn; they still render wide via `layout`):
 `Projects-Java6/Other` (same grid, different data), `Projects-Error` (notice in place of the
 progress card, as Loading); `ProjectType-Empty/AddOther/Duplicate/Submitting/SubmitError/InvalidUrl`
 (form-field states inside the same left column), `ProjectType-SubmittedMore` (as Submitted),
 `ProjectType-LoadError` (as Loading); `Impl-NoDeploy/EditGithub/GithubTaken/EditDeploy` (inline edits
-inside the same cards); `Review-Answer` (answer card in the same column); `AuthError-Failed/Expired`,
+inside the same cards); other `Impl-AT-*` (same two-card row, different card content); `AtReport-RunError`,
+`AtReport-Loading/LoadError` (as Running); `Review-Answer` (answer card in the same column); `AuthError-Failed/Expired`,
 `DevLogin-*` (same card, different content); `Categories` onboarding.
 
 **Tablet boards:** `Main`, `Repetition`, `Projects`, `ProjectType` — where the rail and the
@@ -591,3 +686,8 @@ recovered from there.
 - Whether "Повторить всё" / "Сдать проект" become Telegram's MainButton instead of in-page buttons
   (see Component decisions).
 - Spec links on the project page currently point to each roadmap's root, not the project's page.
+- **Autotests** (see `meta/business-analytics/functionality/project-autotests.md` → Открытые
+  вопросы): mentor access to runs; showing results in the implementation list / public profile;
+  tablet boards for the block and the report (no tablet boards, they follow mobile); report order and group titles (see the
+  system-analytics doc → Открытые вопросы); whether the deploy card's «Доступность сайта по ссылке не
+  проверяется» should now point to autotests.

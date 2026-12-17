@@ -8,6 +8,9 @@ interface ImportMetaEnv {
   readonly VITE_TELEGRAM_BOT_USERNAME: string
   // "true" shows developer tools (home "Для разработчиков" panel). Never in prod.
   readonly VITE_SHOW_DEV_TOOLS?: string
+  // Bearer key of api-tests-runner; without it the app shows no autotests (prod for now). Not a
+  // secret: temporary, until a backend proxy calls the runner.
+  readonly VITE_API_TESTS_RUNNER_KEY?: string
 }
 
 interface ImportMeta {
