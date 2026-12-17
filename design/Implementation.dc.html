@@ -11,6 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
+@keyframes sk-pulse{0%,100%{opacity:1}50%{opacity:.55}}
 .hv-row,.hv-card,.hv-btn{transition:background-color .15s,border-color .15s,box-shadow .15s,filter .15s}
 @media (hover:hover){.hv-l.hv-row:hover{background:#f8fafc!important}.hv-d.hv-row:hover{background:#1f1f23!important}.hv-l.hv-card:hover{border-color:#cbd5e1!important;box-shadow:0 2px 8px rgba(15,23,42,.06)!important}.hv-d.hv-card:hover{border-color:#52525b!important}.hv-l.hv-btn:hover{background:#065f46!important}.hv-d.hv-btn:hover{background:#6ee7b7!important}}
 </style>
@@ -134,9 +135,10 @@ body{margin:0}
 </section>
 </sc-if>
 
+
 </div>
 <div style="display: {{L.grp}}; flex-direction: column; gap: 16px; grid-column: {{L.colB}}; grid-row: 2; min-width: 0">
-<section style="display: flex; flex-direction: column; gap: 8px">
+<section style="display: flex; flex-direction: column; gap: 8px; order: 2">
 <h2 style="margin: 0; padding: 0 4px; font-size: 13px; font-weight: 600; line-height: 18px; color: {{t.muted}}; text-transform: uppercase; letter-spacing: 0.04em">{{reviewsTitle}}</h2>
 <sc-if value="{{hasReviews}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-direction: column; border-radius: 12px; background: {{t.card}}; border: 1px solid {{t.border}}; box-shadow: {{t.shadow}}; overflow: hidden">
@@ -160,15 +162,139 @@ body{margin:0}
 </sc-if>
 </section>
 </div>
+
+<sc-if value="{{at.show}}" hint-placeholder-val="{{ true }}">
+<section aria-labelledby="at-title" style="display: flex; flex-direction: column; gap: 8px; grid-column: 1 / -1; grid-row: 3; order: 1; min-width: 0">
+<h2 id="at-title" style="margin: 0; padding: 0 4px; font-size: 13px; font-weight: 600; line-height: 18px; color: {{t.muted}}; text-transform: uppercase; letter-spacing: 0.04em">Автотесты</h2>
+<div style="display: {{L.atDisp}}; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 16px">
+
+<div style="grid-column: 1; grid-row: 1; display: flex; flex-direction: column; gap: 14px; padding: 16px; border-radius: 12px; background: {{t.card}}; border: 1px solid {{t.border}}; box-shadow: {{t.shadow}}">
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: {{t.text2}}">Около 500 проверок REST API по ТЗ «Обмен валют». Деплой должен быть доступен из интернета.</p>
+<p style="margin: 0; display: flex; gap: 8px; padding: 10px 12px; border-radius: 8px; background: {{t.warnSoft}}; font-size: 13px; line-height: 18px; color: {{t.warnText}}">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 1px"><path d="M12 3 2 20h20z"></path><path d="M12 10v4M12 17h.01"></path></svg>
+<span>Тесты добавляют и изменяют валюты и обменные курсы в базе вашего деплоя.</span>
+</p>
+<label style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; font-weight: 600; line-height: 18px; color: {{t.text2}}">Ссылка на деплой</span>
+<input type="url" defaultValue="{{at.url}}" placeholder="https://" aria-invalid="{{at.urlInvalid}}" disabled="{{at.busy}}" style="height: 44px; padding: 0 12px; box-sizing: border-box; border-radius: 8px; border: 1px solid {{at.urlBorder}}; box-shadow: 0 0 0 3px {{at.urlRing}}; background: {{at.urlBg}}; color: {{at.urlFg}}; font: inherit; font-size: 15px; outline: none">
+<sc-if value="{{at.urlError}}" hint-placeholder-val="{{ false }}">
+<span role="alert" style="display: flex; gap: 6px; font-size: 12px; line-height: 17px; color: {{t.errText}}">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h.01"></path></svg>
+<span>Укажите полную ссылку, начиная с http:// или https://</span>
+</span>
+</sc-if>
+<sc-if value="{{at.urlHint}}" hint-placeholder-val="{{ true }}">
+<span style="font-size: 12px; line-height: 17px; color: {{t.muted}}">{{at.urlHintText}}</span>
+</sc-if>
+</label>
+<button type="button" onClick="{{at.run}}" disabled="{{at.btnDisabled}}" aria-disabled="{{at.btnDisabled}}" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border: none; border-radius: 10px; background: {{at.btnBg}}; color: {{at.btnFg}}; font: inherit; font-size: 15px; font-weight: 600; cursor: {{at.btnCursor}}">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"></path></svg>
+{{at.btnLabel}}
+</button>
+<sc-if value="{{at.startError}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: 8px; background: {{t.errSoft}}; border: 1px solid {{t.errBorderSoft}}; font-size: 13px; line-height: 18px; color: {{t.errText}}">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h.01"></path></svg>
+<span>Не удалось запустить прогон. Проверьте соединение и попробуйте ещё раз.</span>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{at.loading}}" hint-placeholder-val="{{ false }}">
+<div aria-busy="true" aria-label="Загрузка прогонов" style="grid-column: {{L.atB}}; grid-row: 1; display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 12px; background: {{t.card}}; border: 1px solid {{t.border}}; box-shadow: {{t.shadow}}">
+<span style="display: block; width: 140px; height: 20px; border-radius: 4px; background: {{t.skel}}; animation: sk-pulse 1.4s ease-in-out infinite"></span>
+<span style="display: block; width: 100%; height: 8px; border-radius: 4px; background: {{t.skel}}; animation: sk-pulse 1.4s ease-in-out infinite"></span>
+<span style="display: block; width: 70%; height: 14px; border-radius: 4px; background: {{t.skel}}; animation: sk-pulse 1.4s ease-in-out infinite"></span>
+</div>
+</sc-if>
+
+<sc-if value="{{at.loadError}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="grid-column: {{L.atB}}; grid-row: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px; border-radius: 12px; background: {{t.card}}; border: 1px solid {{t.border}}; box-shadow: {{t.shadow}}">
+<span style="display: flex; gap: 8px; font-size: 14px; line-height: 20px; color: {{t.text2}}">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{t.errText}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h.01"></path></svg>
+<span>Не удалось загрузить прогоны</span>
+</span>
+<button type="button" style="height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid {{t.inputBorder}}; background: {{t.card}}; color: {{t.text2}}; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Повторить</button>
+</div>
+</sc-if>
+
+<sc-if value="{{at.empty}}" hint-placeholder-val="{{ false }}">
+<div style="grid-column: {{L.atB}}; grid-row: 1; display: flex; gap: 12px; padding: 16px; border-radius: 12px; background: {{t.card}}; border: 1px dashed {{t.inputBorder}}">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{t.muted}}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 1px"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"></path><path d="M7 15h10"></path></svg>
+<span style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 15px; font-weight: 600; line-height: 20px">Прогонов ещё не было</span>
+<span style="font-size: 13px; line-height: 18px; color: {{t.muted}}">Запустите автотесты — результат и отчёт появятся здесь.</span>
+</span>
+</div>
+</sc-if>
+
+<sc-if value="{{at.hasLast}}" hint-placeholder-val="{{ true }}">
+<div style="grid-column: {{L.atB}}; grid-row: 1; display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 12px; background: {{t.card}}; border: 1px solid {{at.last.cardBorder}}; box-shadow: {{t.shadow}}">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<span style="font-size: 12px; font-weight: 600; line-height: 16px; color: {{t.muted}}; text-transform: uppercase; letter-spacing: 0.04em">Последний прогон</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; line-height: 16px; padding: 3px 8px; border-radius: 6px; background: {{at.last.chipBg}}; color: {{at.last.chipFg}}"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: currentColor"></span>{{at.last.status}}</span>
+</div>
+<span style="font-size: 20px; font-weight: 700; line-height: 26px; color: {{at.last.titleFg}}">{{at.last.title}}</span>
+<sc-if value="{{at.last.hasBar}}" hint-placeholder-val="{{ true }}">
+<span role="img" aria-label="{{at.last.aria}}" style="display: flex; gap: 2px; height: 8px; border-radius: 4px; overflow: hidden; background: {{t.track}}">
+<sc-for list="{{at.last.bar}}" as="b" hint-placeholder-count="3">
+<span style="flex: {{b.n}} 1 0; background: {{b.c}}"></span>
+</sc-for>
+</span>
+</sc-if>
+<sc-if value="{{at.last.queued}}" hint-placeholder-val="{{ false }}">
+<span aria-hidden="true" style="display: block; height: 8px; border-radius: 4px; background: repeating-linear-gradient(-45deg, {{t.track}} 0 8px, {{t.skel2}} 8px 16px)"></span>
+</sc-if>
+<sc-if value="{{at.last.hasCounts}}" hint-placeholder-val="{{ true }}">
+<span style="display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; line-height: 18px; color: {{t.muted}}">
+<sc-for list="{{at.last.counts}}" as="g" hint-placeholder-count="3">
+<span style="display: inline-flex; align-items: center; gap: 5px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 2px; background: {{g.c}}"></span><span><span style="font-weight: 600; color: {{t.text2}}">{{g.n}}</span> {{g.label}}</span></span>
+</sc-for>
+</span>
+</sc-if>
+<sc-if value="{{at.last.hasNote}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 13px; line-height: 18px; color: {{t.text2}}">{{at.last.note}}</p>
+</sc-if>
+<span style="display: flex; flex-direction: column; gap: 2px; font-size: 13px; line-height: 18px; color: {{t.muted}}">
+<span>{{at.last.when}}</span>
+<span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{at.last.url}}</span>
+</span>
+<sc-if value="{{at.last.hasReport}}" hint-placeholder-val="{{ true }}">
+<a href="{{at.last.href}}" style="display: flex; align-items: center; justify-content: center; gap: 6px; height: 44px; border-radius: 8px; border: 1px solid {{t.inputBorder}}; color: {{t.primaryText}}; font-size: 14px; font-weight: 600; text-decoration: none">{{at.last.reportLabel}}
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></a>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{at.hasHistory}}" hint-placeholder-val="{{ true }}">
+<div style="grid-column: 1 / -1; grid-row: 2; display: flex; flex-direction: column; border-radius: 12px; background: {{t.card}}; border: 1px solid {{t.border}}; box-shadow: {{t.shadow}}; overflow: hidden">
+<span style="padding: 12px 16px 4px; font-size: 12px; font-weight: 600; line-height: 16px; color: {{t.muted}}; text-transform: uppercase; letter-spacing: 0.04em">Ранее · {{at.historyCount}}</span>
+<sc-for list="{{at.history}}" as="r" hint-placeholder-count="3">
+<a href="{{r.href}}" class="hv-row hv-{{tk}}" style="display: flex; align-items: center; gap: 12px; padding: 10px 16px; min-height: 44px; border-top: 1px solid {{r.sep}}; color: inherit; text-decoration: none">
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 14px; font-weight: 600; line-height: 20px">{{r.when}}</span>
+<span style="font-size: 12px; line-height: 16px; color: {{t.muted}}; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{r.url}}</span>
+</span>
+<span style="flex-shrink: 0; font-size: 12px; font-weight: 600; line-height: 16px; padding: 3px 8px; border-radius: 6px; background: {{r.chipBg}}; color: {{r.chipFg}}">{{r.status}}</span>
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{t.muted}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="m9 6 6 6-6 6"></path></svg>
+</a>
+</sc-for>
+<sc-if value="{{at.hasMore}}" hint-placeholder-val="{{ true }}">
+<button type="button" style="height: 44px; border: none; border-top: 1px solid {{t.border}}; background: transparent; color: {{t.primaryText}}; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Показать все · {{at.historyAll}}</button>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</section>
+</sc-if>
 </div>
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"layout":{"editor":"enum","options":["mobile","tablet","desktop"],"default":"mobile"},"scenario":{"editor":"enum","options":["Обмен валют — деплой и ревью","Виселица — без ревью","Обмен валют — без деплоя","Редактирование GitHub","GitHub — ссылка занята","Редактирование деплоя"],"default":"Обмен валют — деплой и ревью"},"$preview":{"width":390,"height":1040}}'>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"layout":{"editor":"enum","options":["mobile","tablet","desktop"],"default":"mobile"},"scenario":{"editor":"enum","options":["Обмен валют — деплой и ревью","Виселица — без ревью","Обмен валют — без деплоя","Редактирование GitHub","GitHub — ссылка занята","Редактирование деплоя"],"default":"Обмен валют — деплой и ревью"},"autotests":{"editor":"enum","options":["Есть упавшие","Нет прогонов","В очереди","Выполняется","Все пройдены","Деплой недоступен","Ошибка прогона","Неверная ссылка","Ошибка запуска","Загрузка","Ошибка загрузки"],"default":"Есть упавшие"},"$preview":{"width":390,"height":1760}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { gh: null, dep: null, prevDep: null };
+    this.state = { gh: null, dep: null, prevDep: null, at: null };
   }
   renderVals() {
     const dark = this.props.dark ?? false;
@@ -177,18 +303,26 @@ class Component extends DCLogic {
       bg: '#09090b', card: '#18181b', border: '#27272a', inputBorder: '#3f3f46', shadow: 'none',
       text: '#fafafa', text2: '#d4d4d8', muted: '#a1a1aa',
       chip: '#27272a', primaryText: '#6ee7b7', focus: '#34d399', focusRing: 'rgba(52, 211, 153, 0.25)',
-      btnBg: '#34d399', btnText: '#022c22', errText: '#fca5a5', errBorder: '#f87171', errRing: 'rgba(248, 113, 113, 0.22)'
+      btnBg: '#34d399', btnText: '#022c22', errText: '#fca5a5', errBorder: '#f87171', errRing: 'rgba(248, 113, 113, 0.22)',
+      errSoft: 'rgba(248, 113, 113, 0.12)', errBorderSoft: 'rgba(248, 113, 113, 0.3)', warnSoft: 'rgba(251, 146, 60, 0.14)', warnText: '#fdba74',
+      okSoft: 'rgba(52, 211, 153, 0.14)', okText: '#6ee7b7', infoSoft: 'rgba(96, 165, 250, 0.16)', infoText: '#93c5fd',
+      track: '#27272a', skel: '#27272a', skel2: '#3f3f46', disBg: '#27272a', disText: '#71717a', inputDis: '#111113',
+      sPass: '#34d399', sFail: '#f87171', sSkip: '#71717a', failTitle: '#fca5a5', okTitle: '#6ee7b7', warnTitle: '#fdba74'
     } : {
       bg: '#f8fafc', card: '#ffffff', border: '#e2e8f0', inputBorder: '#cbd5e1', shadow: '0 1px 2px rgba(15, 23, 42, 0.04)',
       text: '#0f172a', text2: '#334155', muted: '#64748b',
       chip: '#f1f5f9', primaryText: '#047857', focus: '#10b981', focusRing: 'rgba(16, 185, 129, 0.2)',
-      btnBg: '#047857', btnText: '#ffffff', errText: '#b91c1c', errBorder: '#ef4444', errRing: 'rgba(239, 68, 68, 0.15)'
+      btnBg: '#047857', btnText: '#ffffff', errText: '#b91c1c', errBorder: '#ef4444', errRing: 'rgba(239, 68, 68, 0.15)',
+      errSoft: '#fef2f2', errBorderSoft: '#fecaca', warnSoft: '#fff7ed', warnText: '#c2410c',
+      okSoft: '#ecfdf5', okText: '#047857', infoSoft: '#eff6ff', infoText: '#1d4ed8',
+      track: '#e2e8f0', skel: '#e2e8f0', skel2: '#cbd5e1', disBg: '#e2e8f0', disText: '#94a3b8', inputDis: '#f8fafc',
+      sPass: '#10b981', sFail: '#ef4444', sSkip: '#94a3b8', failTitle: '#b91c1c', okTitle: '#047857', warnTitle: '#c2410c'
     };
-    const currency = { project: 'Обмен валют', lang: 'Java', date: '12 марта 2026', repo: 'github.com/sergey-dev/currency-exchange-spring', deployable: true };
+    const currency = { project: 'Обмен валют', lang: 'Java', date: '12 марта 2026', repo: 'github.com/sergey-dev/currency-exchange-spring', deployable: true, autotests: true };
     const cfg = {
       'Обмен валют — деплой и ревью': { d: currency, gh: 'view', dep: 'view', reviews: 2 },
-      'Виселица — без ревью': { d: { project: 'Виселица', lang: 'Java', date: '2 ноября 2025', repo: 'github.com/sergey-dev/hangman', deployable: false }, gh: 'view', dep: 'none', reviews: 0 },
-      'Обмен валют — без деплоя': { d: { ...currency, date: '18 января 2026', repo: 'github.com/sergey-dev/currency-exchange' }, gh: 'view', dep: 'none', reviews: 2 },
+      'Виселица — без ревью': { d: { project: 'Виселица', lang: 'Java', date: '2 ноября 2025', repo: 'github.com/sergey-dev/hangman', deployable: false, autotests: false }, gh: 'view', dep: 'none', reviews: 0 },
+      'Обмен валют — без деплоя': { d: { ...currency, date: '18 января 2026', repo: 'github.com/sergey-dev/currency-exchange' }, gh: 'view', dep: 'none', reviews: 2, at: 'Нет прогонов' },
       'Редактирование GitHub': { d: currency, gh: 'edit', dep: 'view', reviews: 2, draft: 'https://github.com/sergey-dev/currency-exchange-spring' },
       'GitHub — ссылка занята': { d: currency, gh: 'taken', dep: 'view', reviews: 2, draft: 'https://github.com/sergey-dev/currency-exchange-fastapi' },
       'Редактирование деплоя': { d: currency, gh: 'view', dep: 'edit', reviews: 2 }
@@ -205,22 +339,81 @@ class Component extends DCLogic {
     const layout = this.props.layout ?? 'mobile';
     const wide = layout !== 'mobile';
     const desk = layout === 'desktop';
-    const DESK = ['Main', 'Repetition', 'Categories', 'Topic', 'Stats', 'Review', 'Review-Done', 'Projects', 'Projects-Multi', 'Projects-Loading', 'ProjectType', 'ProjectType-List', 'ProjectType-Submitted', 'ProjectType-Loading', 'ProjectType-NotFound', 'Implementation', 'Impl-Hangman', 'AuthError', 'DevLogin'];
+    // ── Autotests (meta: business-analytics/functionality/project-autotests.md) ──
+    const atState = this.state.at ?? (c.at || this.props.autotests || 'Есть упавшие');
+    const showAt = !!c.d.autotests;
+    const implUrl = dep === 'view' ? 'https://currency.sergey-dev.ru' : '';
+    const chip = {
+      done: { chipBg: t.chip, chipFg: t.text2, status: 'Завершён' },
+      queued: { chipBg: t.infoSoft, chipFg: t.infoText, status: 'В очереди' },
+      running: { chipBg: t.infoSoft, chipFg: t.infoText, status: 'Выполняется' },
+      error: { chipBg: t.errSoft, chipFg: t.errText, status: 'Ошибка прогона' }
+    };
+    const counts = (p, f, s) => [
+      { n: p, label: 'успешно', c: t.sPass },
+      { n: f, label: f === 1 ? 'упала' : 'упало', c: t.sFail },
+      { n: s, label: 'пропущено', c: t.sSkip }
+    ];
+    const bar = (p, f, s, rest) => [{ n: p, c: t.sPass }, { n: f, c: t.sFail }, { n: s, c: t.sSkip }, { n: rest || 0, c: 'transparent' }].filter((b) => b.n > 0);
+    const base = { cardBorder: t.border, titleFg: t.text, hasBar: true, queued: false, hasCounts: true, hasNote: false, note: '', hasReport: true, reportLabel: 'Открыть отчёт', href: 'AtReport.dc.html', when: 'Сегодня, 14:32 · 9 с', url: 'https://currency.sergey-dev.ru' };
+    const waitNote = 'Обычно прогон занимает несколько секунд. Можно уйти со страницы — результат сохранится в истории.';
+    const lastRuns = {
+      failed: { ...base, ...chip.done, title: 'Упало 4 проверки из 496', titleFg: t.failTitle, bar: bar(488, 4, 4), counts: counts(488, 4, 4), aria: '488 успешно, 4 упало, 4 пропущено из 496' },
+      passed: { ...base, ...chip.done, title: 'Все 496 проверок пройдены', titleFg: t.okTitle, bar: bar(496, 0, 0), counts: counts(496, 0, 0), aria: 'Все 496 проверок успешны' },
+      unreachable: { ...base, ...chip.done, title: 'Деплой недоступен', titleFg: t.warnTitle, url: 'http://localhost:8080', bar: bar(0, 1, 495), counts: counts(0, 1, 495), aria: '1 упала, 495 пропущено из 496', hasNote: true,
+        note: 'Первая проверка не достучалась до деплоя, остальные пропущены. Убедитесь, что приложение запущено и открывается из интернета: localhost и адреса локальной сети не подходят.', reportLabel: 'Открыть отчёт', href: 'AtReport-Unreachable.dc.html' },
+      error: { ...base, ...chip.error, title: 'Прогон не выполнен', hasBar: false, hasCounts: false, hasNote: true, note: 'Сбой на стороне платформы — дело не в вашем деплое. Отчёта нет, запустите прогон ещё раз.', hasReport: false, when: 'Сегодня, 14:32' },
+      queued: { ...base, ...chip.queued, title: 'Ждёт запуска', hasBar: false, queued: true, hasCounts: false, hasNote: true, note: waitNote, hasReport: false, when: 'Запущен сегодня, 14:32' },
+      running: { ...base, ...chip.running, title: '212 из 496 проверок', bar: bar(208, 2, 2, 284), counts: counts(208, 2, 2), aria: 'Выполнено 212 из 496: 208 успешно, 2 упало, 2 пропущено', hasNote: true, note: waitNote, reportLabel: 'Смотреть ход прогона', href: 'AtReport-Running.dc.html', when: 'Запущен сегодня, 14:32' }
+    };
+    const runKey = { 'Есть упавшие': 'failed', 'Все пройдены': 'passed', 'Деплой недоступен': 'unreachable', 'Ошибка прогона': 'error', 'В очереди': 'queued', 'Выполняется': 'running', 'Неверная ссылка': 'failed', 'Ошибка запуска': 'failed' }[atState];
+    const hc = (kind) => ({ fail: { chipBg: t.errSoft, chipFg: t.errText }, ok: { chipBg: t.okSoft, chipFg: t.okText }, warn: { chipBg: t.warnSoft, chipFg: t.warnText }, err: { chipBg: t.chip, chipFg: t.text2 } }[kind]);
+    const historyAll = [
+      { when: '15 декабря, 21:04', url: 'https://currency.sergey-dev.ru', status: '12 упало', ...hc('fail') },
+      { when: '15 декабря, 20:47', url: 'http://192.168.1.12:8080', status: 'Деплой недоступен', ...hc('warn') },
+      { when: '14 декабря, 18:10', url: 'https://currency.sergey-dev.ru', status: 'Ошибка прогона', ...hc('err') },
+      { when: '2 декабря, 11:26', url: 'https://currency.sergey-dev.ru', status: '31 упало', ...hc('fail') }
+    ];
+    const busy = atState === 'В очереди' || atState === 'Выполняется';
+    const invalid = atState === 'Неверная ссылка';
+    const urlVal = invalid ? 'currency.sergey-dev.ru' : implUrl;
+    const noUrl = !urlVal;
+    const history = runKey ? historyAll.slice(0, 3).map((r, i) => ({ ...r, href: 'AtReport.dc.html', sep: i === 0 ? 'transparent' : t.border })) : [];
+    const btnDisabled = busy || noUrl || atState === 'Загрузка';
+    const at = {
+      show: showAt, url: urlVal, busy, urlInvalid: invalid ? 'true' : 'false', urlError: invalid, urlHint: !invalid,
+      urlHintText: noUrl ? 'Укажите адрес, на котором запущено приложение. Ссылка нужна только для прогона и в реализацию не сохраняется.' : 'Ссылка нужна только для этого прогона и в реализацию не сохраняется.',
+      urlBorder: invalid ? t.errBorder : t.inputBorder, urlRing: invalid ? t.errRing : 'transparent',
+      urlBg: busy ? t.inputDis : t.card, urlFg: busy ? t.muted : t.text,
+      btnDisabled, btnBg: btnDisabled ? t.disBg : t.btnBg, btnFg: btnDisabled ? t.disText : t.btnText, btnCursor: btnDisabled ? 'not-allowed' : 'pointer',
+      btnLabel: busy ? 'Прогон уже идёт' : 'Запустить автотесты',
+      run: () => { if (!btnDisabled && !invalid) this.setState({ at: 'В очереди' }); },
+      startError: atState === 'Ошибка запуска',
+      loading: atState === 'Загрузка', loadError: atState === 'Ошибка загрузки', empty: atState === 'Нет прогонов',
+      hasLast: !!runKey, last: runKey ? lastRuns[runKey] : base,
+      hasHistory: history.length > 0, history, historyCount: historyAll.length + 2, historyAll: historyAll.length + 2, hasMore: true
+    };
+    const MH = { 'Нет прогонов': 1300, 'В очереди': 1720, 'Выполняется': 1820, 'Все пройдены': 1760, 'Есть упавшие': 1760, 'Деплой недоступен': 1860, 'Ошибка прогона': 1700, 'Неверная ссылка': 1760, 'Ошибка запуска': 1820, 'Загрузка': 1320, 'Ошибка загрузки': 1320 };
+    const extra = (gh !== 'view' ? 210 : 0) + (dep === 'edit' ? 130 : 0) + (dep === 'none' ? 20 : 0);
+    const mobH = showAt ? (MH[atState] || 1760) + extra : 1040;
+    const DESK = ['Main', 'Repetition', 'Categories', 'Topic', 'Stats', 'Review', 'Review-Done', 'Projects', 'Projects-Multi', 'Projects-Loading', 'ProjectType', 'ProjectType-List', 'ProjectType-Submitted', 'ProjectType-Loading', 'ProjectType-NotFound', 'Implementation', 'Impl-Hangman', 'AuthError', 'DevLogin', 'AtReport', 'AtReport-Running', 'AtReport-Unreachable'];
     const dk = (h) => (wide && typeof h === 'string' && DESK.includes(h.replace('.dc.html', ''))) ? h.replace('.dc.html', '-Desktop.dc.html') : h;
+    at.last = { ...at.last, href: dk(at.last.href) };
+    at.history = at.history.map((r) => ({ ...r, href: dk(r.href) }));
     const L = {
       wide, desk, mobileOnly: !wide, shell: wide && true, role: 'Студент',
       frameW: desk ? 1280 : wide ? 834 : 390,
-      frameH: wide ? (desk ? 800 : 1112) : 1040,
+      frameH: wide ? (desk ? (showAt ? 1300 : 800) : (showAt ? 1660 : 1112)) : mobH,
       areaPad: !wide ? '0' : desk ? '32px 40px 48px' : '24px 24px 40px', areaAlign: 'flex-start',
       colW: wide ? '100%' : '390px', maxW: wide ? '1024px' : 'none',
-      rootH: wide ? 'auto' : '1040px', rootPad: wide ? '0' : '20px 16px 24px',
+      rootH: wide ? 'auto' : mobH + 'px', rootPad: wide ? '0' : '20px 16px 24px',
       display: 'flex', cols: 'none', items: 'stretch', colGap: '24px',
       rootBg: t.bg, rootBorder: 'none', rootRadius: '0', rootShadow: 'none', rootGap: '0',
       full: '1 / -1', grp: wide ? 'flex' : 'contents', blk: wide ? 'block' : 'contents',
       home: wide ? 'Main-Desktop.dc.html' : 'Main.dc.html'
     };
-    Object.assign(L, { display: wide ? 'grid' : 'flex', cols: 'repeat(2, minmax(0, 1fr))', items: wide ? 'start' : 'stretch', colA: '1', colB: '2' });
-    return { layout, L, dk, tk: dark ? 'd' : 'l', t, dark, crumbs: [{ label: 'Мои проекты', href: dk(c.d.deployable ? 'Projects-Multi.dc.html' : 'Projects-Java3.dc.html') }, { label: c.d.project, href: dk(c.d.deployable ? 'ProjectType-List.dc.html' : 'ProjectType.dc.html') }], d: c.d, reviews,
+    Object.assign(L, { display: wide ? 'grid' : 'flex', cols: 'repeat(2, minmax(0, 1fr))', items: wide ? 'start' : 'stretch', colA: '1', colB: '2', atDisp: desk ? 'grid' : 'contents', atB: desk ? '2' : 'auto' });
+    return { layout, L, dk, tk: dark ? 'd' : 'l', t, dark, crumbs: [{ label: 'Мои проекты', href: dk(c.d.deployable ? 'Projects-Multi.dc.html' : 'Projects-Java3.dc.html') }, { label: c.d.project, href: dk(c.d.deployable ? 'ProjectType-List.dc.html' : 'ProjectType.dc.html') }], d: c.d, reviews, at,
       projectsHref: c.d.deployable ? 'Projects-Multi.dc.html' : 'Projects-Java3.dc.html',
       typeHref: c.d.deployable ? 'ProjectType-List.dc.html' : 'ProjectType.dc.html',
       hasReviews: reviews.length > 0, noReviews: reviews.length === 0,
