@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Отчёт автотестов</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes sk-pulse{0%,100%{opacity:1}50%{opacity:.55}}
+.hv-row{transition:background-color .15s}
+@media (hover:hover){.hv-l.hv-row:hover{background:#f8fafc!important}.hv-d.hv-row:hover{background:#1f1f23!important}}
+.at-scroll{scrollbar-width:none}.at-scroll::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="width: {{L.frameW}}px; height: {{frameH}}px; display: flex; background: {{t.bg}}">
+<sc-if value="{{L.wide}}" hint-placeholder-val="{{ false }}">
+<dc-import name="AppShell" layout="{{layout}}" active="projects" role="Студент" height="{{frameH}}" dark="{{dark}}" hint-size="248px,100%"></dc-import>
+</sc-if>
+<div style="flex: 1; min-width: 0; box-sizing: border-box; padding: {{L.areaPad}}; display: flex; justify-content: center; align-items: flex-start">
+<div style="width: {{L.colW}}; max-width: {{L.maxW}}; height: {{L.rootH}}; box-sizing: border-box; padding: {{L.rootPad}}; display: {{L.display}}; flex-direction: column; grid-template-columns: {{L.cols}}; align-items: {{L.items}}; column-gap: 24px; gap: 16px; color: {{t.text}}; font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased">
+
+<header style="display: flex; flex-direction: column; gap: 6px; grid-column: 1 / -1">
+<div style="margin: -12px 0 -6px 0">
+<dc-import name="Breadcrumbs" items="{{crumbs}}" home-href="Main.dc.html" dark="{{dark}}" hint-size="100%,44px"></dc-import>
+</div>
+<h1 style="margin: 0; font-size: 24px; font-weight: 700; line-height: 30px">Отчёт автотестов</h1>
+</header>
+
+<div style="display: {{L.grp}}; flex-direction: column; gap: 16px; grid-column: 1; grid-row: 2; min-width: 0; position: {{L.stick}}; top: 0">
+<sc-if value="{{skelLeft}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="display: flex; flex-direction: column; gap: 12px">
+<span style="display: block; height: 128px; border-radius: 12px; background: {{t.skel}}; animation: sk-pulse 1.4s ease-in-out infinite"></span>
+<span style="display: flex; flex-direction: column; gap: 8px"><span style="display: block; height: 18px; width: 45%; border-radius: 4px; background: {{t.skel}}; animation: sk-pulse 1.4s ease-in-out infinite"></span><span style="display: block; height: 8px; border-radius: 4px; background: {{t.skel}}; animation: sk-pulse 1.4s ease-in-out infinite"></span></span>
+<span style="display: block; height: 188px; border-radius: 10px; background: {{t.skel}}; animation: sk-pulse 1.4s ease-in-out infinite"></span>
+</div>
+</sc-if>
+<sc-if value="{{hasRun}}" hint-placeholder-val="{{ true }}">
+<section aria-label="Прогон" style="display: flex; flex-direction: column; border-radius: 12px; background: {{t.card}}; border: 1px solid {{t.border}}; box-shadow: {{t.shadow}}; overflow: hidden">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px">
+<span style="font-size: 15px; font-weight: 600; line-height: 20px">Обмен валют · Java</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; line-height: 16px; padding: 3px 8px; border-radius: 6px; background: {{run.chipBg}}; color: {{run.chipFg}}"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: currentColor"></span>{{run.status}}</span>
+</div>
+<dl style="margin: 0; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 16px; font-size: 14px; line-height: 20px; border-top: 1px solid {{t.border}}">
+<dt style="color: {{t.muted}}; flex-shrink: 0">Деплой</dt><dd style="margin: 0; font-weight: 500; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{run.url}}</dd>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 16px; font-size: 14px; line-height: 20px; border-top: 1px solid {{t.border}}">
+<dt style="color: {{t.muted}}">Запуск</dt><dd style="margin: 0; font-weight: 500">{{run.when}}</dd>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 16px; font-size: 14px; line-height: 20px; border-top: 1px solid {{t.border}}">
+<dt style="color: {{t.muted}}">Длительность</dt><dd style="margin: 0; font-weight: 500">{{run.duration}}</dd>
+</div>
+</dl>
+</section>
+</sc-if>
+
+<sc-if value="{{hasReport}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{showBar}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; line-height: 18px; color: {{t.muted}}"><b style="color: {{t.text}}">{{barTotal}}</b> · {{barPct}}</span>
+<span role="img" aria-label="{{barAria}}" style="display: flex; gap: 2px; height: 8px; border-radius: 4px; overflow: hidden; background: {{t.track}}">
+<sc-for list="{{barSegs}}" as="b" hint-placeholder-count="3"><span style="flex: {{b.n}} 1 0; min-width: 3px; background: {{b.c}}"></span></sc-for>
+</span>
+</div>
+</sc-if>
+<sc-if value="{{showTiles}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: {{L.tileCols}}; gap: 8px">
+<sc-for list="{{tiles}}" as="k" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 8px 10px 10px; border-radius: 10px; background: {{k.bg}}; border: 1px solid {{k.bd}}; min-width: 0">
+<span style="font-size: 20px; font-weight: 700; line-height: 26px; color: {{k.fg}}">{{k.n}}</span>
+<span style="font-size: 12px; line-height: 16px; color: {{k.lfg}}; white-space: nowrap">{{k.label}}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{hasBanner}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 10px; padding: 12px 14px; border-radius: 10px; background: {{banner.bg}}; color: {{banner.fg}}; font-size: 14px; line-height: 20px">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 1px"><path d="{{banner.icon}}"></path></svg>
+<span><b>{{banner.title}}</b> {{banner.text}}</span>
+</div>
+</sc-if>
+
+<sc-if value="{{L.wide}}" hint-placeholder-val="{{ false }}">
+<span style="padding: 0 4px; margin-bottom: -8px; font-size: 12px; font-weight: 600; line-height: 16px; color: {{t.muted}}; text-transform: uppercase; letter-spacing: 0.04em">Показать</span>
+</sc-if>
+<div role="group" aria-label="Фильтр по результату" class="at-scroll" style="display: flex; flex-direction: {{L.fDir}}; flex-wrap: {{fWrap}}; gap: {{L.fGap}}; overflow-x: {{fOverflow}}; margin: {{L.fMargin}}; padding: {{L.fPad}}">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
+<button type="button" onClick="{{f.pick}}" aria-pressed="{{f.pressed}}" disabled="{{f.disabled}}" style="flex-shrink: 0; display: inline-flex; align-items: center; justify-content: {{L.fJustify}}; gap: 6px; height: {{L.fH}}; padding: 0 12px; border-radius: {{L.fRadius}}; border: 1px solid {{f.bd}}; background: {{f.bg}}; color: {{f.fg}}; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap"><span style="display: inline-flex; align-items: center; gap: 6px"><sc-if value="{{f.hasDot}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; background: {{f.dot}}"></span></sc-if>{{f.label}}</span><span style="font-size: 12px; font-weight: 600; line-height: 16px; padding: 1px 6px; border-radius: 9px; background: {{f.cBg}}; color: {{f.cFg}}; font-weight: {{f.cW}}">{{f.n}}</span></button>
+</sc-for>
+</div>
+
+</sc-if>
+
+</div>
+<div style="display: {{L.grp}}; flex-direction: column; gap: 16px; grid-column: {{L.colB}}; grid-row: 2; min-width: 0">
+<sc-if value="{{isLoading}}" hint-placeholder-val="{{ false }}">
+<div aria-busy="true" aria-label="Загрузка отчёта" style="display: flex; flex-direction: column; gap: 12px">
+<sc-if value="{{skelTop}}" hint-placeholder-val="{{ true }}">
+<span style="display: block; height: 176px; border-radius: 12px; background: {{t.skel}}; animation: sk-pulse 1.4s ease-in-out infinite"></span>
+<span style="display: flex; flex-direction: column; gap: 8px"><span style="display: block; height: 18px; width: 45%; border-radius: 4px; background: {{t.skel}}; animation: sk-pulse 1.4s ease-in-out infinite"></span><span style="display: block; height: 8px; border-radius: 4px; background: {{t.skel}}; animation: sk-pulse 1.4s ease-in-out infinite"></span></span>
+<span style="display: block; height: 36px; width: 80%; border-radius: 18px; background: {{t.skel}}; animation: sk-pulse 1.4s ease-in-out infinite"></span>
+</sc-if>
+<span style="display: block; height: 220px; border-radius: 12px; background: {{t.skel}}; animation: sk-pulse 1.4s ease-in-out infinite"></span>
+</div>
+</sc-if>
+<sc-if value="{{isLoadError}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 32px 20px; border-radius: 12px; background: {{t.card}}; border: 1px solid {{t.border}}; text-align: center">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="{{t.errText}}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h.01"></path></svg>
+<span style="font-size: 16px; font-weight: 600; line-height: 22px">Не удалось загрузить отчёт</span>
+<span style="font-size: 14px; line-height: 20px; color: {{t.muted}}">Проверьте соединение и попробуйте ещё раз.</span>
+<button type="button" style="height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid {{t.inputBorder}}; background: {{t.card}}; color: {{t.text2}}; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Повторить</button>
+</div>
+</sc-if>
+<sc-if value="{{isRunning}}" hint-placeholder-val="{{ false }}">
+<section aria-live="polite" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 12px; background: {{t.card}}; border: 1px solid {{t.border}}; box-shadow: {{t.shadow}}">
+<span style="font-size: 20px; font-weight: 700; line-height: 26px">212 из 496 проверок</span>
+<span role="img" aria-label="Выполнено 212 из 496: 208 успешно, 2 упало, 2 пропущено" style="display: flex; gap: 2px; height: 8px; border-radius: 4px; overflow: hidden; background: {{t.track}}">
+<span style="flex: 208 1 0; background: {{t.sPass}}"></span><span style="flex: 2 1 0; background: {{t.sFail}}"></span><span style="flex: 2 1 0; background: {{t.sSkip}}"></span><span style="flex: 284 1 0"></span>
+</span>
+<span style="display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; line-height: 18px; color: {{t.muted}}">
+<span style="display: inline-flex; align-items: center; gap: 5px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 2px; background: {{t.sPass}}"></span><span><b style="color: {{t.text2}}">208</b> успешно</span></span>
+<span style="display: inline-flex; align-items: center; gap: 5px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 2px; background: {{t.sFail}}"></span><span><b style="color: {{t.text2}}">2</b> упало</span></span>
+<span style="display: inline-flex; align-items: center; gap: 5px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 2px; background: {{t.sSkip}}"></span><span><b style="color: {{t.text2}}">2</b> пропущено</span></span>
+</span>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: {{t.text2}}">Отчёт появится, когда прогон завершится. Страницу можно закрыть — результат сохранится в истории реализации.</p>
+</section>
+</sc-if>
+<sc-if value="{{isRunError}}" hint-placeholder-val="{{ false }}">
+<section role="alert" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 12px; background: {{t.card}}; border: 1px solid {{t.border}}; box-shadow: {{t.shadow}}">
+<span style="font-size: 20px; font-weight: 700; line-height: 26px">Прогон не выполнен</span>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: {{t.text2}}">Сбой на стороне платформы — дело не в вашем деплое. Отчёта у этого прогона нет.</p>
+<a href="{{implHref}}" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border-radius: 10px; background: {{t.btnBg}}; color: {{t.btnText}}; font-size: 15px; font-weight: 600; text-decoration: none">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"></path></svg>Запустить новый прогон</a>
+<span style="font-size: 12px; line-height: 17px; color: {{t.muted}}">Новый прогон запустится с той же ссылкой на деплой.</span>
+</section>
+</sc-if>
+<sc-if value="{{hasReport}}" hint-placeholder-val="{{ true }}">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+<section aria-label="{{g.path}}" style="display: flex; flex-direction: column; border-radius: 12px; background: {{t.card}}; border: 1px solid {{t.border}}; box-shadow: {{t.shadow}}; overflow: hidden">
+<button type="button" onClick="{{g.toggle}}" aria-expanded="{{g.expanded}}" style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; min-height: 52px; border: none; background: {{t.groupBg}}; color: inherit; font: inherit; text-align: left; cursor: pointer">
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-family: {{g.font}}; font-size: {{g.fs}}; font-weight: {{g.fw}}; line-height: 20px">{{g.path}}</span>
+<span style="font-size: 12px; line-height: 16px; color: {{t.muted}}">{{g.sub}}</span>
+</span>
+<sc-for list="{{g.badges}}" as="b" hint-placeholder-count="1">
+<span style="flex-shrink: 0; font-size: 12px; font-weight: 600; line-height: 16px; padding: 3px 8px; border-radius: 6px; background: {{b.bg}}; color: {{b.fg}}">{{b.label}}</span>
+</sc-for>
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{t.muted}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; transform: rotate({{g.rot}}deg)"><path d="m6 9 6 6 6-6"></path></svg>
+</button>
+
+<sc-if value="{{g.open}}" hint-placeholder-val="{{ true }}">
+<sc-for list="{{g.scenarios}}" as="s" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; border-top: 1px solid {{t.border}}">
+<sc-if value="{{s.wrapped}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{s.toggle}}" aria-expanded="{{s.expanded}}" class="hv-row hv-{{tk}}" style="display: flex; align-items: flex-start; gap: 10px; padding: 12px 16px; min-height: 44px; border: none; background: {{t.card}}; color: inherit; font: inherit; text-align: left; cursor: pointer">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{t.muted}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px; transform: rotate({{s.rot}}deg)"><path d="m9 6 6 6-6 6"></path></svg>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 14px; font-weight: 600; line-height: 20px; overflow-wrap: anywhere"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; font-weight: 500">{{s.req}}</span><sc-if value="{{s.cond}}" hint-placeholder-val="{{ true }}"> : {{s.cond}}</sc-if></span>
+<span style="font-size: 12px; line-height: 16px; color: {{s.subFg}}">{{s.sub}}</span>
+</span>
+</button>
+</sc-if>
+<sc-if value="{{s.open}}" hint-placeholder-val="{{ true }}">
+<ul style="margin: 0; padding: 0 0 8px; list-style: none; display: flex; flex-direction: column">
+<sc-for list="{{s.checks}}" as="c" hint-placeholder-count="2">
+<li style="display: flex; flex-direction: column; gap: 6px; padding: 8px 16px 8px {{c.pad}}">
+<div style="display: flex; align-items: flex-start; gap: 8px">
+<span role="img" aria-label="{{c.statusLabel}}" style="flex-shrink: 0; width: 18px; height: 18px; margin-top: 1px; border-radius: 50%; background: {{c.iconBg}}; color: {{c.iconFg}}; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="{{c.icon}}"></path></svg>
+</span>
+<span style="flex: 1; min-width: 0; font-size: 14px; line-height: 20px; color: {{t.text}}">{{c.text}}</span>
+<span style="flex-shrink: 0; font-size: 12px; line-height: 20px; color: {{t.muted}}">{{c.ms}}</span>
+</div>
+<sc-if value="{{c.hasReason}}" hint-placeholder-val="{{ true }}">
+<span style="margin-left: 26px; font-size: 13px; line-height: 18px; color: {{c.reasonFg}}">{{c.reason}}</span>
+</sc-if>
+<sc-if value="{{c.hasHttp}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{c.toggleHttp}}" aria-expanded="{{c.httpExpanded}}" style="align-self: flex-start; margin-left: 18px; display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 8px; border: none; border-radius: 6px; background: transparent; color: {{t.primaryText}}; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">
+<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate({{c.httpRot}}deg)"><path d="m9 6 6 6-6 6"></path></svg>Запрос и ответ</button>
+</sc-if>
+<sc-if value="{{c.httpOpen}}" hint-placeholder-val="{{ false }}">
+<div style="margin-left: 26px; display: flex; flex-direction: {{L.httpDir}}; gap: 8px">
+<sc-for list="{{c.http}}" as="h" hint-placeholder-count="2">
+<div style="flex: {{L.httpFlex}}; min-width: 0; display: flex; flex-direction: column; border-radius: 8px; border: 1px solid {{t.border}}; background: {{t.code}}; overflow: hidden">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 2px 4px 2px 10px; border-bottom: 1px solid {{t.border}}">
+<span style="font-size: 12px; font-weight: 600; line-height: 16px; color: {{t.muted}}">{{h.label}}</span>
+<button type="button" aria-label="Скопировать: {{h.label}}" style="width: 36px; height: 36px; border: none; border-radius: 6px; background: transparent; color: {{t.muted}}; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a1 1 0 0 1 1-1h10"></path></svg>
+</button>
+</div>
+<pre style="margin: 0; padding: 10px; max-height: 216px; overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; scrollbar-color: {{t.inputBorder}} transparent; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; line-height: 18px; color: {{t.text2}}; white-space: pre-wrap; overflow-wrap: anywhere">{{h.body}}</pre>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</li>
+</sc-for>
+<sc-if value="{{s.hasHidden}}" hint-placeholder-val="{{ false }}">
+<li style="padding: 4px 16px 4px 42px; font-size: 12px; line-height: 16px; color: {{t.muted}}">{{s.hidden}}</li>
+</sc-if>
+</ul>
+</sc-if>
+</div>
+</sc-for>
+<sc-if value="{{g.hasMore}}" hint-placeholder-val="{{ false }}">
+<button type="button" style="height: 44px; border: none; border-top: 1px solid {{t.border}}; background: transparent; color: {{t.primaryText}}; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{g.more}}</button>
+</sc-if>
+</sc-if>
+</section>
+</sc-for>
+
+<sc-if value="{{hasFooter}}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0; padding: 0 4px; font-size: 13px; line-height: 18px; color: {{t.muted}}">{{footer}}</p>
+</sc-if>
+</sc-if>
+
+</div>
+
+
+
+
+
+
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"layout":{"editor":"enum","options":["mobile","tablet","desktop"],"default":"mobile"},"scenario":{"editor":"enum","options":["Упавшие","Запрос и ответ","Все проверки","Все пройдены","Деплой недоступен","Выполняется","Ошибка прогона","Загрузка","Ошибка загрузки"],"default":"Упавшие"},"$preview":{"width":390,"height":1600}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { filter: null, groups: {}, scen: {}, http: {} };
+  }
+  renderVals() {
+    const dark = this.props.dark ?? false;
+    const scenario = this.props.scenario ?? 'Упавшие';
+    const t = dark ? {
+      bg: '#09090b', card: '#18181b', groupBg: '#1c1c20', border: '#27272a', inputBorder: '#3f3f46', shadow: 'none',
+      text: '#fafafa', text2: '#d4d4d8', muted: '#a1a1aa', chip: '#27272a', primaryText: '#6ee7b7',
+      btnBg: '#34d399', btnText: '#022c22', errText: '#fca5a5', errSoft: 'rgba(248, 113, 113, 0.12)', warnSoft: 'rgba(251, 146, 60, 0.14)', warnText: '#fdba74',
+      okSoft: 'rgba(52, 211, 153, 0.14)', okText: '#6ee7b7', infoSoft: 'rgba(96, 165, 250, 0.16)', infoText: '#93c5fd', skipSoft: '#27272a', skipText: '#a1a1aa',
+      track: '#27272a', skel: '#27272a', code: '#111113', sPass: '#34d399', sFail: '#f87171', sSkip: '#71717a',
+      selBg: '#fafafa', selFg: '#18181b', selCBg: '#3f3f46', selCFg: '#fafafa'
+    } : {
+      bg: '#f8fafc', card: '#ffffff', groupBg: '#f8fafc', border: '#e2e8f0', inputBorder: '#cbd5e1', shadow: '0 1px 2px rgba(15, 23, 42, 0.04)',
+      text: '#0f172a', text2: '#334155', muted: '#64748b', chip: '#f1f5f9', primaryText: '#047857',
+      btnBg: '#047857', btnText: '#ffffff', errText: '#b91c1c', errSoft: '#fef2f2', warnSoft: '#fff7ed', warnText: '#c2410c',
+      okSoft: '#ecfdf5', okText: '#047857', infoSoft: '#eff6ff', infoText: '#1d4ed8', skipSoft: '#f1f5f9', skipText: '#475569',
+      track: '#e2e8f0', skel: '#e2e8f0', code: '#f8fafc', sPass: '#10b981', sFail: '#ef4444', sSkip: '#94a3b8',
+      selBg: '#0f172a', selFg: '#ffffff', selCBg: '#334155', selCFg: '#ffffff'
+    };
+    const ICON = { pass: 'm5 12.5 4.5 4.5L19 7.5', fail: 'M7 7l10 10M17 7 7 17', skip: 'M6 12h12' };
+    const ST = {
+      pass: { statusLabel: 'Успешно', iconBg: t.okSoft, iconFg: t.okText, icon: ICON.pass, reasonFg: t.muted },
+      fail: { statusLabel: 'Упала', iconBg: t.errSoft, iconFg: t.errText, icon: ICON.fail, reasonFg: t.errText },
+      skip: { statusLabel: 'Пропущена', iconBg: t.skipSoft, iconFg: t.skipText, icon: ICON.skip, reasonFg: t.muted }
+    };
+    const host = 'currency.sergey-dev.ru';
+    // ── Report as the API returns it: a flat list of checks (name, status, description, output, elapsed, request, response).
+    // Grouping follows meta/system-analytics/functionality/project-autotests.md → «Группировка проверок в отчёте».
+    const CHK = {
+      status_code_is_200: 'HTTP статус код 200', status_code_is_201: 'HTTP статус код 201', status_code_is_400: 'HTTP статус код 400',
+      status_code_is_404: 'HTTP статус код 404', status_code_is_409: 'HTTP статус код 409', no_redirects: 'без редиректов',
+      content_type_is_json: 'Content-Type — application/json', response_is_json: 'ответ — валидный JSON', response_is_valid_json: 'ответ — валидный JSON',
+      response_is_json_array: 'ответ — JSON массив', response_array_elements_are_valid: 'элементы массива корректны',
+      response_body_matches_expected_schema: 'ответ соответствует схеме', object_fields_are_valid: 'поля объекта корректны',
+      response_echoes_request_fields: 'ответ содержит отправленные поля', response_echoes_requested_currency: 'ответ содержит запрошенную валюту',
+      response_contains_field_message: 'в ответе есть поле message', converted_amount_is_correct: 'convertedAmount = amount × rate'
+    };
+    const LIST = ['status_code_is_200', 'no_redirects', 'content_type_is_json', 'response_is_valid_json', 'response_is_json_array', 'response_array_elements_are_valid', 'response_body_matches_expected_schema'];
+    const OK = (code) => ['status_code_is_' + code, 'no_redirects', 'content_type_is_json', 'response_is_json', 'object_fields_are_valid', 'response_body_matches_expected_schema'];
+    const ERR = (code) => ['status_code_is_' + code, 'content_type_is_json', 'response_is_json', 'response_contains_field_message'];
+    const reqLine = (title) => { const m = title.match(/^(\S+) (\S+)/); return m ? m[1] + ' ' + m[2] + ' HTTP/1.1\nHost: ' + host : ''; };
+    const report = [];
+    const add = (key, title, checks, res = {}) => checks.forEach((c, i) => report.push({
+      name: key + '/' + c, status: (res[c] && res[c].status) || 'PASSED', description: title + ' => ' + CHK[c],
+      output: (res[c] && res[c].output) || '', elapsed: i === 0 ? 24 + key.length % 17 : 1,
+      request: res[c] && res[c].request !== undefined ? res[c].request : reqLine(title), response: res[c] && res[c].response !== undefined ? res[c].response : 'HTTP/1.1 200\nContent-Type: application/json\n\n{ … }' }));
+    report.push({ name: 'deploy_is_reachable', status: 'PASSED', description: 'Деплой доступен для проверки', output: '', elapsed: 84, request: 'GET / HTTP/1.1\nHost: ' + host, response: 'HTTP/1.1 200' });
+    add('currencies/get', 'GET /currencies', LIST);
+    add('currencies/post/success', 'POST /currencies : новая валюта', ['status_code_is_201', 'content_type_is_json', 'response_is_json', 'object_fields_are_valid', 'response_body_matches_expected_schema', 'response_echoes_request_fields']);
+    add('currencies/post/conflict', 'POST /currencies : существующая валюта', ERR(409));
+    add('currency/get/success', 'GET /currency/EUR', [...OK(200), 'response_echoes_requested_currency']);
+    add('currency/get/not_found', 'GET /currency/ZZZ : валюта не найдена', ['status_code_is_404', 'no_redirects', 'content_type_is_json', 'response_is_json', 'response_contains_field_message']);
+    add('currency/get/bad_request/missing_code', 'GET /currency/ : код валюты отсутствует', ERR(400));
+    add('exchange_rates/get', 'GET /exchangeRates', LIST);
+    add('exchange_rates/post/success', 'POST /exchangeRates : новый курс', OK(201).concat('response_echoes_request_fields').slice(0, 7));
+    add('exchange_rates/post/conflict', 'POST /exchangeRates : курс уже существует', ['status_code_is_409', 'no_redirects', 'content_type_is_json', 'response_is_json', 'response_contains_field_message']);
+    add('exchange_rate/get/success', 'GET /exchangeRate/USDEUR', OK(200));
+    add('exchange_rate/get/not_found', 'GET /exchangeRate/USDXYZ : курс не найден', ERR(404), {
+      status_code_is_404: { status: 'FAILED', output: 'Ожидался статус код 404, получен 500',
+        request: 'GET /exchangeRate/USDXYZ HTTP/1.1\nHost: ' + host,
+        response: 'HTTP/1.1 500\nContent-Type: text/html;charset=utf-8\nContent-Language: en\nContent-Length: 1873\n\n<!doctype html><html lang="en"><head><title>HTTP Status 500 – Internal Server Error</title><style type="text/css">body {font-family:Tahoma,Arial,sans-serif;} h1, h2, h3, b {color:white;background-color:#525D76;} h1 {font-size:22px;} h2 {font-size:16px;} h3 {font-size:14px;} p {font-size:12px;} a {color:black;} .line {height:1px;background-color:#525D76;border:none;}</style></head><body><h1>HTTP Status 500 – Internal Server Error</h1><hr class="line" /><p><b>Type</b> Exception Report</p><p><b>Message</b> Cannot invoke &quot;Currency.getId()&quot; because &quot;targetCurrency&quot; is null</p><p><b>Description</b> The server encountered an unexpected condition that prevented it from fulfilling the request.</p><p><b>Exception</b></p><pre>java.lang.NullPointerException: Cannot invoke &quot;Currency.getId()&quot; because &quot;targetCurrency&quot; is null\n\tat dao.ExchangeRateDao.findByCodes(ExchangeRateDao.java:58)\n\tat servlet.ExchangeRateServlet.doGet(ExchangeRateServlet.java:41)\n\tat jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)\n\tat jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)\n\tat org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)\n\tat filter.EncodingFilter.doFilter(EncodingFilter.java:22)\n</pre><p><b>Note</b> The full stack trace of the root cause is available in the server logs.</p><hr class="line" /><h3>Apache Tomcat/10.1.19</h3></body></html>' } });
+    add('exchange_rate/patch/bad_request/missing_rate', 'PATCH /exchangeRate/USDCNH : отсутствует параметр rate', ERR(400), {
+      status_code_is_400: { status: 'FAILED', output: 'Ожидался статус код 400, получен 200',
+        request: 'PATCH /exchangeRate/USDCNH HTTP/1.1\nHost: ' + host + '\nContent-Type: application/x-www-form-urlencoded\n\n',
+        response: 'HTTP/1.1 200\nContent-Type: application/json\n\n{\n  "id": 4,\n  "rate": 7.12\n}' } });
+    const skipWhy = 'Пропущена: упала проверка «Content-Type — application/json»';
+    add('exchange/get/success/reverse_rate', 'GET /exchange?from=EUR&to=USD&amount=10 : обратный курс', ['status_code_is_200', 'content_type_is_json', 'response_is_json', 'object_fields_are_valid', 'response_body_matches_expected_schema', 'converted_amount_is_correct'], {
+      content_type_is_json: { status: 'FAILED', output: 'Ожидался Content-Type application/json, получен text/html;charset=UTF-8',
+        response: 'HTTP/1.1 200\nContent-Type: text/html;charset=UTF-8\n\n<html><body>11.08</body></html>' },
+      response_is_json: { status: 'SKIPPED', output: skipWhy, request: '', response: '' }, object_fields_are_valid: { status: 'SKIPPED', output: skipWhy, request: '', response: '' },
+      response_body_matches_expected_schema: { status: 'SKIPPED', output: skipWhy, request: '', response: '' }, converted_amount_is_correct: { status: 'SKIPPED', output: skipWhy, request: '', response: '' } });
+    add('exchange/get/success/direct_rate', 'GET /exchange?from=USD&to=EUR&amount=10 : прямой курс', ['status_code_is_200', 'content_type_is_json', 'response_is_json', 'object_fields_are_valid', 'response_body_matches_expected_schema', 'converted_amount_is_correct']);
+    add('exchange/get/bad_request/missing_amount', 'GET /exchange?from=USD&to=EUR : отсутствует параметр amount', ERR(400), {
+      status_code_is_400: { status: 'FAILED', output: 'Ожидался статус код 400, получен 500' } });
+    // Totals of the example report (gist): checks / scenarios per group; the mockup lists only a few scenarios per group.
+    const TOTAL = { currencies: [45, 10], currency: [52, 12], exchange_rates: [91, 21], exchange_rate: [179, 43], exchange: [128, 26] };
+    const isRunning = scenario === 'Выполняется', isRunError = scenario === 'Ошибка прогона';
+    const isLoading = scenario === 'Загрузка', isLoadError = scenario === 'Ошибка загрузки';
+    const allPassed = scenario === 'Все пройдены', unreachable = scenario === 'Деплой недоступен';
+    const hasReport = !isRunning && !isRunError && !isLoading && !isLoadError;
+    let P = 488, F = 4, S = 4;
+    if (allPassed) { P = 496; F = 0; S = 0; report.forEach((c) => { c.status = 'PASSED'; c.output = ''; }); }
+    if (unreachable) {
+      P = 0; F = 1; S = 495;
+      report.forEach((c) => { c.status = 'SKIPPED'; c.output = 'Пропущена: деплой недоступен'; c.request = ''; c.response = ''; c.elapsed = 0; });
+      Object.assign(report[0], { status: 'FAILED', elapsed: 10000, output: 'Не удалось подключиться к http://localhost:8080: connection refused. Адрес недоступен из интернета.',
+        request: 'GET / HTTP/1.1\nHost: localhost:8080', response: '— ответа нет: соединение отклонено —' });
+    }
+    const T = 496;
+    const showBar = hasReport;
+    const layout = this.props.layout ?? 'mobile';
+    const wide = layout !== 'mobile', desk = layout === 'desktop';
+    const defFilter = { 'Все проверки': 'all', 'Все пройдены': 'all' }[scenario] || (F > 0 ? 'fail' : 'all');
+    const filter = this.state.filter ?? defFilter;
+    const R = { PASSED: 'pass', FAILED: 'fail', SKIPPED: 'skip' };
+    const show = (r) => filter === 'all' || r === filter;
+    const plural = (n, a, b, c) => { const m = n % 10, h = n % 100; return n + ' ' + (m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c); };
+    const badgesFor = (f, s) => [
+      ...(f ? [{ label: plural(f, 'упала', 'упали', 'упало'), bg: t.errSoft, fg: t.errText }] : []),
+      ...(s ? [{ label: plural(s, 'пропущена', 'пропущены', 'пропущено'), bg: t.skipSoft, fg: t.skipText }] : [])
+    ];
+    const ms = (c) => R[c.status] === 'skip' ? '—' : c.elapsed >= 1000 ? Math.round(c.elapsed / 1000) + ' с' : c.elapsed + ' мс';
+    // 1. Group by name: group = first segment (root group for one-segment names), scenario = name without the last segment.
+    const DICT = ['currencies', 'currency', 'exchange_rates', 'exchange_rate', 'exchange'];
+    const TITLE = { currencies: '/currencies', currency: '/currency/{code}', exchange_rates: '/exchangeRates', exchange_rate: '/exchangeRate/{pair}', exchange: '/exchange' };
+    const gmap = new Map();
+    report.forEach((c, idx) => {
+      const seg = c.name.trim().split('/');
+      const gk = seg.length === 1 ? '' : seg[0];
+      const sk = seg.length === 1 ? '' : seg.slice(0, -1).join('/');
+      if (!gmap.has(gk)) gmap.set(gk, new Map());
+      const sm = gmap.get(gk);
+      if (!sm.has(sk)) sm.set(sk, []);
+      sm.get(sk).push({ ...c, idx, r: R[c.status.trim()] || 'fail' });
+    });
+    const head = (d) => { const i = d.indexOf('=>'); return i < 0 ? null : d.slice(0, i).trim(); };
+    const tail = (c) => { const d = c.description.trim(); const i = d.indexOf('=>'); return i < 0 ? (d || c.name.split('/').pop()) : d.slice(i + 2).trim(); };
+    const scenTitle = (key, checks) => {
+      const cnt = {}; checks.forEach((c) => { const h = head(c.description); if (h) cnt[h] = (cnt[h] || 0) + 1; });
+      const best = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a] || b.length - a.length)[0];
+      if (!best) return { req: key, cond: '' };
+      const i = best.indexOf(' : ');
+      return i < 0 ? { req: best, cond: '' } : { req: best.slice(0, i), cond: best.slice(i + 3) };
+    };
+    const RANK = { fail: 0, skip: 1, pass: 2 };
+    const METHOD = ['get', 'post', 'put', 'patch', 'delete'];
+    const mrank = (k) => { const i = METHOD.indexOf(k.split('/')[1]); return i < 0 ? 9 : i; };
+    const scenRank = (k, cs) => cs.some((c) => c.r === 'fail') ? 0 : cs.some((c) => c.r === 'skip') ? 1 : 2;
+    const gorder = [...gmap.keys()].sort((a, b) => (a === '' ? -1 : b === '' ? 1 : 0) || ((DICT.indexOf(a) + 1 || 99) - (DICT.indexOf(b) + 1 || 99)) || a.localeCompare(b));
+    const httpDefault = scenario === 'Запрос и ответ' ? 'exchange_rate/get/not_found/status_code_is_404' : '';
+    const groups = [];
+    for (const gk of gorder) {
+      const sm = gmap.get(gk);
+      const all = [...sm.values()].flat();
+      const [gTotal, gScen] = gk === '' ? [all.length, 0] : TOTAL[gk];
+      let gf = all.filter((c) => c.r === 'fail').length, gs = all.filter((c) => c.r === 'skip').length;
+      if (unreachable && gk !== '') gs = gTotal;
+      const skeys = [...sm.keys()].sort((a, b) => scenRank(a, sm.get(a)) - scenRank(b, sm.get(b)) || mrank(a) - mrank(b)
+        || ((b.split('/')[2] === 'success') - (a.split('/')[2] === 'success')) || a.localeCompare(b));
+      const scenOut = [];
+      for (const sk of skeys) {
+        const cs = sm.get(sk).slice().sort((a, b) => RANK[a.r] - RANK[b.r] || a.idx - b.idx);
+        const n = cs.length, sf = cs.filter((c) => c.r === 'fail').length, ss = cs.filter((c) => c.r === 'skip').length;
+        const vis = cs.filter((c) => show(c.r));
+        if (!vis.length) continue;
+        const flat = gk === '';
+        const key = gk + '|' + sk;
+        const open = flat ? true : (this.state.scen[key] ?? sf > 0);
+        const checks = vis.map((c) => {
+          const hk = c.name;
+          const httpOpen = this.state.http[hk] ?? hk === httpDefault;
+          const hasHttp = !!(c.request || c.response);
+          return { ...ST[c.r], text: flat ? c.description.trim() : tail(c), ms: ms(c), hasReason: !!c.output.trim(), reason: c.output.trim(), pad: flat ? '16px' : '42px',
+            hasHttp, httpOpen: httpOpen && hasHttp, httpExpanded: httpOpen ? 'true' : 'false', httpRot: httpOpen ? 90 : 0,
+            toggleHttp: () => this.setState({ http: { ...this.state.http, [hk]: !httpOpen } }),
+            http: [{ label: 'Запрос', body: c.request }, { label: 'Ответ', body: c.response }] };
+        });
+        const hiddenN = n - vis.length;
+        const sub = sf || ss ? [sf ? plural(sf, 'упала', 'упали', 'упало') : '', ss ? plural(ss, 'пропущена', 'пропущены', 'пропущено') : ''].filter(Boolean).join(' · ') + ' из ' + n
+          : plural(n, 'проверка', 'проверки', 'проверок') + ' · все успешно';
+        scenOut.push({ wrapped: !flat, ...scenTitle(sk, cs), sub, subFg: sf ? t.errText : t.muted, open, expanded: open ? 'true' : 'false', rot: open ? 90 : 0,
+          toggle: () => this.setState({ scen: { ...this.state.scen, [key]: !open } }), checks,
+          hasHidden: !flat && open && hiddenN > 0, hidden: hiddenN > 0 ? 'Скрыто фильтром: ' + plural(hiddenN, 'проверка', 'проверки', 'проверок') : '' });
+      }
+      if (!scenOut.length) continue;
+      const gOpen = this.state.groups[gk] ?? (filter !== 'all' || gf > 0);
+      const more = filter === 'all' && gk !== '' ? gScen - sm.size : 0;
+      groups.push({ path: gk === '' ? 'Деплой' : (TITLE[gk] || gk), font: gk !== '' ? "'JetBrains Mono', ui-monospace, monospace" : 'inherit', fs: gk !== '' ? '14px' : '15px', fw: gk !== '' ? '500' : '600', sub: plural(gTotal, 'проверка', 'проверки', 'проверок') + (gk !== '' ? ' · ' + plural(gScen, 'сценарий', 'сценария', 'сценариев') : '') + (gf || gs ? '' : ' · все успешно'),
+        badges: badgesFor(gf, gs), open: gOpen, expanded: gOpen ? 'true' : 'false', rot: gOpen ? 180 : 0, toggle: () => this.setState({ groups: { ...this.state.groups, [gk]: !gOpen } }),
+        scenarios: scenOut, hasMore: more > 0, more: more > 0 ? 'Ещё ' + plural(more, 'сценарий', 'сценария', 'сценариев') : '' });
+    }
+    const fdef = [
+      { id: 'fail', label: 'Упавшие', n: F }, { id: 'skip', label: 'Пропущенные', n: S },
+      { id: 'pass', label: 'Успешные', n: P }, { id: 'all', label: 'Все', n: T }
+    ];
+    // Variant 1 (soft green selection) applies to every screen, mobile and desktop.
+    const softSel = true;
+    const soft = dark ? { bg: 'rgba(52, 211, 153, 0.14)', fg: '#6ee7b7', bd: 'rgba(52, 211, 153, 0.55)', cBg: 'rgba(52, 211, 153, 0.24)' }
+      : { bg: '#ecfdf5', fg: '#047857', bd: '#34d399', cBg: '#d1fae5' };
+    const filters = fdef.filter((f) => f.n > 0).map((f) => {
+      const sel = f.id === filter, dis = f.n === 0;
+      const dotC = { fail: t.sFail, skip: t.sSkip, pass: t.sPass }[f.id];
+      return { hasDot: showBar && !!dotC, dot: dotC || 'transparent', label: f.label, n: f.n, pressed: sel ? 'true' : 'false', disabled: dis,
+        bg: sel ? (softSel ? soft.bg : t.selBg) : t.card, fg: sel ? (softSel ? soft.fg : t.selFg) : dis ? t.muted : t.text2, bd: sel ? (softSel ? soft.bd : t.selBg) : t.border,
+        cBg: sel ? (softSel ? soft.cBg : t.selCBg) : t.chip, cFg: sel ? (softSel ? soft.fg : t.selCFg) : t.muted, cW: sel && softSel ? '700' : '600', pick: () => { if (!dis) this.setState({ filter: f.id }); } };
+    });
+    const tiles = [
+      { n: T, label: 'всего', bg: 'transparent', bd: t.border, fg: t.text, lfg: t.muted },
+      { n: P, label: 'успешно', bg: t.okSoft, bd: 'transparent', fg: t.okText, lfg: t.okText },
+      { n: F, label: F === 1 ? 'упала' : 'упало', bg: F ? t.errSoft : t.chip, bd: 'transparent', fg: F ? t.errText : t.muted, lfg: F ? t.errText : t.muted },
+      { n: S, label: 'пропущено', bg: t.chip, bd: 'transparent', fg: t.text2, lfg: t.muted }
+    ];
+    const banner = allPassed ? { bg: t.okSoft, fg: t.okText, icon: ICON.pass, title: 'Все проверки пройдены.', text: 'Реализация выполняет все требования ТЗ, которые покрывают автотесты.' }
+      : unreachable ? { bg: t.warnSoft, fg: t.warnText, icon: 'M12 3 2 20h20zM12 10v4M12 17h.01', title: 'Деплой недоступен.', text: 'Остальные проверки пропущены. Убедитесь, что приложение запущено и открывается из интернета: localhost и адреса локальной сети не подходят.' }
+      : { bg: 'transparent', fg: t.text, icon: '', title: '', text: '' };
+    const chips = {
+      done: { chipBg: t.chip, chipFg: t.text2, status: 'Завершён' }, running: { chipBg: t.infoSoft, chipFg: t.infoText, status: 'Выполняется' },
+      error: { chipBg: t.errSoft, chipFg: t.errText, status: 'Ошибка прогона' }
+    };
+    const run = { ...(isRunning ? chips.running : isRunError ? chips.error : chips.done),
+      url: unreachable ? 'http://localhost:8080' : 'https://' + host, when: 'Сегодня, 14:32', duration: isRunning ? 'идёт 4 с' : isRunError ? '—' : unreachable ? '10 с' : '9 с' };
+    const FH = { 'Упавшие': 1600, 'Запрос и ответ': 1840, 'Все проверки': 3060, 'Все пройдены': 1040, 'Деплой недоступен': 880, 'Выполняется': 844, 'Ошибка прогона': 844, 'Загрузка': 844, 'Ошибка загрузки': 844 };
+
+    const FHD = { 'Упавшие': 1180, 'Запрос и ответ': 1480, 'Все проверки': 2540, 'Все пройдены': 800, 'Деплой недоступен': 840, 'Выполняется': 800, 'Ошибка прогона': 800, 'Загрузка': 800, 'Ошибка загрузки': 800 };
+    const frameH = wide ? (FHD[scenario] || 1180) : (FH[scenario] || 1620);
+    const L = { wide, frameW: desk ? 1280 : wide ? 834 : 390, areaPad: !wide ? '0' : desk ? '32px 40px 48px' : '24px 24px 40px',
+      colW: wide ? '100%' : '390px', maxW: wide ? '1024px' : 'none', rootH: wide ? 'auto' : frameH + 'px', rootPad: wide ? '0' : '20px 16px 24px',
+      display: desk ? 'grid' : 'flex', items: desk ? 'start' : 'stretch', cols: desk ? '320px minmax(0, 1fr)' : 'none', grp: desk ? 'flex' : 'contents', colB: desk ? '2' : '1', stick: desk ? 'sticky' : 'static',
+      tileCols: desk ? 'repeat(2, minmax(0, 1fr))' : 'repeat(4, minmax(0, 1fr))',
+      fDir: desk ? 'column' : 'row', fGap: desk ? '4px' : '8px', fMargin: (desk || wide || hasReport) ? '0' : '0 -16px', fPad: (desk || wide || hasReport) ? '0' : '0 16px',
+      fJustify: desk ? 'space-between' : 'flex-start', fH: desk ? '44px' : '36px', fRadius: desk ? '10px' : '18px', httpDir: 'column', httpFlex: '0 0 auto' };
+    return { t, dark, tk: dark ? 'd' : 'l', frameH, L, layout, skelTop: !desk, skelLeft: desk && isLoading, implHref: wide ? 'Implementation-Desktop.dc.html' : 'Implementation.dc.html',
+      crumbs: [{ label: 'Мои проекты', href: wide ? 'Projects-Multi-Desktop.dc.html' : 'Projects-Multi.dc.html' }, { label: 'Обмен валют', href: wide ? 'ProjectType-List-Desktop.dc.html' : 'ProjectType-List.dc.html' }, { label: 'Java', href: wide ? 'Implementation-Desktop.dc.html' : 'Implementation.dc.html' }],
+      isLoading, isLoadError, isRunning, isRunError, hasRun: !isLoading && !isLoadError, run, hasReport,
+      tiles, filters, groups, banner,
+      showBar, showTiles: !showBar,
+      fWrap: showBar ? 'wrap' : 'nowrap', fOverflow: showBar ? 'visible' : 'auto', barTotal: plural(T, 'проверка', 'проверки', 'проверок'), barPct: Math.round(P / T * 100) + '% успешно',
+      barAria: T + ' проверок: ' + P + ' успешно, ' + F + ' упало, ' + S + ' пропущено',
+      barSegs: [{ n: P, c: t.sPass }, { n: F, c: t.sFail }, { n: S, c: t.sSkip }].filter((b) => b.n > 0),
+ hasBanner: allPassed || unreachable,
+      hasFooter: filter === 'fail' && hasReport && F > 0, footer: 'Показаны только сценарии с упавшими проверками. Остальные — в фильтре «Все».'
+    };
+  }
+}
+</script>
+</body>
+</html>

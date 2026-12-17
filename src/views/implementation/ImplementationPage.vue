@@ -6,7 +6,10 @@ import Card from 'primevue/card'
 import Message from 'primevue/message'
 import Skeleton from 'primevue/skeleton'
 import { useImplementation } from '../../composables/useImplementation'
+import { autotestsAvailable } from '../../api'
+import { autotestSuite } from '../../autotests'
 import { isTracked, projectTypeById } from '../../roadmap'
+import AutotestsBlock from './AutotestsBlock.vue'
 import DeployLinkCard from './DeployLinkCard.vue'
 import GithubLinkCard from './GithubLinkCard.vue'
 import ImplementationNotFound from './ImplementationNotFound.vue'
@@ -25,6 +28,9 @@ load()
 
 // Implementations of project types outside the roadmap have no page.
 const projectType = computed(() => implementation.value && projectTypeById(implementation.value.projectType))
+
+// Builds without the runner key (prod for now) have no autotests.
+const suite = computed(() => (autotestsAvailable && implementation.value ? autotestSuite(implementation.value.projectType) : undefined))
 
 const loadState = computed(() => {
   if (notFound.value || (implementation.value && !projectType.value)) return 'not-found'
@@ -61,11 +67,11 @@ const details = computed(() => [
 <template>
   <ImplementationNotFound v-if="loadState === 'not-found'" />
 
-  <!-- Wide layouts: the header spans two columns; the cards fill the left one. The right one is
-       reserved for reviews (Implementation-Desktop.dc.html), not built yet. On the phone the column
-       dissolves into one stack. -->
-  <div v-else class="flex flex-col gap-4 md:grid md:grid-cols-2 md:items-start md:gap-x-6">
-    <header class="flex flex-col gap-1.5 md:col-span-full">
+  <!-- Desktop: the header spans two columns; the cards fill the left one. The mockup's right column
+       is reviews (Implementation-Desktop.dc.html), not built yet: until then «Автотесты» takes it,
+       and moves to a full-width row below once reviews arrive. Phone and tablet: one stack. -->
+  <div v-else class="flex flex-col gap-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-6">
+    <header class="flex flex-col gap-1.5 lg:col-span-full">
       <template v-if="implementation && projectType">
         <h1 class="text-2xl/[1.875rem] font-bold">{{ projectType.title }} · {{ implementation.language }}</h1>
         <p v-if="isTracked(implementation.language)" class="inline-flex items-center gap-1 text-meta font-semibold text-primary">
@@ -82,7 +88,7 @@ const details = computed(() => [
       </template>
     </header>
 
-    <div class="contents md:flex md:min-w-0 md:flex-col md:gap-4">
+    <div class="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-4">
       <Message v-if="loadState === 'failed'" severity="error" icon="pi pi-exclamation-circle" role="alert">
         <div class="flex flex-col items-start gap-3">
           <span>Не удалось загрузить реализацию. Проверьте соединение и попробуйте ещё раз.</span>
@@ -152,5 +158,13 @@ const details = computed(() => [
         />
       </template>
     </div>
+
+    <!-- Desktop: the right column, level with the cards. -->
+    <AutotestsBlock
+      v-if="loadState === 'loaded' && implementation && projectType && suite"
+      :implementation="implementation"
+      :project-type="projectType"
+      :suite="suite"
+    />
   </div>
 </template>

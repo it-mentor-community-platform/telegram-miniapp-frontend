@@ -1,4 +1,4 @@
-import { readonly, ref } from 'vue'
+import { reactive, readonly, ref } from 'vue'
 import { ApiError, getMyProject, NotFoundError, updateMyProject } from '../api'
 import { canonicalGithubUrl, toImplementation, type Implementation } from '../roadmap'
 
@@ -6,6 +6,15 @@ export type ImplementationChange = {
   githubUrl?: string
   // null removes the deploy link.
   deployUrl?: string | null
+}
+
+// Languages of the implementations loaded so far, by id: the «{язык}» breadcrumb of pages under an
+// implementation (its report), which can open before or without the implementation page.
+export const implementationLanguages = reactive(new Map<number, string>())
+
+export function rememberImplementation(implementation: Implementation) {
+  implementationLanguages.set(implementation.id, implementation.language)
+  return implementation
 }
 
 // One implementation of the current student, for the implementation page.
@@ -18,7 +27,7 @@ export function useImplementation(id: number) {
   async function load() {
     loading.value = true
     try {
-      implementation.value = toImplementation(await getMyProject(id))
+      implementation.value = rememberImplementation(toImplementation(await getMyProject(id)))
       failed.value = false
     } catch (error) {
       if (error instanceof NotFoundError) {

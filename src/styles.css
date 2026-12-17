@@ -20,6 +20,14 @@
   --text-note: 0.75rem;
   --text-note--line-height: 1.0625rem;
 
+  /* Queued / running autotests: diagonal stripes sliding left to right (see the stripes utility). */
+  --animate-stripes: stripes 0.8s linear infinite;
+  @keyframes stripes {
+    to {
+      background-position: 1rem 0;
+    }
+  }
+
   /* App shell: the tablet rail (md) and the desktop sidebar (lg). */
   --spacing-rail: 5.5rem;
   --spacing-sidebar: 15.5rem;
@@ -44,6 +52,11 @@
 }
 
 /* Tonal background + foreground pairs; values per color scheme live in theme.ts. */
+@utility tint-error {
+  background: var(--p-tint-error-background);
+  color: var(--p-tint-error-color);
+}
+
 @utility tint-success {
   background: var(--p-tint-success-background);
   color: var(--p-tint-success-color);
@@ -67,6 +80,19 @@
 @utility tint-neutral {
   background: var(--p-tint-neutral-background);
   color: var(--p-tint-neutral-color);
+}
+
+/* Diagonal stripes over a bar's track: the part of an autotest run still to go. Paired with
+   animate-stripes; one tile is 1rem, the distance the animation moves it. */
+@utility stripes {
+  background-image: linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--p-content-background) 65%, transparent) 25%,
+    transparent 25% 50%,
+    color-mix(in srgb, var(--p-content-background) 65%, transparent) 50% 75%,
+    transparent 75%
+  );
+  background-size: 1rem 1rem;
 }
 
 /* Chevrons, separators and dashed outlines. */

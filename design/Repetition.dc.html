@@ -57,20 +57,33 @@ a{color:inherit}a:hover{color:inherit}
 <section style="display: {{L.topicsDisplay}}; flex-direction: column; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; column-gap: {{L.cg}}">
 <h2 style="margin: 0; padding: 0 4px; font-size: 13px; font-weight: 600; line-height: 18px; color: {{t.muted}}; text-transform: uppercase; letter-spacing: 0.04em; grid-column: 1 / -1">Мои темы · 5</h2>
 <sc-for list="{{topics}}" as="c" hint-placeholder-count="5">
-<div style="display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; border-radius: 12px; background: {{t.card}}; border: 1px solid {{t.border}}; box-shadow: {{t.shadow}}">
-<div style="display: flex; align-items: center; gap: 12px">
+<div style="display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-radius: 12px; background: {{t.card}}; border: 1px solid {{t.border}}; box-shadow: {{t.shadow}}">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px">
 <a href="{{L.topicHref}}" style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; text-decoration: none">
-<span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
-<span style="font-size: 16px; font-weight: 600; line-height: 22px">{{c.name}}</span>
-<span style="font-size: 12px; font-weight: 600; line-height: 16px; padding: 2px 8px; border-radius: 6px; background: {{t.chip}}; color: {{t.text2}}">{{c.spec}}</span>
-</span>
-<sc-if value="{{c.hasDue}}" hint-placeholder-val="{{ true }}">
-<span style="font-size: 13px; line-height: 18px; color: {{t.muted}}"><span style="font-weight: 600; color: {{t.warnText}}">{{c.due}}</span> к повторению · <span style="font-weight: 600; color: {{t.infoText}}">{{c.fresh}}</span> новых · {{c.total}} всего</span>
+<span style="display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; min-width: 0">
+<span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; font-weight: 600; line-height: 22px">{{c.name}}</span>
+<span style="font-size: 12px; font-weight: 600; line-height: 16px; padding: 2px 8px; border-radius: 6px; background: {{t.chip}}; color: {{t.text2}}; flex-shrink: 0; white-space: nowrap">{{c.spec}}</span>
+<sc-if value="{{c.showDue}}" hint-placeholder-val="{{ true }}">
+<span style="font-size: 12px; font-weight: 600; line-height: 16px; padding: 2px 8px; border-radius: 6px; background: {{t.warnSoft}}; color: {{t.warnText}}; flex-shrink: 0; white-space: nowrap">{{c.due}} к повторению</span>
 </sc-if>
+</span>
 <sc-if value="{{c.allDone}}" hint-placeholder-val="{{ false }}">
 <span style="font-size: 13px; line-height: 18px; color: {{t.muted}}">Всё повторено · следующее {{c.next}}</span>
 </sc-if>
 </a>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span role="img" aria-label="Выучено {{c.learned}}, в процессе {{c.prog}}, новых {{c.fresh}} из {{c.total}}" style="display: flex; gap: 2px; height: 6px">
+<sc-for list="{{c.bar}}" as="b" hint-placeholder-count="3">
+<span style="flex: {{b.n}} 1 0; border-radius: 3px; background: {{b.c}}"></span>
+</sc-for>
+</span>
+<span aria-hidden="true" style="display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; line-height: 16px; color: {{t.muted}}">
+<sc-for list="{{c.states}}" as="g" hint-placeholder-count="3">
+<span style="display: inline-flex; align-items: center; gap: 5px"><span style="width: 8px; height: 8px; border-radius: 2px; background: {{g.c}}"></span><span><span style="font-weight: 600; color: {{t.text2}}">{{g.n}}</span> {{g.label}}</span></span>
+</sc-for>
+</span>
+</div>
+</div>
 <sc-if value="{{c.hasDue}}" hint-placeholder-val="{{ true }}">
 <a href="{{L.reviewHref}}" aria-label="Повторить тему {{c.name}}" class="hv-btn hv-{{tk}}" style="width: 44px; height: 44px; border-radius: 50%; background: {{t.btnBg}}; color: {{t.btnText}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0; text-decoration: none">
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"></path></svg>
@@ -81,14 +94,6 @@ a{color:inherit}a:hover{color:inherit}
 <svg role="img" aria-label="Всё повторено" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
 </span>
 </sc-if>
-</div>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<div style="display: flex; justify-content: space-between; font-size: 12px; line-height: 16px; color: {{t.muted}}">
-<span>Выучено {{c.learned}} из {{c.total}}</span>
-<span style="font-weight: 600; color: {{t.text2}}">{{c.pct}}%</span>
-</div>
-<div style="height: 6px; border-radius: 3px; background: {{t.track}}; overflow: hidden"><div style="width: {{c.pct}}%; height: 6px; border-radius: 3px; background: {{t.bar}}"></div></div>
-</div>
 </div>
 </sc-for>
 </section>
@@ -170,6 +175,7 @@ class Component extends DCLogic {
       chip: '#27272a', primarySoft: 'rgba(52, 211, 153, 0.16)', primaryText: '#6ee7b7',
       track: '#3f3f46', bar: '#34d399', btnBg: '#34d399', btnText: '#022c22',
       warnSoft: 'rgba(249, 115, 22, 0.16)', warnText: '#fdba74',
+      sLearned: '#6ee7b7', sProgress: '#047857', sNew: '#60a5fa', newRing: 'transparent', sDue: '#fb923c',
       infoSoft: 'rgba(96, 165, 250, 0.16)', infoText: '#93c5fd'
     } : {
       bg: '#f8fafc', skel: '#e2e8f0', errSoft: '#fef2f2', errText: '#b91c1c', errBorder: '#fecaca', card: '#ffffff', border: '#e2e8f0', shadow: '0 1px 2px rgba(15, 23, 42, 0.04)',
@@ -177,20 +183,36 @@ class Component extends DCLogic {
       chip: '#f1f5f9', primarySoft: '#ecfdf5', primaryText: '#047857',
       track: '#e2e8f0', bar: '#10b981', btnBg: '#047857', btnText: '#ffffff',
       warnSoft: '#fff7ed', warnText: '#c2410c',
+      sLearned: '#047857', sProgress: '#6ee7b7', sNew: '#3b82f6', newRing: 'transparent', sDue: '#f97316',
       infoSoft: '#eff6ff', infoText: '#1d4ed8'
     };
     const raw = [
-      { name: 'Коллекции', spec: 'Java', due: 6, fresh: 4, total: 42, learned: 22 },
-      { name: 'Core', spec: 'Java', due: 3, fresh: 0, total: 38, learned: 26 },
-      { name: 'ООП', spec: 'Java', due: 2, fresh: 4, total: 31, learned: 22 },
-      { name: 'Многопоточность', spec: 'Java', due: 1, fresh: 0, total: 36, learned: 17 },
-      { name: 'Брокеры сообщений', spec: 'Java', due: 0, fresh: 0, total: 24, learned: 21, next: 'завтра' }
+      { name: 'Коллекции', spec: 'Java Backend', due: 6, fresh: 4, total: 42, learned: 22 },
+      { name: 'Core', spec: 'Java Backend', due: 3, fresh: 0, total: 38, learned: 26 },
+      { name: 'ООП', spec: 'Java Backend', due: 2, fresh: 4, total: 31, learned: 22 },
+      { name: 'Многопоточность', spec: 'Java Backend', due: 1, fresh: 0, total: 36, learned: 17 },
+      { name: 'Брокеры сообщений', spec: 'Java Backend', due: 0, fresh: 0, total: 24, learned: 21, next: 'завтра' }
     ];
     const topics = raw.map((c) => ({
       ...c,
       hasDue: c.due + c.fresh > 0,
+      dueN: c.due > 0 ? c.due : c.fresh,
+      dueLabel: c.due > 0 ? 'к повторению' : 'новых',
       allDone: c.due + c.fresh === 0,
-      pct: Math.round((c.learned / c.total) * 100)
+      pct: Math.round((c.learned / c.total) * 100),
+      // Every question is in exactly one state: learned (interval ≥ 21 days), in progress, or new (never reviewed).
+      prog: c.total - c.learned - c.fresh,
+      showDue: c.due > 0,
+      states: [
+        { n: c.learned, label: 'выучено', c: t.sLearned },
+        { n: c.total - c.learned - c.fresh, label: 'в процессе', c: t.sProgress },
+        { n: c.fresh, label: 'новых', c: t.sNew }
+      ],
+      bar: [
+        { n: c.learned, c: t.sLearned },
+        { n: c.total - c.learned - c.fresh, c: t.sProgress },
+        { n: c.fresh, c: t.sNew }
+      ].filter((b) => b.n > 0)
     }));
     const layout = this.props.layout ?? 'mobile';
     const wide = layout !== 'mobile';
@@ -211,7 +233,7 @@ class Component extends DCLogic {
     };
     Object.assign(L, { topicsDisplay: wide ? 'grid' : 'flex', cg: wide ? '16px' : '10px',
       catHref: dk('Categories.dc.html'), statsHref: dk('Stats.dc.html'), topicHref: dk('Topic.dc.html'), reviewHref: dk('Review.dc.html') });
-    return { layout, L, dk, tk: dark ? 'd' : 'l', t, stats: [{ value: 12, label: 'к повторению', tone: 'warn' }, { value: 8, label: 'новых', tone: 'info' }, { value: 108, label: 'выучено', tone: 'success' }], dark, crumbs: [], topics, ok, isLoading, isError, pending: !ok, wideCta: wide && ok,
+    return { layout, L, dk, tk: dark ? 'd' : 'l', t, stats: [{ value: 12, label: 'к повторению', tone: 'warn' }, { value: 8, label: 'новых', tone: 'info' }, { value: 171, label: 'всего', tone: 'plain' }], dark, crumbs: [], topics, ok, isLoading, isError, pending: !ok, wideCta: wide && ok,
       skelTopics: [{ w: '120px' }, { w: '70px' }, { w: '96px' }] };
   }
 }

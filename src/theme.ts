@@ -32,6 +32,8 @@ export const AppPreset = definePreset(Aura, {
           neutral: { background: '{surface.100}', color: '{surface.700}' },
         },
         roadmap: { segment: { background: '{content.border.color}', filledBackground: '{emerald.500}' } },
+        // Autotest results: bar segments, legend and filter squares (passed / failed / skipped).
+        result: { passed: '{emerald.500}', failed: '{red.500}', skipped: '{surface.400}' },
         // Pointer hover on linked rows and cards (wide layouts; touch screens don't hover).
         hover: {
           row: { background: '{surface.50}' },
@@ -62,6 +64,7 @@ export const AppPreset = definePreset(Aura, {
           neutral: { background: '{surface.800}', color: '{surface.300}' },
         },
         roadmap: { segment: { background: '{surface.700}', filledBackground: '{emerald.400}' } },
+        result: { passed: '{emerald.400}', failed: '{red.400}', skipped: '{surface.500}' },
         hover: {
           row: { background: 'color-mix(in srgb, {surface.800} 50%, {surface.900})' },
           card: { borderColor: '{surface.600}', shadow: 'none' },

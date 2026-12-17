@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory, type RouteLocationNormalizedLoaded } from 'vue-router'
+import { implementationLanguages } from './composables/useImplementation'
 import { projectTypeBySlug } from './roadmap'
 import { session, whenAuthenticated } from './session'
 import HomeView from './views/HomeView.vue'
@@ -68,9 +69,21 @@ export const router = createRouter({
               children: [
                 { path: '', name: 'student-project', component: StudentProjectView },
                 {
+                  // Unnamed parent for the implementation's own pages; its crumb is the language,
+                  // known once the implementation has loaded on this or the implementation page.
                   path: 'implementations/:implementationId',
-                  name: 'student-implementation',
-                  component: StudentImplementationView,
+                  meta: {
+                    breadcrumb: (route) =>
+                      implementationLanguages.get(Number(route.params.implementationId)) ?? 'Реализация',
+                  },
+                  children: [
+                    { path: '', name: 'student-implementation', component: StudentImplementationView },
+                    {
+                      path: 'autotests/:runId',
+                      name: 'student-autotest-report',
+                      component: () => import('./views/StudentAutotestReportView.vue'),
+                    },
+                  ],
                 },
               ],
             },

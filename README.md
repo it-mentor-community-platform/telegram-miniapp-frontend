@@ -100,6 +100,11 @@ Each environment is a Vite mode with its own committed `.env.<mode>` file:
 
 Override a value locally in `.env.<mode>.local` (git-ignored).
 
+`VITE_API_TESTS_RUNNER_KEY` is the Bearer key of api-tests-runner (project autotests). local-stack has
+the key of `local-stack/docker-compose.yml`, staging the staging runner's key; prod has none, and a
+build without it shows no autotests. The key is not a secret and sits in the bundle only until a
+backend proxy calls the runner instead (see below).
+
 With developer tools on (local-stack, staging), opening the app in a regular browser shows a dummy
 login form instead of "Откройте приложение в Telegram": pick the user by Telegram id or by the
 Telegram / GitHub username from their profile (the app builds the link), choose roles, and the app signs in via
@@ -229,6 +234,14 @@ The staging gateway serves the OpenAPI specs behind basic auth:
 - auth-service: `https://staging.platform.zhukovsd.it/api/auth/v3/api-docs`
 - project-service: `https://staging.platform.zhukovsd.it/api/project/v3/api-docs`
 - interval-repetition-service: `https://staging.platform.zhukovsd.it/api/interval-repetition/v3/api-docs`
+
+api-tests-runner (project autotests) is called through the same gateway at
+`/api/api-tests-runner/tests`, with its own key (`Authorization: Bearer <VITE_API_TESTS_RUNNER_KEY>`)
+instead of the user's token. Its spec is `docs/swagger.json` in the
+[api-tests-runner](https://github.com/it-mentor-community-platform/api-tests-runner) repository; a
+current runner also serves it at `/api/api-tests-runner/v3/docs` with the same key (the one deployed on
+staging in Dec 2026 does not yet, and sends the run counters at the top level instead of in
+`progress`; the frontend reads both).
 
 Get the credentials from the team and put them in `.openapi.netrc.local` (git-ignored). Never
 commit them:

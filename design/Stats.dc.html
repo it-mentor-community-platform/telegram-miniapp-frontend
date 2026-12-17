@@ -35,7 +35,7 @@ a{color:inherit}a:hover{color:inherit}
 <span style="font-size: 15px; font-weight: 600">Прогресс по вопросам</span>
 <span style="font-size: 13px; color: {{t.muted}}">171 вопрос · 5 тем</span>
 </div>
-<div role="img" aria-label="Выучено 108, в процессе 55, новых 8" style="display: flex; gap: 2px; height: 12px">
+<div role="img" aria-label="Выучено 108, изучаю 55, новых 8" style="display: flex; gap: 2px; height: 12px">
 <div style="flex: 108 1 0; border-radius: 4px; background: {{t.sLearned}}"></div>
 <div style="flex: 55 1 0; border-radius: 4px; background: {{t.sProgress}}"></div>
 <div style="flex: 8 1 0; border-radius: 4px; background: {{t.sNew}}"></div>
@@ -46,7 +46,7 @@ a{color:inherit}a:hover{color:inherit}
 <span style="font-size: 20px; font-weight: 700; line-height: 26px">108</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 2px">
-<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; color: {{t.muted}}"><span style="width: 10px; height: 10px; border-radius: 3px; background: {{t.sProgress}}"></span>В процессе</span>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; color: {{t.muted}}"><span style="width: 10px; height: 10px; border-radius: 3px; background: {{t.sProgress}}"></span>Изучаю</span>
 <span style="font-size: 20px; font-weight: 700; line-height: 26px">55</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 2px">
@@ -54,7 +54,7 @@ a{color:inherit}a:hover{color:inherit}
 <span style="font-size: 20px; font-weight: 700; line-height: 26px">8</span>
 </div>
 </div>
-<p style="margin: 0; font-size: 12px; line-height: 17px; color: {{t.muted}}">Вопрос считается выученным после [N] успешных повторений подряд.</p>
+<p style="margin: 0; font-size: 12px; line-height: 17px; color: {{t.muted}}">Выучен — следующее повторение не раньше чем через 21 день. Изучаю — уже повторялся, но интервал пока короче.</p>
 </section>
 
 <section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
@@ -128,7 +128,7 @@ a{color:inherit}a:hover{color:inherit}
 <span style="font-size: 15px; font-weight: 600; line-height: 20px">{{c.name}}</span>
 <span style="font-size: 13px; line-height: 18px; color: {{t.muted}}">{{c.learned}} из {{c.total}} выучено</span>
 </span>
-<span role="img" aria-label="Выучено {{c.learned}}, в процессе {{c.prog}}, новых {{c.fresh}}" style="display: flex; gap: 2px; height: 8px">
+<span role="img" aria-label="Выучено {{c.learned}}, изучаю {{c.prog}}, новых {{c.fresh}}" style="display: flex; gap: 2px; height: 8px">
 <span style="flex: {{c.learned}} 1 0; border-radius: 3px; background: {{t.sLearned}}"></span>
 <span style="flex: {{c.prog}} 1 0; border-radius: 3px; background: {{t.sProgress}}"></span>
 <span style="flex: {{c.fresh}} 1 0; border-radius: 3px; background: {{t.sNew}}"></span>
