@@ -71,15 +71,14 @@ const saveErrorText = computed(() => saveError.value instanceof ConflictError
     : 'Не удалось сохранить выбранные темы. Проверьте соединение и попробуйте ещё раз.')
 const search = ref('')
 const specializationId = ref<number | null>(null)
+const availableGroups = computed(() => (specializations.value ?? []).filter((group) => group.categories.length > 0))
 const filterOptions = computed(() => [
   { label: 'Все', value: null },
-  ...(specializations.value ?? []).map((item) => ({
-    label: item.name.replace(/\s+Backend$/i, ''), value: item.id,
-  })),
+  ...availableGroups.value.map((group) => ({ label: group.name, value: group.id })),
 ])
 const groups = computed(() => {
   const query = search.value.trim().toLocaleLowerCase('ru')
-  return (specializations.value ?? [])
+  return availableGroups.value
     .filter((group) => specializationId.value === null || group.id === specializationId.value)
     .map((group) => ({
       ...group,
@@ -89,7 +88,7 @@ const groups = computed(() => {
     }))
     .filter((group) => group.categories.length > 0)
 })
-const hasTopics = computed(() => specializations.value?.some((group) => group.categories.length > 0))
+const hasTopics = computed(() => availableGroups.value.length > 0)
 const filtered = computed(() => Boolean(search.value.trim()) || specializationId.value !== null)
 
 function actionError(categoryId: number): string | undefined {
@@ -122,7 +121,7 @@ async function refresh() {
     draft.value = new Set([...draft.value].filter((id) => availableIds.has(id)))
     saveError.value = undefined
   }
-  if (specializations.value && !specializations.value.some((group) => group.id === specializationId.value)) {
+  if (specializations.value && !availableGroups.value.some((group) => group.id === specializationId.value)) {
     specializationId.value = null
   }
 }
@@ -150,7 +149,7 @@ void refresh()
         <SelectButton
           v-model="specializationId" :options="filterOptions" option-label="label" option-value="value"
           :allow-empty="false" :disabled="!specializations" aria-label="Специализация"
-          class="min-w-full" :pt="{ pcToggleButton: { root: { class: 'min-h-11 flex-1 whitespace-nowrap' } } }"
+          class="min-w-full" :pt="{ pcToggleButton: { root: { class: 'min-h-11 flex-auto min-w-max whitespace-nowrap' } } }"
         />
       </div>
     </div>

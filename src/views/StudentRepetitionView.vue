@@ -103,12 +103,14 @@ void refresh()
               <div class="@container">
                 <div class="grid grid-cols-[minmax(0,1fr)_2.75rem] items-center gap-x-4 gap-y-3">
                   <RouterLink :to="{ name: 'student-repetition-topic', params: { topicId: topic.id } }" class="focus-ring col-span-2 flex flex-col gap-1 rounded-border text-color hover:text-primary @min-[320px]:col-span-1">
-                    <div class="flex items-center gap-1.5 @min-[320px]:gap-2">
-                      <h3 class="truncate text-base/5.5 font-semibold" :title="topic.name">{{ topic.name }}</h3>
-                      <Tag :value="topic.specialization" severity="secondary" class="max-w-[40%] shrink-0 whitespace-nowrap @max-[280px]:max-w-[30%]" :pt="{ label: { class: 'truncate' } }" :title="topic.specialization" />
-                      <Tag v-if="topic.available > 0" severity="warn" class="tint-warn shrink-0 whitespace-nowrap">
-                        {{ topic.available }} к повторению
-                      </Tag>
+                    <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                      <h3 class="basis-full text-base/5.5 font-semibold wrap-anywhere @min-[440px]:basis-auto">{{ topic.name }}</h3>
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <Tag :value="topic.specialization" severity="secondary" class="wrap-anywhere" />
+                        <Tag v-if="topic.available > 0" severity="warn" class="tint-warn whitespace-nowrap">
+                          {{ topic.available }} к повторению
+                        </Tag>
+                      </div>
                     </div>
                     <p v-if="!topic.available" class="text-meta text-muted-color">Всё повторено · следующая дата неизвестна</p>
                   </RouterLink>
