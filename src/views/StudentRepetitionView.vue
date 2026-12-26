@@ -3,35 +3,33 @@ import { computed, onBeforeUnmount } from 'vue'
 import { useRouter, RouterLink } from 'vue-router'
 import Button from 'primevue/button'
 import Card from 'primevue/card'
-import ProgressBar from 'primevue/progressbar'
 import Skeleton from 'primevue/skeleton'
 import Tag from 'primevue/tag'
 import Breadcrumbs from '../components/Breadcrumbs.vue'
 import RepetitionLoadError from '../components/RepetitionLoadError.vue'
+import RepetitionProgress from '../components/RepetitionProgress.vue'
 import StatTiles from '../components/StatTiles.vue'
 import RepetitionStatsSkeleton from '../components/RepetitionStatsSkeleton.vue'
 import { useBreadcrumbs } from '../composables/useBreadcrumbs'
 import { useRepetitionTopics } from '../composables/useRepetitionTopics'
-import { getTopicLearnedPercent } from '../mocks/repetition'
+import { getRepetitionStats, getTopicProgress } from '../repetition'
 
 const router = useRouter()
 const breadcrumbs = useBreadcrumbs()
 const { selectedCategories, loading, loadError, load } = useRepetitionTopics()
-const topics = computed(() => selectedCategories.value ?? [])
-const due = computed(() => topics.value.reduce((sum, topic) => sum + topic.questions_ready_to_repeat, 0))
-const fresh = computed(() => topics.value.reduce((sum, topic) => sum + topic.new_questions, 0))
-const available = computed(() => due.value + fresh.value)
+const topics = computed(() => (selectedCategories.value ?? []).map(topic => ({
+  ...topic,
+  progress: getTopicProgress(topic),
+  available: topic.new_questions + topic.questions_ready_to_repeat,
+})))
+const stats = computed(() => getRepetitionStats(topics.value))
+const available = computed(() => stats.value.available)
 const repeatLabel = computed(() => {
   const n = available.value
   const word = n % 100 >= 11 && n % 100 <= 14 ? 'вопросов'
     : n % 10 === 1 ? 'вопрос' : n % 10 >= 2 && n % 10 <= 4 ? 'вопроса' : 'вопросов'
   return `Повторить всё · ${n} ${word}`
 })
-const stats = computed(() => [
-  { value: due.value, label: 'к повторению', tone: 'warn' as const },
-  { value: fresh.value, label: 'новых', tone: 'info' as const },
-  { value: 0, label: 'выучено', tone: 'success' as const },
-])
 let active = true
 onBeforeUnmount(() => { active = false })
 
@@ -67,8 +65,8 @@ void refresh()
       </Card>
       <section class="flex flex-col gap-2" aria-label="Загрузка тем">
         <h2 class="px-1 text-meta font-semibold tracking-[0.04em] text-muted-color uppercase">Мои темы</h2>
-        <div class="grid gap-2.5 md:grid-cols-2" aria-hidden="true">
-          <Card v-for="(width, index) in ['40%', '55%', '35%']" :key="index" :pt="{ body: { class: 'px-4 py-3.5' } }">
+        <div class="grid gap-2.5 md:grid-cols-2 md:gap-x-4" aria-hidden="true">
+          <Card v-for="width in ['120px', '70px', '96px']" :key="width" :pt="{ body: { class: 'px-4 py-3.5' } }">
             <template #content>
               <div class="flex flex-col gap-3.5">
                 <div class="flex items-center gap-3">
@@ -88,39 +86,38 @@ void refresh()
 
     <template v-else-if="!loadError && topics.length">
       <span v-if="loading" class="text-meta text-muted-color" role="status">Обновляем темы…</span>
-      <Card>
+      <Card :pt="{ body: { class: 'p-0' } }">
         <template #content>
-          <div class="flex flex-col gap-3">
-            <StatTiles :items="stats" />
-            <Button label="Статистика и активность" icon="pi pi-chart-line" severity="secondary" text disabled class="justify-start" />
+          <div class="p-4"><StatTiles :items="stats.items" /></div>
+          <div class="border-t border-surface">
+            <Button label="Статистика и активность" icon="pi pi-chart-line" severity="secondary" text disabled class="min-h-12 w-full justify-start px-4" />
           </div>
         </template>
       </Card>
 
       <section class="flex flex-col gap-2" aria-labelledby="my-topics-title">
         <h2 id="my-topics-title" class="px-1 text-meta font-semibold tracking-[0.04em] text-muted-color uppercase">Мои темы · {{ topics.length }}</h2>
-        <div class="grid gap-3 md:grid-cols-2">
-          <Card v-for="topic in topics" :key="topic.id">
+        <div class="grid items-start gap-2.5 md:grid-cols-2 md:gap-x-4">
+          <Card v-for="topic in topics" :key="topic.id" class="min-w-0" :pt="{ body: { class: 'px-4 py-3.5' } }">
             <template #content>
-              <div class="flex flex-col gap-3">
-                <div class="flex items-center gap-3">
-                  <RouterLink :to="{ name: 'student-repetition-topic', params: { topicId: topic.id } }" class="focus-ring flex min-w-0 flex-1 flex-col gap-1 rounded-border text-color hover:text-primary">
-                    <div class="flex flex-wrap items-center gap-2">
-                      <h3 class="text-base font-semibold wrap-anywhere">{{ topic.name }}</h3>
-                      <Tag :value="topic.specialization" severity="secondary" class="text-note" />
+              <div class="@container">
+                <div class="grid grid-cols-[minmax(0,1fr)_2.75rem] items-center gap-x-4 gap-y-3">
+                  <RouterLink :to="{ name: 'student-repetition-topic', params: { topicId: topic.id } }" class="focus-ring col-span-2 flex flex-col gap-1 rounded-border text-color hover:text-primary @min-[320px]:col-span-1">
+                    <div class="flex items-center gap-1.5 @min-[320px]:gap-2">
+                      <h3 class="truncate text-base/5.5 font-semibold" :title="topic.name">{{ topic.name }}</h3>
+                      <Tag :value="topic.specialization" severity="secondary" class="max-w-[40%] shrink-0 whitespace-nowrap @max-[280px]:max-w-[30%]" :pt="{ label: { class: 'truncate' } }" :title="topic.specialization" />
+                      <Tag v-if="topic.available > 0" severity="warn" class="tint-warn shrink-0 whitespace-nowrap">
+                        {{ topic.available }} к повторению
+                      </Tag>
                     </div>
-                    <p v-if="topic.new_questions + topic.questions_ready_to_repeat > 0" class="text-meta text-muted-color">
-                      <span class="font-semibold text-(--p-tint-warn-color)">{{ topic.questions_ready_to_repeat }}</span> к повторению ·
-                      <span class="font-semibold text-(--p-tint-info-color)">{{ topic.new_questions }}</span> новых · {{ topic.all_questions }} всего
-                    </p>
-                    <p v-else class="text-meta text-muted-color">Всё повторено</p>
+                    <p v-if="!topic.available" class="text-meta text-muted-color">Всё повторено · следующая дата неизвестна</p>
                   </RouterLink>
-                  <Button v-if="topic.new_questions + topic.questions_ready_to_repeat > 0" :as="RouterLink" :to="{ name: 'student-repetition-review', query: { topic: topic.id } }" icon="pi pi-play" rounded :aria-label="`Повторить тему ${topic.name}`" />
-                  <span v-else class="tint-success flex size-11 shrink-0 items-center justify-center rounded-full" role="img" aria-label="Всё повторено"><i class="pi pi-check" aria-hidden="true" /></span>
-                </div>
-                <div class="flex flex-col gap-1.5">
-                  <div class="flex justify-between text-note text-muted-color"><span>Выучено 0 из {{ topic.all_questions }}</span><span>{{ getTopicLearnedPercent() }}%</span></div>
-                  <ProgressBar :value="getTopicLearnedPercent()" :show-value="false" class="h-1.5" :aria-label="`Выучено в теме ${topic.name}`" />
+                  <RepetitionProgress v-if="topic.progress" :progress="topic.progress" />
+                  <p v-else class="text-meta text-muted-color">{{ topic.new_questions }} новых · {{ topic.all_questions }} всего</p>
+                  <div class="col-start-2 row-start-2 @min-[320px]:row-span-2 @min-[320px]:row-start-1">
+                    <Button v-if="topic.available > 0" :as="RouterLink" :to="{ name: 'student-repetition-review', query: { topic: topic.id } }" icon="pi pi-play" rounded class="size-11" :aria-label="`Повторить тему ${topic.name}`" />
+                    <span v-else class="tint-success flex size-11 items-center justify-center rounded-full" role="img" aria-label="Всё повторено"><i class="pi pi-check" aria-hidden="true" /></span>
+                  </div>
                 </div>
               </div>
             </template>
