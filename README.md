@@ -69,8 +69,10 @@ totals, not server-saved answers. The dashboard refreshes its counters after rev
 
 The catalog shows positive learned percentages from learned_questions / all_questions, even for
 topics removed from review. Initial selection and older API responses omit the percentage.
+Review buttons show the current question's intervals in days, with a fallback for each missing or
+invalid value. The revealed answer links to the question's handbook URL when supplied and valid.
 Statistics navigation is not implemented yet. Individual question statuses,
-rating intervals, streaks and next-review forecasts are placeholders in `src/mocks/repetition.ts`;
+streaks and next-review forecasts are placeholders in `src/mocks/repetition.ts`;
 session summaries, question counts and selections use real data. The review page has no sidebar
 or breadcrumbs; closing it and Telegram BackButton return to My Topics.
 

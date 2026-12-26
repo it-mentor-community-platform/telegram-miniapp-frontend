@@ -23,7 +23,7 @@ import { useBreadcrumbs } from '../composables/useBreadcrumbs'
 import { useRepetitionTopic } from '../composables/useRepetitionTopic'
 import { useRepetitionTopics } from '../composables/useRepetitionTopics'
 import { getQuestionStatus } from '../mocks/repetition'
-import { getRepetitionStats } from '../repetition'
+import { getHandbookUrl, getRepetitionStats } from '../repetition'
 
 const route = useRoute()
 const breadcrumbs = useBreadcrumbs()
@@ -53,16 +53,7 @@ const visibleCount = ref(8)
 const opened = ref<string>()
 const questions = computed(() => topic.value?.questions.slice(0, visibleCount.value) ?? [])
 const remaining = computed(() => Math.max(0, (topic.value?.questions.length ?? 0) - visibleCount.value))
-const referenceUrl = computed(() => {
-  const url = topic.value?.interview_prep_website_url?.trim()
-  if (!url) return undefined
-  try {
-    const { protocol } = new URL(url)
-    return protocol === 'https:' || protocol === 'http:' ? url : undefined
-  } catch {
-    return undefined
-  }
-})
+const referenceUrl = computed(() => getHandbookUrl(topic.value?.interview_prep_website_url))
 
 function questionCount(count: number) {
   const word = count % 100 >= 11 && count % 100 <= 14 ? 'вопросов'

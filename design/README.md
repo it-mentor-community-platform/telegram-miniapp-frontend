@@ -225,8 +225,9 @@ falling back to all topics. 204 is completion (including an empty queue at entry
   confirmed rating. A rejected 4xx allows an explicit retry or reloading the question.
 - Summary counts/ratings come from this session only. Reloading/closing clears local totals;
   already saved schedules remain on the server. Closing and Telegram BackButton lead to My Topics.
-- Intervals, streaks and forecasts have neutral placeholders; per-question new/repeat markers
-  cannot be derived from the DTO and are not fabricated. Names/handbook links use catalog metadata.
+- Each rating uses the current question's interval or a neutral fallback. The revealed answer uses
+  the question's handbook link. Topic names come from the catalog.
+- Streaks and forecasts have neutral placeholders. The DTO lacks per-question new/repeat markers.
 - No shell or breadcrumbs; centered 640px column. Statistics remains a future screen.
 
 ### Implementation page data

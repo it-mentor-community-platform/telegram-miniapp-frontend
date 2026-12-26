@@ -9,6 +9,17 @@ export const REVIEW_RATINGS: { label: string; quality: ReviewQuality; estimation
   { label: 'Отлично', quality: 5, estimation: 'EXCELLENT' },
 ]
 
+export function getHandbookUrl(value: string | null | undefined) {
+  const url = value?.trim()
+  if (!url) return undefined
+  try {
+    const { protocol } = new URL(url)
+    return protocol === 'https:' || protocol === 'http:' ? url : undefined
+  } catch {
+    return undefined
+  }
+}
+
 const dayForms = new Intl.PluralRules('ru')
 
 export function formatReviewInterval(days: number | undefined) {
