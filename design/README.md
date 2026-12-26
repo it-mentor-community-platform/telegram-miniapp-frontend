@@ -682,7 +682,7 @@ recovered from there.
   overwritten from Telegram on every login (`ProfileService.upsertProfile`); removing the GitHub link.
 
 - Mapping is settled: «Не помню» = 0, «Отрывочно» = 2, «С пробелами» = 3, «Отлично» = 5.
-  The API still does not provide intervals for the rating buttons.
+  The updated next-question DTO provides predicted intervals in days, keyed by estimation.
 - Whether "Повторить всё" / "Сдать проект" become Telegram's MainButton instead of in-page buttons
   (see Component decisions).
 - Spec links on the project page currently point to each roadmap's root, not the project's page.

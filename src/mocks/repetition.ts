@@ -1,5 +1,4 @@
-// The service has no learned-question metric yet. Kept separate from real API counters.
-// A neutral placeholder until statistics are available; not calculated from scheduled questions.
+// Temporary fallback for views that have not switched to learned_questions yet.
 export function getTopicLearnedPercent(): number {
   return 0
 }

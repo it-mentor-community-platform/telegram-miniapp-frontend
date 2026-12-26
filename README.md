@@ -72,6 +72,13 @@ rating intervals, streaks and next-review forecasts are placeholders in `src/moc
 session summaries, question counts and selections use real data. The review page has no sidebar
 or breadcrumbs; closing it and Telegram BackButton return to My Topics.
 
+### Repetition API backlog
+
+- Per-question progress and next review dates for topic rows, review badges and the next due date
+  on completed topic cards. Category totals cannot identify an individual question's state.
+- Reset a topic's schedule while keeping it selected. Removing the topic is a separate operation.
+- Activity history, daily counts for the last 365 days, streaks and upcoming review forecasts.
+
 ## Markdown answers
 
 Topic answers and review answers share `MarkdownAnswer`. It renders Markdown headings, lists,
