@@ -153,7 +153,7 @@ state but today's queue, so it is shown as an action count, never as a part of t
   with colour swatches «22 выучено · 16 в процессе · 4 новых» (zeros are shown). «Новых» is blue,
   matching the `info` tile and the new-question dots on `Topic`.
 - `Topic` tiles: «к повторению» (`warn`) · «новых» (`info`) · «всего» (`plain`), like `Repetition`.
-  The heading row is the topic name plus a «Java» chip; the separate «42 вопроса» count is gone.
+  The heading row shows the topic name and the full specialization supplied by the API.
 - `Stats`: the same three states («Изучаю» instead of «В процессе») and the note «Выучен — следующее
   повторение не раньше чем через 21 день. Изучаю — уже повторялся, но интервал пока короче.»
 
@@ -193,8 +193,8 @@ diagram rendering is implemented. See the main README's Markdown answers section
 `Topic` reads `GET /api/interval-repetition/categories/{categoryId}` for question/answer text and
 new/due/total counts. Selection comes from the shared specializations catalog, not the detail DTO.
 The page remains readable if selection loading fails, with a separate retry for subscription state.
-Add/remove uses the same actions as the regular catalog; removing the last topic keeps this page
-open. The next dashboard entry starts initial selection as usual.
+Topics can be added here and removed in the regular catalog. The reset dialog explains the
+consequences, but confirmation stays disabled until the service supports resetting progress.
 
 - Invalid/non-positive/unsafe IDs and backend 404 show a topic not-found state without changing the URL.
 - Loading uses skeletons; other detail errors have a retry. Route changes discard old detail data
@@ -202,9 +202,9 @@ open. The next dashboard entry starts initial selection as usual.
 - PrimeVue Accordion opens one answer at a time. Eight questions are shown initially; the bottom
   button reveals all remaining questions locally, without refetching.
 - Individual question statuses/dates are absent from the API: `src/mocks/repetition.ts` returns
-  the neutral placeholder «Статус недоступен». Learned count remains 0; new/due counts are real.
-- The Java handbook link follows the mockup; other specializations have no reference link until
-  an explicit source mapping is available. The repeat action opens the topic-specific review queue
+  the neutral placeholder «Статус недоступен». Unselected topics show «Ответ доступен».
+- The topic handbook link uses the API's `interview_prep_website_url` when it is a valid HTTP(S)
+  URL. The repeat action opens the topic-specific review queue
   and is disabled when no questions are available or a subscription change is pending.
 - Dashboard and regular-catalog names link to the detail route; initial selection has no links.
 

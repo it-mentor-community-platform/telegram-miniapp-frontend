@@ -57,7 +57,7 @@ The regular catalog (`/student/repetition/topics`) persists each add/remove acti
 search and specialization filtering run locally. Its breadcrumbs lead back to the dashboard.
 Topic names in the dashboard and regular catalog open `/student/repetition/topics/<topicId>`.
 The topic page loads questions/answers from the API, expands one answer at a time, initially shows
-eight questions and can reveal the rest. Add/remove actions share the catalog's selection state.
+eight questions and can reveal the rest. Users can add a topic here and remove it in the catalog.
 Initial selection has no topic links. Review buttons open `/student/repetition/review` (all selected
 topics) or `?topic=<id>` (one topic). Ratings stay above the question and can be submitted without revealing the answer:
 «Не помню» = 0, «Отрывочно» = 2, «С пробелами» = 3, «Отлично» = 5. Each confirmed POST is followed
