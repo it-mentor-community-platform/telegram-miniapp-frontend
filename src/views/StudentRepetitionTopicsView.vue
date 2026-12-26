@@ -16,7 +16,7 @@ import EmptyState from '../components/EmptyState.vue'
 import TopicSelectionRow from '../components/TopicSelectionRow.vue'
 import { useBreadcrumbs } from '../composables/useBreadcrumbs'
 import { useRepetitionTopics } from '../composables/useRepetitionTopics'
-import { getTopicLearnedPercent } from '../mocks/repetition'
+import { getTopicProgress } from '../repetition'
 
 const props = withDefaults(defineProps<{ onboarding?: boolean }>(), { onboarding: false })
 const router = useRouter()
@@ -186,9 +186,9 @@ void refresh()
               <li v-for="(category, index) in group.categories" :key="category.id" class="min-w-0 border-surface" :class="{ 'border-t md:border-t-0': index === 1, 'border-t': index > 1, 'md:border-l': index % 2 === 1 }">
                 <TopicSelectionRow
                   :name="category.name" :question-count="category.all_questions" :selected="isSelected(category.id, category.selected)"
-                  :show-progress="!onboarding"
+                  :learned-percent="onboarding ? undefined : getTopicProgress(category)?.learnedPercent"
                   :to="onboarding ? undefined : { name: 'student-repetition-topic', params: { topicId: category.id } }"
-                  :learned-percent="getTopicLearnedPercent()" :pending="onboarding ? saving : pendingIds.has(category.id)"
+                  :pending="onboarding ? saving : pendingIds.has(category.id)"
                   :error="onboarding ? undefined : actionError(category.id)" @select="selectTopic(category.id, $event)" @refresh="refresh"
                 />
               </li>

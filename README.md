@@ -67,7 +67,9 @@ but offers a queue check. If the same question returns it stays blocked; if the 
 the unresolved attempt is reported separately from confirmed ratings. Exit/reload discards session
 totals, not server-saved answers. The dashboard refreshes its counters after reviews.
 
-Statistics navigation is not implemented yet. Learned progress (0%), individual question statuses,
+The catalog shows positive learned percentages from learned_questions / all_questions, even for
+topics removed from review. Initial selection and older API responses omit the percentage.
+Statistics navigation is not implemented yet. Individual question statuses,
 rating intervals, streaks and next-review forecasts are placeholders in `src/mocks/repetition.ts`;
 session summaries, question counts and selections use real data. The review page has no sidebar
 or breadcrumbs; closing it and Telegram BackButton return to My Topics.

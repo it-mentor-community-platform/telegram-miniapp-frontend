@@ -5,16 +5,15 @@ import Message from 'primevue/message'
 import Button from 'primevue/button'
 import { RouterLink, type RouteLocationRaw } from 'vue-router'
 
-const props = withDefaults(defineProps<{
+const props = defineProps<{
   name: string
   questionCount: number
   selected: boolean
-  learnedPercent: number
+  learnedPercent?: number
   pending: boolean
   error?: string
-  showProgress?: boolean
   to?: RouteLocationRaw
-}>(), { showProgress: true })
+}>()
 const emit = defineEmits<{ select: [selected: boolean]; refresh: [] }>()
 const errorId = useId()
 const questionLabel = computed(() => {
@@ -31,7 +30,7 @@ const questionLabel = computed(() => {
       <component :is="to ? RouterLink : 'div'" :to="to" class="flex min-w-0 flex-1 flex-col gap-0.5 rounded-border text-color" :class="{ 'focus-ring hover:text-primary': to }">
         <span class="text-md font-semibold wrap-anywhere">{{ name }}</span>
         <span class="text-meta text-muted-color">
-          {{ questionLabel }}<template v-if="selected && showProgress"> · выучено {{ learnedPercent }}%</template>
+          {{ questionLabel }}<template v-if="(learnedPercent ?? 0) > 0"> · выучено {{ learnedPercent }}%</template>
         </span>
       </component>
       <ToggleButton

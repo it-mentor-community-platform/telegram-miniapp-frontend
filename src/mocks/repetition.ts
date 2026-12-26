@@ -1,8 +1,3 @@
-// Temporary fallback for views that have not switched to learned_questions yet.
-export function getTopicLearnedPercent(): number {
-  return 0
-}
-
 // Per-question progress and review dates are not exposed by the service yet.
 export function getQuestionStatus(): string {
   return 'Статус недоступен'
