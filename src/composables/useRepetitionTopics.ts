@@ -29,6 +29,7 @@ const selectedCategories = computed<SelectedCategoryResponseDto[] | undefined>((
       specialization: specialization.name,
       new_questions: category.new_questions,
       questions_ready_to_repeat: category.questions_ready_to_repeat,
+      learned_questions: category.learned_questions,
       all_questions: category.all_questions,
     })),
   ),

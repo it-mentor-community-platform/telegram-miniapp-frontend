@@ -39,6 +39,8 @@ export type {
   SavedSelectedCategoryResponseDto,
   QuestionResponseDto,
   CategoryWithQuestionsResponseDto,
+  Estimation,
+  ReviewIntervals,
   NextQuestionResponseDto,
   ReviewQuality,
   ReviewAttemptDto,
