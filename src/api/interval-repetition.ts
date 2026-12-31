@@ -46,6 +46,11 @@ export async function getCategoryWithQuestions(categoryId: number): Promise<Cate
   return response.data
 }
 
+// Clears the user's review schedules without changing the category selection.
+export async function resetCategoryProgress(categoryId: number): Promise<void> {
+  await client.delete<void>(`${basePath}/categories/${categoryId}/progress`)
+}
+
 // Both queues return 204 when exhausted. The common queue's OpenAPI omits this status,
 // but SelectedCategoriesController explicitly returns it.
 export async function getNextQuestionFromSelectedCategories(): Promise<NextQuestionResponseDto | null> {

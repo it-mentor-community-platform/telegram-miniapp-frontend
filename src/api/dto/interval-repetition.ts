@@ -37,10 +37,16 @@ export type SavedSelectedCategoryResponseDto = {
   specialization: string
 }
 
+export type QuestionState = 'NEW' | 'LEARNING' | 'LEARNED'
+
 export type QuestionResponseDto = {
   id: number
   title: string
   answer: string
+  // Older deployments omit both progress fields.
+  state?: QuestionState
+  // Calendar days until review. Zero means new, due today or overdue.
+  next_review?: number
 }
 
 export type CategoryWithQuestionsResponseDto = {
