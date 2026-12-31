@@ -71,16 +71,15 @@ The catalog shows positive learned percentages from learned_questions / all_ques
 topics removed from review. Initial selection and older API responses omit the percentage.
 Review buttons show the current question's intervals in days, with a fallback for each missing or
 invalid value. The revealed answer links to the question's handbook URL when supplied and valid.
-Statistics navigation is not implemented yet. Individual question statuses,
-streaks and next-review forecasts are placeholders in `src/mocks/repetition.ts`;
-session summaries, question counts and selections use real data. The review page has no sidebar
+Selected topics show question statuses from `state` and `next_review` when available. Confirming
+a progress reset clears the topic's schedules, keeps it selected and refreshes the topic and catalog.
+Statistics navigation is not implemented yet. Streaks and next-review forecasts are placeholders in `src/mocks/repetition.ts`.
+Session summaries, question counts and selections use real data. The review page has no sidebar
 or breadcrumbs; closing it and Telegram BackButton return to My Topics.
 
 ### Repetition API backlog
 
-- Per-question progress and next review dates for topic rows, review badges and the next due date
-  on completed topic cards. Category totals cannot identify an individual question's state.
-- Reset a topic's schedule while keeping it selected. Removing the topic is a separate operation.
+- Question state for review badges and the next due date on completed topic cards.
 - Activity history, daily counts for the last 365 days, streaks and upcoming review forecasts.
 
 ## Markdown answers

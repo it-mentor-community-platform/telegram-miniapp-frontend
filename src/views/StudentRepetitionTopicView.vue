@@ -11,7 +11,7 @@ import Dialog from 'primevue/dialog'
 import Message from 'primevue/message'
 import Skeleton from 'primevue/skeleton'
 import Tag from 'primevue/tag'
-import { ConflictError, NotFoundError } from '../api'
+import { BadRequestError, ConflictError, NotFoundError } from '../api'
 import Breadcrumbs from '../components/Breadcrumbs.vue'
 import RepetitionLoadError from '../components/RepetitionLoadError.vue'
 import EmptyState from '../components/EmptyState.vue'
@@ -31,8 +31,11 @@ const topicId = computed(() => {
   const id = Number(value)
   return /^[1-9]\d*$/.test(value) && Number.isSafeInteger(id) ? id : undefined
 })
-const { topic, loading, error, notFound, load } = useRepetitionTopic(topicId)
-const { specializations, loading: catalogLoading, loadError: catalogError, pendingIds, actionErrors, load: loadCatalog, setSelected } = useRepetitionTopics()
+const { topic, loading, error, notFound, resetting, load, resetProgress } = useRepetitionTopic(topicId)
+const {
+  specializations, loading: catalogLoading, loadError: catalogError, pendingIds, actionErrors,
+  load: loadCatalog, refresh: refreshCatalog, setSelected,
+} = useRepetitionTopics()
 const selected = computed(() => {
   if (!specializations.value) return undefined
   return specializations.value.some((group) => group.categories.some((item) => item.id === topicId.value && item.selected))
@@ -46,8 +49,9 @@ const selectionError = computed(() => {
   return 'Не удалось изменить выбор темы. Проверьте соединение и попробуйте ещё раз.'
 })
 const stats = computed(() => getRepetitionStats(topic.value ? [topic.value] : []))
-const canReview = computed(() => stats.value.available > 0 && !pending.value)
+const canReview = computed(() => stats.value.available > 0 && !pending.value && !resetting.value && !loading.value)
 const resetVisible = ref(false)
+const resetError = ref('')
 const visibleCount = ref(8)
 const opened = ref<string>()
 const statusStyles = {
@@ -77,6 +81,34 @@ function addTopic() {
 
 async function refresh() {
   await Promise.all([load(), loadCatalog()])
+}
+
+function openReset() {
+  resetError.value = ''
+  resetVisible.value = true
+}
+
+async function confirmReset() {
+  if (!resetVisible.value || !selected.value || pending.value || resetting.value) return
+  resetError.value = ''
+  try {
+    const confirmed = await resetProgress()
+    if (!confirmed) return
+  } catch (cause) {
+    resetError.value = cause instanceof NotFoundError
+      ? 'Тема не найдена или сброс прогресса пока недоступен.'
+      : cause instanceof BadRequestError
+        ? 'Сервис отклонил запрос. Обновите данные темы и попробуйте ещё раз.'
+        : 'Не удалось подтвердить сброс. Обновите данные темы перед повторной попыткой.'
+    return
+  }
+  await refreshAfterReset()
+}
+
+async function refreshAfterReset() {
+  resetVisible.value = false
+  // A failed refresh must only retry the reads, never the confirmed reset.
+  await Promise.all([load(), refreshCatalog()])
 }
 
 watch(topicId, (id) => {
@@ -148,7 +180,7 @@ watch(topicId, (id) => {
                     <div class="flex flex-col gap-1">
                       <Button :as="canReview ? RouterLink : 'BUTTON'" :to="canReview ? { name: 'student-repetition-review', query: { topic: topic.id } } : undefined"
                         :label="`Повторить тему · ${questionCount(stats.available)}`" icon="pi pi-play" class="min-h-12" :disabled="!canReview" />
-                      <Button label="Сбросить прогресс" severity="secondary" text class="min-h-11" :disabled="pending" aria-haspopup="dialog" @click="resetVisible = true" />
+                      <Button label="Сбросить прогресс" severity="secondary" text class="min-h-11" :disabled="pending || resetting || loading" aria-haspopup="dialog" @click="openReset" />
                     </div>
                   </template>
                   <template v-else>
@@ -190,8 +222,8 @@ watch(topicId, (id) => {
           </section>
         </div>
         <Dialog
-          v-if="selected" v-model:visible="resetVisible" modal dismissable-mask
-          :show-header="false" :draggable="false" aria-labelledby="reset-title" aria-describedby="reset-text reset-note reset-unavailable"
+          v-if="selected" v-model:visible="resetVisible" modal :dismissable-mask="!resetting" :close-on-escape="!resetting"
+          :show-header="false" :draggable="false" aria-labelledby="reset-title" aria-describedby="reset-text reset-note"
           class="m-0 w-full max-w-[440px] self-end rounded-t-2xl rounded-b-none md:self-center md:rounded-2xl"
           :pt="{ content: { class: 'px-5 pt-6 pb-[calc(1.75rem+var(--tg-safe-area-inset-bottom,0px)+var(--tg-content-safe-area-inset-bottom,0px))] md:pb-7' } }"
         >
@@ -205,11 +237,12 @@ watch(topicId, (id) => {
               Статусы «Выучен» и «К повторению» и расписание повторов удалятся.
             </p>
             <p id="reset-note" class="text-sm text-muted-color">Тема останется на повторении. Отменить сброс не получится.</p>
-            <p id="reset-unavailable" class="text-sm text-muted-color">Сброс прогресса пока недоступен.</p>
+            <Message v-if="resetError" severity="error" role="alert">{{ resetError }}</Message>
           </div>
           <div class="mt-5 flex flex-col gap-2">
-            <Button label="Сбросить прогресс" severity="danger" class="min-h-12" disabled />
-            <Button label="Отмена" severity="secondary" variant="outlined" class="min-h-12" autofocus @click="resetVisible = false" />
+            <Button v-if="resetError" label="Обновить данные" icon="pi pi-refresh" class="min-h-12" @click="refreshAfterReset" />
+            <Button v-else label="Сбросить прогресс" severity="danger" class="min-h-12" :loading="resetting" :disabled="resetting" @click="confirmReset" />
+            <Button label="Отмена" severity="secondary" variant="outlined" class="min-h-12" autofocus :disabled="resetting" @click="resetVisible = false" />
           </div>
         </Dialog>
       </template>

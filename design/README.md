@@ -166,7 +166,7 @@ tablet/desktop, `role="dialog"` with `aria-modal`. Title «Сбросить пр
 42 questions become new, «Выучен»/«К повторению» statuses and the repeat schedule are deleted; the
 topic stays selected; the reset cannot be undone. Actions: «Сбросить прогресс» (danger, filled)
 and «Отмена» (outlined). After the reset every question shows «Новый» and the tiles read
-0 к повторению · 42 новых · 42 всего. The reset endpoint is not in the API yet.
+0 к повторению · 42 новых · 42 всего.
 
 ### Repetition loading and errors
 
@@ -193,16 +193,18 @@ diagram rendering is implemented. See the main README's Markdown answers section
 `Topic` reads `GET /api/interval-repetition/categories/{categoryId}` for question/answer text and
 new/due/total counts. Selection comes from the shared specializations catalog, not the detail DTO.
 The page remains readable if selection loading fails, with a separate retry for subscription state.
-Topics can be added here and removed in the regular catalog. The reset dialog explains the
-consequences, but confirmation stays disabled until the service supports resetting progress.
+Topics can be added here and removed in the regular catalog. Confirming a reset sends
+`DELETE /api/interval-repetition/categories/{categoryId}/progress`. A 204 response triggers
+a refresh of the topic and catalog. On failure the dialog offers a read-only refresh.
 
 - Invalid/non-positive/unsafe IDs and backend 404 show a topic not-found state without changing the URL.
 - Loading uses skeletons; other detail errors have a retry. Route changes discard old detail data
   and ignore late responses.
 - PrimeVue Accordion opens one answer at a time. Eight questions are shown initially; the bottom
   button reveals all remaining questions locally, without refetching.
-- Individual question statuses/dates are absent from the API: `src/mocks/repetition.ts` returns
-  the neutral placeholder «Статус недоступен». Unselected topics show «Ответ доступен».
+- Topic rows show «Новый» for NEW. For LEARNING and LEARNED, zero days until review takes
+  precedence over the learning state. Older responses without status fields show
+  «Статус недоступен». Unselected topics show «Ответ доступен».
 - The topic handbook link uses the API's `interview_prep_website_url` when it is a valid HTTP(S)
   URL. The repeat action opens the topic-specific review queue
   and is disabled when no questions are available or a subscription change is pending.
