@@ -1,4 +1,4 @@
-import type { CategoryResponseDto, Estimation, ReviewQuality } from './api/dto/interval-repetition'
+import type { CategoryResponseDto, Estimation, QuestionResponseDto, ReviewQuality } from './api/dto/interval-repetition'
 import type { StatItem } from './mocks/home'
 
 // Product mapping: the first two choices fail SM-2 (<3), the other two succeed.
@@ -27,6 +27,27 @@ export function formatReviewInterval(days: number | undefined) {
   if (days === 1) return 'завтра'
   const form = dayForms.select(days)
   return `через ${days} ${form === 'one' ? 'день' : form === 'few' ? 'дня' : 'дней'}`
+}
+
+type QuestionStatus = {
+  label: string
+  tone: 'fresh' | 'due' | 'learned' | 'neutral'
+}
+
+export function getQuestionStatus(
+  { state, next_review: days }: QuestionResponseDto,
+  selected: boolean | undefined,
+): QuestionStatus {
+  if (selected === false) return { label: 'Ответ доступен', tone: 'neutral' }
+  if (selected && state === 'NEW') return { label: 'Новый', tone: 'fresh' }
+  if (selected && (state === 'LEARNING' || state === 'LEARNED')) {
+    // A learned question can still be due today.
+    if (days === 0) return { label: 'К повторению сегодня', tone: 'due' }
+    if (state === 'LEARNED') return { label: 'Выучен', tone: 'learned' }
+    const interval = formatReviewInterval(days)
+    if (interval) return { label: `Повтор ${interval}`, tone: 'neutral' }
+  }
+  return { label: 'Статус недоступен', tone: 'neutral' }
 }
 
 type TopicCounts = Pick<CategoryResponseDto,

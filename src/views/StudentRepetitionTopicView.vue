@@ -22,8 +22,7 @@ import MarkdownAnswer from '../components/MarkdownAnswer.vue'
 import { useBreadcrumbs } from '../composables/useBreadcrumbs'
 import { useRepetitionTopic } from '../composables/useRepetitionTopic'
 import { useRepetitionTopics } from '../composables/useRepetitionTopics'
-import { getQuestionStatus } from '../mocks/repetition'
-import { getHandbookUrl, getRepetitionStats } from '../repetition'
+import { getHandbookUrl, getQuestionStatus, getRepetitionStats } from '../repetition'
 
 const route = useRoute()
 const breadcrumbs = useBreadcrumbs()
@@ -51,7 +50,16 @@ const canReview = computed(() => stats.value.available > 0 && !pending.value)
 const resetVisible = ref(false)
 const visibleCount = ref(8)
 const opened = ref<string>()
-const questions = computed(() => topic.value?.questions.slice(0, visibleCount.value) ?? [])
+const statusStyles = {
+  fresh: { dot: 'bg-(--p-repetition-fresh)', text: 'text-(--p-tint-info-color)' },
+  due: { dot: 'bg-(--p-repetition-dot-due)', text: 'text-(--p-tint-warn-color)' },
+  learned: { dot: 'bg-(--p-repetition-dot-learned)', text: 'text-(--p-tint-success-color)' },
+  neutral: { dot: 'bg-(--p-repetition-dot-neutral)', text: 'text-muted-color' },
+}
+const questions = computed(() => topic.value?.questions.slice(0, visibleCount.value).map((question) => {
+  const { label, tone } = getQuestionStatus(question, selected.value)
+  return { ...question, status: label, styles: statusStyles[tone] }
+}) ?? [])
 const remaining = computed(() => Math.max(0, (topic.value?.questions.length ?? 0) - visibleCount.value))
 const referenceUrl = computed(() => getHandbookUrl(topic.value?.interview_prep_website_url))
 
@@ -164,10 +172,10 @@ watch(topicId, (id) => {
                   <AccordionPanel v-for="question in questions" :key="question.id" :value="String(question.id)">
                     <AccordionHeader :pt="{ root: { class: 'items-start gap-3 text-md font-medium' } }">
                       <span class="flex min-w-0 flex-1 items-start gap-3">
-                        <span class="mt-1.5 size-2 shrink-0 rounded-full bg-current text-subtle-color" aria-hidden="true" />
+                        <span class="mt-1.5 size-2 shrink-0 rounded-full" :class="question.styles.dot" aria-hidden="true" />
                         <span class="flex min-w-0 flex-col gap-1">
                           <span class="wrap-anywhere">{{ question.title }}</span>
-                          <span class="text-note font-medium text-muted-color">{{ selected === false ? 'Ответ доступен' : getQuestionStatus() }}</span>
+                          <span class="text-note font-medium" :class="question.styles.text">{{ question.status }}</span>
                         </span>
                       </span>
                     </AccordionHeader>
