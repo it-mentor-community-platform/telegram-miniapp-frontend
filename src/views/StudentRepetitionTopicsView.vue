@@ -16,7 +16,7 @@ import EmptyState from '../components/EmptyState.vue'
 import TopicSelectionRow from '../components/TopicSelectionRow.vue'
 import { useBreadcrumbs } from '../composables/useBreadcrumbs'
 import { useRepetitionTopics } from '../composables/useRepetitionTopics'
-import { getTopicLearnedPercent } from '../mocks/repetition'
+import { getTopicProgress } from '../repetition'
 
 const props = withDefaults(defineProps<{ onboarding?: boolean }>(), { onboarding: false })
 const router = useRouter()
@@ -71,15 +71,14 @@ const saveErrorText = computed(() => saveError.value instanceof ConflictError
     : 'Не удалось сохранить выбранные темы. Проверьте соединение и попробуйте ещё раз.')
 const search = ref('')
 const specializationId = ref<number | null>(null)
+const availableGroups = computed(() => (specializations.value ?? []).filter((group) => group.categories.length > 0))
 const filterOptions = computed(() => [
   { label: 'Все', value: null },
-  ...(specializations.value ?? []).map((item) => ({
-    label: item.name.replace(/\s+Backend$/i, ''), value: item.id,
-  })),
+  ...availableGroups.value.map((group) => ({ label: group.name, value: group.id })),
 ])
 const groups = computed(() => {
   const query = search.value.trim().toLocaleLowerCase('ru')
-  return (specializations.value ?? [])
+  return availableGroups.value
     .filter((group) => specializationId.value === null || group.id === specializationId.value)
     .map((group) => ({
       ...group,
@@ -89,7 +88,7 @@ const groups = computed(() => {
     }))
     .filter((group) => group.categories.length > 0)
 })
-const hasTopics = computed(() => specializations.value?.some((group) => group.categories.length > 0))
+const hasTopics = computed(() => availableGroups.value.length > 0)
 const filtered = computed(() => Boolean(search.value.trim()) || specializationId.value !== null)
 
 function actionError(categoryId: number): string | undefined {
@@ -122,7 +121,7 @@ async function refresh() {
     draft.value = new Set([...draft.value].filter((id) => availableIds.has(id)))
     saveError.value = undefined
   }
-  if (specializations.value && !specializations.value.some((group) => group.id === specializationId.value)) {
+  if (specializations.value && !availableGroups.value.some((group) => group.id === specializationId.value)) {
     specializationId.value = null
   }
 }
@@ -150,7 +149,7 @@ void refresh()
         <SelectButton
           v-model="specializationId" :options="filterOptions" option-label="label" option-value="value"
           :allow-empty="false" :disabled="!specializations" aria-label="Специализация"
-          class="min-w-full" :pt="{ pcToggleButton: { root: { class: 'min-h-11 flex-1 whitespace-nowrap' } } }"
+          class="min-w-full" :pt="{ pcToggleButton: { root: { class: 'min-h-11 flex-auto min-w-max whitespace-nowrap' } } }"
         />
       </div>
     </div>
@@ -186,9 +185,9 @@ void refresh()
               <li v-for="(category, index) in group.categories" :key="category.id" class="min-w-0 border-surface" :class="{ 'border-t md:border-t-0': index === 1, 'border-t': index > 1, 'md:border-l': index % 2 === 1 }">
                 <TopicSelectionRow
                   :name="category.name" :question-count="category.all_questions" :selected="isSelected(category.id, category.selected)"
-                  :show-progress="!onboarding"
+                  :learned-percent="onboarding ? undefined : getTopicProgress(category)?.learnedPercent"
                   :to="onboarding ? undefined : { name: 'student-repetition-topic', params: { topicId: category.id } }"
-                  :learned-percent="getTopicLearnedPercent()" :pending="onboarding ? saving : pendingIds.has(category.id)"
+                  :pending="onboarding ? saving : pendingIds.has(category.id)"
                   :error="onboarding ? undefined : actionError(category.id)" @select="selectTopic(category.id, $event)" @refresh="refresh"
                 />
               </li>

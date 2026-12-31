@@ -57,7 +57,7 @@ The regular catalog (`/student/repetition/topics`) persists each add/remove acti
 search and specialization filtering run locally. Its breadcrumbs lead back to the dashboard.
 Topic names in the dashboard and regular catalog open `/student/repetition/topics/<topicId>`.
 The topic page loads questions/answers from the API, expands one answer at a time, initially shows
-eight questions and can reveal the rest. Add/remove actions share the catalog's selection state.
+eight questions and can reveal the rest. Users can add a topic here and remove it in the catalog.
 Initial selection has no topic links. Review buttons open `/student/repetition/review` (all selected
 topics) or `?topic=<id>` (one topic). Ratings stay above the question and can be submitted without revealing the answer:
 «Не помню» = 0, «Отрывочно» = 2, «С пробелами» = 3, «Отлично» = 5. Each confirmed POST is followed
@@ -67,10 +67,20 @@ but offers a queue check. If the same question returns it stays blocked; if the 
 the unresolved attempt is reported separately from confirmed ratings. Exit/reload discards session
 totals, not server-saved answers. The dashboard refreshes its counters after reviews.
 
-Statistics navigation is not implemented yet. Learned progress (0%), individual question statuses,
-rating intervals, streaks and next-review forecasts are placeholders in `src/mocks/repetition.ts`;
-session summaries, question counts and selections use real data. The review page has no sidebar
+The catalog shows positive learned percentages from learned_questions / all_questions, even for
+topics removed from review. Initial selection and older API responses omit the percentage.
+Review buttons show the current question's intervals in days, with a fallback for each missing or
+invalid value. The revealed answer links to the question's handbook URL when supplied and valid.
+Selected topics show question statuses from `state` and `next_review` when available. Confirming
+a progress reset clears the topic's schedules, keeps it selected and refreshes the topic and catalog.
+Statistics navigation is not implemented yet. Streaks and next-review forecasts are placeholders in `src/mocks/repetition.ts`.
+Session summaries, question counts and selections use real data. The review page has no sidebar
 or breadcrumbs; closing it and Telegram BackButton return to My Topics.
+
+### Repetition API backlog
+
+- Question state for review badges and the next due date on completed topic cards.
+- Activity history, daily counts for the last 365 days, streaks and upcoming review forecasts.
 
 ## Markdown answers
 

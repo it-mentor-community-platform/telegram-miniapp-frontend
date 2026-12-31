@@ -13,7 +13,7 @@ import RepetitionLoadError from '../components/RepetitionLoadError.vue'
 import MarkdownAnswer from '../components/MarkdownAnswer.vue'
 import { useRepetitionReview, type ReviewScope } from '../composables/useRepetitionReview'
 import { useRepetitionTopics } from '../composables/useRepetitionTopics'
-import { REVIEW_RATINGS } from '../repetition'
+import { formatReviewInterval, getHandbookUrl, REVIEW_RATINGS } from '../repetition'
 import { getReviewPlaceholders } from '../mocks/repetition'
 
 const route = useRoute()
@@ -39,8 +39,7 @@ const canRate = computed(() => Boolean(question.value) && ['question', 'save-err
 const loadingStatus = computed(() => phase.value === 'saving' ? 'Сохраняем оценку…' : phase.value === 'loading' ? 'Загружаем вопрос…' : '')
 const placeholders = getReviewPlaceholders()
 const isEmpty = computed(() => answers.value.length === 0 && unconfirmed.value === 0)
-const referenceUrl = computed(() => /^Java(?:\s+Backend)?$/i.test(category.value?.specialization ?? '')
-  ? 'https://zhukovsd.github.io/java-backend-interview-prep/' : undefined)
+const referenceUrl = computed(() => getHandbookUrl(question.value?.interview_prep_website_url))
 </script>
 
 <template>
@@ -100,7 +99,27 @@ const referenceUrl = computed(() => /^Java(?:\s+Backend)?$/i.test(category.value
               <p class="mt-1 text-meta text-muted-color">Оценивайте честно — от этого зависит расписание</p>
               <span class="sr-only" role="status">{{ loadingStatus }}</span>
             </div>
-            <div class="grid grid-cols-2 gap-2"><Button v-for="rating in REVIEW_RATINGS" :key="rating.quality" severity="secondary" variant="outlined" class="min-h-15 text-color" :aria-disabled="!canRate" :class="{ 'cursor-default': !canRate }" :loading="phase === 'saving'" @click="rate(rating.quality)"><span class="flex flex-col gap-0.5"><span class="font-semibold">{{ rating.label }}</span><Skeleton v-if="phase === 'loading'" width="4rem" height="0.75rem" class="my-0.5 self-center" /><span v-else class="text-note text-muted-color">{{ placeholders.interval }}</span></span></Button></div>
+            <div class="grid grid-cols-2 gap-2">
+              <Button
+                v-for="rating in REVIEW_RATINGS"
+                :key="rating.quality"
+                severity="secondary"
+                variant="outlined"
+                class="min-h-15 text-color"
+                :aria-disabled="!canRate"
+                :class="{ 'cursor-default': !canRate }"
+                :loading="phase === 'saving'"
+                @click="rate(rating.quality)"
+              >
+                <span class="flex flex-col gap-0.5">
+                  <span class="font-semibold">{{ rating.label }}</span>
+                  <Skeleton v-if="phase === 'loading'" width="4rem" height="0.75rem" class="my-0.5 self-center" />
+                  <span v-else class="text-note text-muted-color">
+                    {{ formatReviewInterval(question?.intervals?.[rating.estimation]) ?? placeholders.interval }}
+                  </span>
+                </span>
+              </Button>
+            </div>
           </div>
         </template>
       </Card>

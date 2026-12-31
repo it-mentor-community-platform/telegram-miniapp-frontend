@@ -153,7 +153,7 @@ state but today's queue, so it is shown as an action count, never as a part of t
   with colour swatches «22 выучено · 16 в процессе · 4 новых» (zeros are shown). «Новых» is blue,
   matching the `info` tile and the new-question dots on `Topic`.
 - `Topic` tiles: «к повторению» (`warn`) · «новых» (`info`) · «всего» (`plain`), like `Repetition`.
-  The heading row is the topic name plus a «Java» chip; the separate «42 вопроса» count is gone.
+  The heading row shows the topic name and the full specialization supplied by the API.
 - `Stats`: the same three states («Изучаю» instead of «В процессе») and the note «Выучен — следующее
   повторение не раньше чем через 21 день. Изучаю — уже повторялся, но интервал пока короче.»
 
@@ -166,7 +166,7 @@ tablet/desktop, `role="dialog"` with `aria-modal`. Title «Сбросить пр
 42 questions become new, «Выучен»/«К повторению» statuses and the repeat schedule are deleted; the
 topic stays selected; the reset cannot be undone. Actions: «Сбросить прогресс» (danger, filled)
 and «Отмена» (outlined). After the reset every question shows «Новый» and the tiles read
-0 к повторению · 42 новых · 42 всего. The reset endpoint is not in the API yet.
+0 к повторению · 42 новых · 42 всего.
 
 ### Repetition loading and errors
 
@@ -193,18 +193,20 @@ diagram rendering is implemented. See the main README's Markdown answers section
 `Topic` reads `GET /api/interval-repetition/categories/{categoryId}` for question/answer text and
 new/due/total counts. Selection comes from the shared specializations catalog, not the detail DTO.
 The page remains readable if selection loading fails, with a separate retry for subscription state.
-Add/remove uses the same actions as the regular catalog; removing the last topic keeps this page
-open. The next dashboard entry starts initial selection as usual.
+Topics can be added here and removed in the regular catalog. Confirming a reset sends
+`DELETE /api/interval-repetition/categories/{categoryId}/progress`. A 204 response triggers
+a refresh of the topic and catalog. On failure the dialog offers a read-only refresh.
 
 - Invalid/non-positive/unsafe IDs and backend 404 show a topic not-found state without changing the URL.
 - Loading uses skeletons; other detail errors have a retry. Route changes discard old detail data
   and ignore late responses.
 - PrimeVue Accordion opens one answer at a time. Eight questions are shown initially; the bottom
   button reveals all remaining questions locally, without refetching.
-- Individual question statuses/dates are absent from the API: `src/mocks/repetition.ts` returns
-  the neutral placeholder «Статус недоступен». Learned count remains 0; new/due counts are real.
-- The Java handbook link follows the mockup; other specializations have no reference link until
-  an explicit source mapping is available. The repeat action opens the topic-specific review queue
+- Topic rows show «Новый» for NEW. For LEARNING and LEARNED, zero days until review takes
+  precedence over the learning state. Older responses without status fields show
+  «Статус недоступен». Unselected topics show «Ответ доступен».
+- The topic handbook link uses the API's `interview_prep_website_url` when it is a valid HTTP(S)
+  URL. The repeat action opens the topic-specific review queue
   and is disabled when no questions are available or a subscription change is pending.
 - Dashboard and regular-catalog names link to the detail route; initial selection has no links.
 
@@ -225,8 +227,9 @@ falling back to all topics. 204 is completion (including an empty queue at entry
   confirmed rating. A rejected 4xx allows an explicit retry or reloading the question.
 - Summary counts/ratings come from this session only. Reloading/closing clears local totals;
   already saved schedules remain on the server. Closing and Telegram BackButton lead to My Topics.
-- Intervals, streaks and forecasts have neutral placeholders; per-question new/repeat markers
-  cannot be derived from the DTO and are not fabricated. Names/handbook links use catalog metadata.
+- Each rating uses the current question's interval or a neutral fallback. The revealed answer uses
+  the question's handbook link. Topic names come from the catalog.
+- Streaks and forecasts have neutral placeholders. The DTO lacks per-question new/repeat markers.
 - No shell or breadcrumbs; centered 640px column. Statistics remains a future screen.
 
 ### Implementation page data
@@ -682,7 +685,7 @@ recovered from there.
   overwritten from Telegram on every login (`ProfileService.upsertProfile`); removing the GitHub link.
 
 - Mapping is settled: «Не помню» = 0, «Отрывочно» = 2, «С пробелами» = 3, «Отлично» = 5.
-  The API still does not provide intervals for the rating buttons.
+  The updated next-question DTO provides predicted intervals in days, keyed by estimation.
 - Whether "Повторить всё" / "Сдать проект" become Telegram's MainButton instead of in-page buttons
   (see Component decisions).
 - Spec links on the project page currently point to each roadmap's root, not the project's page.

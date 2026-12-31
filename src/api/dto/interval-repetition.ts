@@ -6,6 +6,7 @@ export type CategoryResponseDto = {
   selected: boolean
   new_questions: number
   questions_ready_to_repeat: number
+  learned_questions: number
   all_questions: number
 }
 
@@ -21,6 +22,7 @@ export type SelectedCategoryResponseDto = {
   specialization: string
   new_questions: number
   questions_ready_to_repeat: number
+  learned_questions: number
   all_questions: number
 }
 
@@ -35,27 +37,42 @@ export type SavedSelectedCategoryResponseDto = {
   specialization: string
 }
 
+export type QuestionState = 'NEW' | 'LEARNING' | 'LEARNED'
+
 export type QuestionResponseDto = {
   id: number
   title: string
   answer: string
+  // Older deployments omit both progress fields.
+  state?: QuestionState
+  // Calendar days until review. Zero means new, due today or overdue.
+  next_review?: number
 }
 
 export type CategoryWithQuestionsResponseDto = {
   id: number
   name: string
   specialization: string
+  interview_prep_website_url: string | null
   new_questions: number
   questions_ready_to_repeat: number
+  learned_questions: number
   all_questions: number
   questions: QuestionResponseDto[]
 }
+
+export type Estimation = 'DONT_REMEMBER' | 'FRAGMENTARY' | 'WITH_GAPS' | 'EXCELLENT'
+
+// Predicted delay in days for each possible rating.
+export type ReviewIntervals = Record<Estimation, number>
 
 export type NextQuestionResponseDto = {
   questionId: number
   categoryId: number
   title: string
   answer: string
+  interview_prep_website_url: string | null
+  intervals: ReviewIntervals
   // Available questions excluding the current one; zero still means a question was returned.
   questions_left: number
 }

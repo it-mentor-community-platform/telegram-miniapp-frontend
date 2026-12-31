@@ -10,6 +10,7 @@ const tones: Record<StatTone, string> = {
   info: 'tint-info',
   success: 'tint-success',
   neutral: 'bg-(--p-tint-neutral-background) text-muted-color',
+  plain: 'bg-transparent inset-ring inset-ring-(--p-content-border-color) text-muted-color',
 }
 </script>
 
@@ -21,7 +22,7 @@ const tones: Record<StatTone, string> = {
       class="flex flex-col gap-0.5 rounded-lg px-3 py-2.5"
       :class="tones[item.tone]"
     >
-      <span class="text-xl/6 font-bold" :class="{ 'text-color': item.tone === 'neutral' }">
+      <span class="text-xl/6 font-bold" :class="{ 'text-color': item.tone === 'neutral' || item.tone === 'plain' }">
         {{ item.value }}
       </span>
       <span class="text-xs">{{ item.label }}</span>

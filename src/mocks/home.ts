@@ -1,7 +1,7 @@
 // Mocked homepage data until the backend exposes repetition stats and achievements.
 // Replace getHomeData() with API calls; screens should not need to change.
 
-export type StatTone = 'warn' | 'info' | 'success' | 'neutral'
+export type StatTone = 'warn' | 'info' | 'success' | 'neutral' | 'plain'
 
 export type StatItem = {
   value: string | number
